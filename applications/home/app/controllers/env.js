@@ -47,6 +47,11 @@ const PORT_OFFSETS = {
   TYPESENSE_PORT: 6,
   CRONICLE_PORT: 7,
   CENTRIFUGO_PORT: 8,
+  CENTRIFUGO_ADMIN_PORT: 9,
+};
+
+const FIXED_PORTS = {
+  thread: { PHPMYADMIN_PORT: 12001 },
 };
 
 const PORT_FIELDS = [
@@ -59,20 +64,28 @@ const PORT_FIELDS = [
   { key: 'TYPESENSE_PORT', label: 'Typesense Port', hide: true },
   { key: 'CRONICLE_PORT', label: 'Cronicle Port', hide: true },
   { key: 'CENTRIFUGO_PORT', label: 'Centrifugo Port', hide: true },
+  { key: 'CENTRIFUGO_ADMIN_PORT', label: 'Centrifugo Admin Port', hide: true },
 ];
 
-const APPLICATION_FIELDS = (url, email) => [
+const APPLICATION_FIELDS = (email) => [
   {
     key: 'BARE_URL',
     label: 'Bare URL',
-    placeholder: url,
+    placeholder: 'localhost',
+    hint: 'Set to your server public IP or domain on remote deployments.',
     comment: 'Application',
   },
   {
     key: 'BIND_ADDRESS',
     label: 'Bind Address',
     hide: true,
-    placeholder: '0.0.0.0',
+    placeholder: '127.0.0.1',
+  },
+  {
+    key: 'ADMIN_BIND_ADDRESS',
+    label: 'Admin Bind Address',
+    hide: true,
+    placeholder: '127.0.0.1',
   },
   {
     key: 'ALLOW_ALL_CONNECTIONS_DANGEROUSLY',
@@ -101,7 +114,7 @@ const APPLICATION_FIELDS = (url, email) => [
   },
 ];
 
-const DATABASE_FIELDS = (rootGenerate) => [
+const DATABASE_FIELDS = (rootGenerate, phpMyAdminUrl) => [
   {
     key: 'DB_ROOT_PASSWORD',
     label: 'DB Root Password',
@@ -113,6 +126,15 @@ const DATABASE_FIELDS = (rootGenerate) => [
   { key: 'DB_PASS', label: 'DB Password', generate: password },
   { key: 'DB_PORT', label: 'DB Port', hide: true, placeholder: '3306' },
   { key: 'DB_HOST', label: 'DB Host', hide: true },
+  ...(phpMyAdminUrl
+    ? [
+        {
+          key: 'PHPMYADMIN_URL',
+          label: 'phpMyAdmin URL',
+          placeholder: 'https://phpmyadmin.domain.tld',
+        },
+      ]
+    : []),
 ];
 
 const DIST_FIELDS = [
@@ -219,11 +241,16 @@ const TAIL_FIELDS = [
     placeholder: '30',
   },
   {
+    key: 'CENTRIFUGO_URL',
+    label: 'Centrifugo URL',
+    placeholder: 'https://ws.domain.tld',
+    comment: 'Centrifugo',
+  },
+  {
     key: 'CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY',
     label: 'Centrifugo HMAC Secret',
     hide: true,
     generate: uuid,
-    comment: 'Centrifugo',
   },
   {
     key: 'CENTRIFUGO_HTTP_API_KEY',
@@ -252,11 +279,11 @@ const SCHEMAS = {
       placeholder: 'tribe',
       comment: 'Project Identity',
     },
-    ...APPLICATION_FIELDS('tribe.domain.tld', 'tribe@domain.tld'),
-    ...DATABASE_FIELDS(true),
+    ...APPLICATION_FIELDS('tribe@domain.tld'),
+    ...DATABASE_FIELDS(true, true),
     ...PORT_FIELDS,
     ...DIST_FIELDS,
-    ...JUNCTION_FIELDS('https://tribe.domain.tld'),
+    ...JUNCTION_FIELDS('http://localhost:12000'),
     ...PLAUSIBLE_FIELDS,
     {
       key: 'TYPESENSE_SHOW_PUBLIC_OBJECTS_ONLY',
@@ -286,11 +313,12 @@ const SCHEMAS = {
       label: 'Loom Project Name',
       placeholder: 'tribe',
     },
-    ...APPLICATION_FIELDS('thread.domain.tld', 'thread@domain.tld'),
-    ...DATABASE_FIELDS(false),
+    ...APPLICATION_FIELDS('thread@domain.tld'),
+    ...DATABASE_FIELDS(false, false),
     ...PORT_FIELDS,
     ...DIST_FIELDS,
-    ...JUNCTION_FIELDS('https://thread.domain.tld'),
+    ...JUNCTION_FIELDS('http://localhost:13000'),
+    ...PLAUSIBLE_FIELDS,
     ...TIKA_FIELDS('Transcribe for Search'),
     ...TAIL_FIELDS,
   ],
@@ -384,7 +412,7 @@ export default class EnvController extends Controller {
 
   get portBaseHint() {
     return this.activeTarget === 'thread'
-      ? 'Threads use blocks of 10 from 13000 — 13000, 13010, 13020 …'
+      ? 'Threads use blocks of 10 from 13000 — 13000, 13010, 13020 … (phpMyAdmin stays on the shared 12001)'
       : '12000 → 12000, 12001 … 12009 (shared services stack)';
   }
 
@@ -425,6 +453,8 @@ export default class EnvController extends Controller {
       let val;
       if (DERIVED[field.key]) {
         val = DERIVED[field.key](projectName, loomProjectName);
+      } else if (FIXED_PORTS[this.activeTarget]?.[field.key] !== undefined) {
+        val = FIXED_PORTS[this.activeTarget][field.key];
       } else if (field.key in PORT_OFFSETS) {
         const base = parseInt(this.portBase, 10);
         val = Number.isNaN(base) ? '' : base + PORT_OFFSETS[field.key];
