@@ -412,7 +412,7 @@ export default class EnvController extends Controller {
 
   get portBaseHint() {
     return this.activeTarget === 'thread'
-      ? 'Threads use blocks of 10 from 13000 — 13000, 13010, 13020 … (phpMyAdmin stays on the shared 12001)'
+      ? 'Threads use blocks of 10 from 13000 — 13000, 13010, 13020 …'
       : '12000 → 12000, 12001 … 12009 (shared services stack)';
   }
 
