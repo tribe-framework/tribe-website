@@ -31,8 +31,8 @@ $spacers: (
   10: $spacer * 12,
 ) !default;
 
-@import "node_modules/bootstrap/scss/bootstrap";
-@import "node_modules/animate.css/animate";
+@import "bootstrap/scss/bootstrap";
+@import "animate.css/animate";
 
 .flame-bg {
   background: linear-gradient(

@@ -4,12 +4,10 @@
   "license": "GPL-3.0-or-later",
   "require": {
     "php": "^8.0",
-    "tribe/core": "dev-dev",
+    "tribe/core": "^5.2",
     "vlucas/phpdotenv": "^5.2",
     "alsvanzelf/jsonapi": "^2.4",
     "phpmailer/phpmailer": "^6.7",
-    "guzzlehttp/guzzle": "^7.7",
-    "pusher/pusher-php-server": "^7.2",
-    "agence104/livekit-server-sdk": "1.1"
+    "guzzlehttp/guzzle": "^7.7"
   }
 }

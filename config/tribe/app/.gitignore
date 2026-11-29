@@ -1,0 +1,13 @@
+/.vscode
+/.env
+/uploads/*
+!/uploads/.gitkeep
+/custom
+/node_modules
+/vendor
+/composer.lock
+/composer.phar
+*.code-workspace
+sftp-config.json
+/.idea
+.DS_Store

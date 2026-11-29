@@ -1,28 +1,51 @@
 {
-  "client": {
-    "token": {
-      "hmac_secret_key": "${CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY}"
-    }
+  "http_server": {
+    "internal_port": "9000"
   },
-  "http_api": {
-    "key": "${CENTRIFUGO_HTTP_API_KEY}"
+  "client": {
+    "allow_anonymous_connect_without_token": true
   },
   "admin": {
-    "enabled": true,
-    "password": "${CENTRIFUGO_ADMIN_PASSWORD}",
-    "secret": "${CENTRIFUGO_ADMIN_SECRET}"
+    "enabled": true
   },
-  "allowed_origins": [],
-  "address": "0.0.0.0",
-  "port": 8000,
-  "log_level": "info",
-  "log_file": "/centrifugo/data/centrifugo.log",
   "channel": {
-    "history": {
-      "size": 10,
-      "ttl": "300s"
-    },
-    "presence": true,
-    "join_leave": true
+    "namespaces": [
+      {
+        "name": "public",
+        "allow_subscribe_for_anonymous": true,
+        "allow_subscribe_for_client": true,
+        "allow_history_for_anonymous": true,
+        "allow_history_for_client": true,
+        "history_size": 10,
+        "history_ttl": "300s"
+      },
+      {
+        "name": "room",
+        "allow_subscribe_for_client": true,
+        "allow_publish_for_subscriber": true,
+        "allow_history_for_subscriber": true,
+        "allow_presence_for_subscriber": true,
+        "presence": true,
+        "join_leave": true,
+        "force_push_join_leave": true,
+        "history_size": 10,
+        "history_ttl": "300s"
+      },
+      {
+        "name": "user",
+        "allow_user_limited_channels": true,
+        "allow_history_for_subscriber": true,
+        "history_size": 10,
+        "history_ttl": "300s"
+      },
+      {
+        "name": "presence",
+        "allow_subscribe_for_client": true,
+        "allow_presence_for_subscriber": true,
+        "presence": true,
+        "join_leave": true,
+        "force_push_join_leave": true
+      }
+    ]
   }
 }

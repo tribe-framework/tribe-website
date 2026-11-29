@@ -51,16 +51,37 @@ services:
   # on port 80 (Caddy) or 80 (phpMyAdmin) inside the Docker network.
 
   caddy_tribe:
-    ports: []
+    ports: !reset []
 
   caddy_junction:
-    ports: []
+    ports: !reset []
 
   caddy_dist:
-    ports: []
+    ports: !reset []
 
   caddy_php_dist:
-    ports: []
+    ports: !reset []
 
   phpmyadmin:
-    ports: []
+    ports: !reset []
+
+  caddy_phpmyadmin:
+    ports: !reset []
+
+  caddy_plausible:
+    ports: !reset []
+
+  cronicle:
+    ports: !reset []
+
+  typesense:
+    ports: !reset []
+
+  centrifugo:
+    ports: !reset []
+
+  mysql:
+    ports: !reset []
+
+  tika:
+    ports: !reset []

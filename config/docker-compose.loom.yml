@@ -1,0 +1,12 @@
+services:
+  mysql:
+    ports:
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:3306:3306"
+
+  tika:
+    ports:
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:9998:9998"
+
+networks:
+  tribe_network:
+    external: true

@@ -1,0 +1,255 @@
+services:
+  setup:
+    image: alpine:3
+    container_name: ${PROJECT_NAME}_setup
+    volumes:
+      - ./config:/config
+      - ./uploads:/uploads
+      - ./logs:/logs
+      - .:/workdir
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /workdir
+    command: sh -c "apk add --no-cache curl unzip bash docker-cli && bash ./config/setup.sh && touch /tmp/setup_complete && tail -f /dev/null"
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/setup_complete"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    networks:
+      - tribe_network
+
+  php_tribe:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_tribe
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+      - TIKA_HOST=${TIKA_HOST}
+      - TIKA_PORT=9998
+    volumes:
+      - ./config/tribe/app:/var/www/html
+      - ./applications/custom:/var/www/html/custom
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+      - ./config/junction/dist:/var/www/junction/dist
+      - ./uploads/.versions:/var/www/versions
+      - .:/var/www/project
+    command: sh -c "sh /var/www/project/config/tribe/composer.sh && php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  php_junction:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_junction
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config/junction/dist:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+    command: >
+      sh -c "if [ -f composer.json ]; then composer install --no-interaction --optimize-autoloader &&
+           { chown -R 33:33 vendor composer.lock || true; }; fi &&
+           php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  php_dist:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_dist
+    restart: unless-stopped
+    env_file:
+      - .env
+    working_dir: /var/www/html/uploads/sites/dist-php
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+    command: >
+      sh -c "if [ -f composer.json ]; then composer install --no-interaction --optimize-autoloader; fi &&
+           php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_tribe:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_tribe
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${TRIBE_PORT:-13000}:80"
+    volumes:
+      - ./config/tribe/app:/var/www/html
+      - ./applications/custom:/var/www/html/custom
+      - ./uploads:/var/www/html/uploads
+      - ./config/tribe/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - tribe_caddy_data:/data
+      - tribe_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_tribe:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  caddy_junction:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_junction
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${JUNCTION_PORT:-13002}:80"
+    volumes:
+      - ./config/junction/dist:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./config/junction/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - junction_caddy_data:/data
+      - junction_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_junction:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  caddy_dist:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_dist
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DIST_PORT:-13003}:80"
+    volumes:
+      - ./uploads/sites:/srv/sites:ro
+      - ./config/dist/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_php_dist:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_php_dist
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DIST_PHP_PORT:-13004}:80"
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./config/dist-php/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - dist_php_caddy_data:/data
+      - dist_php_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_dist:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  cronicle:
+    image: soulteary/cronicle:latest
+    container_name: ${PROJECT_NAME}_cronicle
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${CRONICLE_PORT:-13007}:3012"
+    volumes:
+      - ./uploads/cronicle/data:/opt/cronicle/data
+      - ./uploads/cronicle/logs:/opt/cronicle/logs
+      - ./uploads/cronicle/plugins:/opt/cronicle/plugins
+    environment:
+      - CRONICLE_base_app_url=http://${BARE_URL:-localhost}:${CRONICLE_PORT:-13007}
+      - CRONICLE_secret_key=${CRONICLE_SECRET_KEY:-changeme_cronicle_key}
+      - CRONICLE_log_dir=/opt/cronicle/logs
+      - CRONICLE_log_keep_days=${CRONICLE_LOG_KEEP_DAYS:-30}
+      - TZ=${DEFAULT_TIMEZONE:-Asia/Kolkata}
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  centrifugo:
+    image: centrifugo/centrifugo:v6
+    container_name: ${PROJECT_NAME}_centrifugo
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${CENTRIFUGO_PORT:-13008}:8000"
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${CENTRIFUGO_ADMIN_PORT:-13009}:9000"
+    volumes:
+      - ./uploads/centrifugo:/centrifugo/data
+      - ./config/centrifugo/config.json:/centrifugo/data/config.json
+      - ./config/centrifugo/entrypoint.sh:/centrifugo/entrypoint.sh:ro
+    command: sh /centrifugo/entrypoint.sh
+    environment:
+      - CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY=${CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY:-changeme_centrifugo_secret}
+      - CENTRIFUGO_HTTP_API_KEY=${CENTRIFUGO_HTTP_API_KEY:-changeme_centrifugo_api_key}
+      - CENTRIFUGO_ADMIN_PASSWORD=${CENTRIFUGO_ADMIN_PASSWORD:-changeme_admin_password}
+      - CENTRIFUGO_ADMIN_SECRET=${CENTRIFUGO_ADMIN_SECRET:-changeme_admin_secret}
+      - ALLOW_ALL_CONNECTIONS_DANGEROUSLY=${ALLOW_ALL_CONNECTIONS_DANGEROUSLY:-false}
+      - BARE_URL=${BARE_URL:-}
+      - TRIBE_API_URL=${TRIBE_API_URL:-}
+      - JUNCTION_URL=${JUNCTION_URL:-}
+      - DIST_URL=${DIST_URL:-}
+      - DIST_PHP_URL=${DIST_PHP_URL:-}
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+networks:
+  tribe_network:
+    name: ${LOOM_PROJECT_NAME}_network
+    external: true
+
+##  for server with multiple dockers, manage IP manually
+#   ipam:
+#     config:
+#       - subnet: 172.30.0.0/24
+#         gateway: 172.30.0.1
+
+volumes:
+  junction_caddy_data:
+    name: ${PROJECT_NAME}_junction_caddy_data
+  junction_caddy_config:
+    name: ${PROJECT_NAME}_junction_caddy_config
+  tribe_caddy_data:
+    name: ${PROJECT_NAME}_tribe_caddy_data
+  tribe_caddy_config:
+    name: ${PROJECT_NAME}_tribe_caddy_config
+  dist_php_caddy_data:
+    name: ${PROJECT_NAME}_dist_php_caddy_data
+  dist_php_caddy_config:
+    name: ${PROJECT_NAME}_dist_php_caddy_config

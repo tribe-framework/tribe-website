@@ -1,0 +1,462 @@
+services:
+  mysql:
+    image: mysql:9
+    container_name: ${DB_HOST}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - ./uploads/mysql:/var/lib/mysql
+      - ./config/mysql/my.cnf:/etc/mysql/conf.d/custom.cnf:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - tribe_network
+
+  setup:
+    image: alpine:3
+    container_name: ${PROJECT_NAME}_setup
+    volumes:
+      - ./config:/config
+      - ./uploads:/uploads
+      - ./logs:/logs
+      - .:/workdir
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /workdir
+    command: sh -c "apk add --no-cache curl unzip bash docker-cli && bash ./config/setup.sh && touch /tmp/setup_complete && tail -f /dev/null"
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/setup_complete"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  tika:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM apache/tika:latest-full
+        USER root
+        RUN apt-get update && \
+            apt-get install -y --no-install-recommends tesseract-ocr-hin && \
+            rm -rf /var/lib/apt/lists/*
+        USER 35002
+    image: ${PROJECT_NAME}_tika:latest
+    container_name: ${PROJECT_NAME}_tika
+    restart: unless-stopped
+    environment:
+      - TIKA_OCR_STRATEGY=OCR_AND_TEXT_EXTRACTION
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9998/version || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  php_tribe:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_tribe
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+      - TIKA_HOST=${TIKA_HOST}
+      - TIKA_PORT=9998
+    volumes:
+      - ./config/tribe/app:/var/www/html
+      - ./applications/custom:/var/www/html/custom
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+      - ./config/junction/dist:/var/www/junction/dist
+      - ./uploads/.versions:/var/www/versions
+      - .:/var/www/project
+    command: sh -c "sh /var/www/project/config/tribe/composer.sh && php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+      tika:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  php_junction:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_junction
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config/junction/dist:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+    command: >
+      sh -c "if [ -f composer.json ]; then composer install --no-interaction --optimize-autoloader &&
+           { chown -R 33:33 vendor composer.lock || true; }; fi &&
+           php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  php_dist:
+    image: tribeframework/tribe-core:v1.6
+    container_name: ${PROJECT_NAME}_php_dist
+    restart: unless-stopped
+    env_file:
+      - .env
+    working_dir: /var/www/html/uploads/sites/dist-php
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./logs:/var/log
+    command: >
+      sh -c "if [ -f composer.json ]; then composer install --no-interaction --optimize-autoloader; fi &&
+           php-fpm"
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_tribe:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_tribe
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${TRIBE_PORT:-12000}:80"
+    volumes:
+      - ./config/tribe/app:/var/www/html
+      - ./applications/custom:/var/www/html/custom
+      - ./uploads:/var/www/html/uploads
+      - ./config/tribe/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - tribe_caddy_data:/data
+      - tribe_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_tribe:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:5
+    container_name: ${PROJECT_NAME}_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: ${DB_HOST}
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 2G
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_phpmyadmin:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_phpmyadmin
+    restart: unless-stopped
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PHPMYADMIN_PORT:-12001}:80"
+    volumes:
+      - ./config/phpmyadmin/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - phpmyadmin_caddy_data:/data
+      - phpmyadmin_caddy_config:/config
+    depends_on:
+      phpmyadmin:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  caddy_junction:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_junction
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${JUNCTION_PORT:-12002}:80"
+    volumes:
+      - ./config/junction/dist:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./config/junction/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - junction_caddy_data:/data
+      - junction_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_junction:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  caddy_dist:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_dist
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DIST_PORT:-12003}:80"
+    volumes:
+      - ./uploads/sites:/srv/sites:ro
+      - ./config/dist/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_php_dist:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_php_dist
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DIST_PHP_PORT:-12004}:80"
+    volumes:
+      - ./uploads:/var/www/html/uploads
+      - ./config/dist-php/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - dist_php_caddy_data:/data
+      - dist_php_caddy_config:/config
+    depends_on:
+      setup:
+        condition: service_healthy
+      php_dist:
+        condition: service_started
+    networks:
+      - tribe_network
+
+  cronicle:
+    image: soulteary/cronicle:latest
+    container_name: ${PROJECT_NAME}_cronicle
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${CRONICLE_PORT:-12007}:3012"
+    volumes:
+      - ./uploads/cronicle/data:/opt/cronicle/data
+      - ./uploads/cronicle/logs:/opt/cronicle/logs
+      - ./uploads/cronicle/plugins:/opt/cronicle/plugins
+    environment:
+      - CRONICLE_base_app_url=http://${BARE_URL:-localhost}:${CRONICLE_PORT:-12007}
+      - CRONICLE_secret_key=${CRONICLE_SECRET_KEY:-changeme_cronicle_key}
+      - CRONICLE_log_dir=/opt/cronicle/logs
+      - CRONICLE_log_keep_days=${CRONICLE_LOG_KEEP_DAYS:-30}
+      - TZ=${DEFAULT_TIMEZONE:-Asia/Kolkata}
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  typesense:
+    image: typesense/typesense:30.1
+    container_name: ${PROJECT_NAME}_typesense
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${TYPESENSE_PORT:-12006}:8108"
+    volumes:
+      - ./uploads/typesense:/data
+    environment:
+      - TYPESENSE_API_KEY=${TYPESENSE_API_KEY:-xyz}
+      - TYPESENSE_DATA_DIR=/data
+      - TYPESENSE_ENABLE_CORS=true
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  centrifugo:
+    image: centrifugo/centrifugo:v6
+    container_name: ${PROJECT_NAME}_centrifugo
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${CENTRIFUGO_PORT:-12008}:8000"
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${CENTRIFUGO_ADMIN_PORT:-12009}:9000"
+    volumes:
+      - ./uploads/centrifugo:/centrifugo/data
+      - ./config/centrifugo/config.json:/centrifugo/data/config.json
+      - ./config/centrifugo/entrypoint.sh:/centrifugo/entrypoint.sh:ro
+    command: sh /centrifugo/entrypoint.sh
+    environment:
+      - CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY=${CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY:-changeme_centrifugo_secret}
+      - CENTRIFUGO_HTTP_API_KEY=${CENTRIFUGO_HTTP_API_KEY:-changeme_centrifugo_api_key}
+      - CENTRIFUGO_ADMIN_PASSWORD=${CENTRIFUGO_ADMIN_PASSWORD:-changeme_admin_password}
+      - CENTRIFUGO_ADMIN_SECRET=${CENTRIFUGO_ADMIN_SECRET:-changeme_admin_secret}
+      - ALLOW_ALL_CONNECTIONS_DANGEROUSLY=${ALLOW_ALL_CONNECTIONS_DANGEROUSLY:-false}
+      - BARE_URL=${BARE_URL:-}
+      - TRIBE_API_URL=${TRIBE_API_URL:-}
+      - JUNCTION_URL=${JUNCTION_URL:-}
+      - DIST_URL=${DIST_URL:-}
+      - DIST_PHP_URL=${DIST_PHP_URL:-}
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  plausible_db:
+    image: postgres:16-alpine
+    container_name: ${PROJECT_NAME}_plausible_db
+    restart: unless-stopped
+    volumes:
+      - ./uploads/plausible/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_PASSWORD=${PLAUSIBLE_DB_PASSWORD:-changeme_plausible_db}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  plausible_events_db:
+    image: clickhouse/clickhouse-server:24.12-alpine
+    container_name: ${PROJECT_NAME}_plausible_events_db
+    restart: unless-stopped
+    volumes:
+      - ./uploads/plausible/event-data:/var/lib/clickhouse
+      - ./uploads/plausible/event-logs:/var/log/clickhouse-server
+      - ./config/plausible/clickhouse/logs.xml:/etc/clickhouse-server/config.d/logs.xml:ro
+      - ./config/plausible/clickhouse/ipv4-only.xml:/etc/clickhouse-server/config.d/ipv4-only.xml:ro
+      - ./config/plausible/clickhouse/low-resources.xml:/etc/clickhouse-server/config.d/low-resources.xml:ro
+      - ./config/plausible/clickhouse/default-profile-low-resources-overrides.xml:/etc/clickhouse-server/users.d/default-profile-low-resources-overrides.xml:ro
+    environment:
+      - CLICKHOUSE_SKIP_USER_SETUP=1
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O - http://127.0.0.1:8123/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      setup:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3
+    container_name: ${PROJECT_NAME}_plausible
+    restart: unless-stopped
+    command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
+    volumes:
+      - ./uploads/plausible/data:/var/lib/plausible
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    environment:
+      - TMPDIR=/var/lib/plausible/tmp
+      - HTTP_PORT=8000
+      - BASE_URL=${PLAUSIBLE_BASE_URL:-http://localhost:12005}
+      - SECRET_KEY_BASE=${PLAUSIBLE_SECRET_KEY_BASE}
+      - TOTP_VAULT_KEY=${PLAUSIBLE_TOTP_VAULT_KEY}
+      - DISABLE_REGISTRATION=${PLAUSIBLE_DISABLE_REGISTRATION:-invite_only}
+      - DATABASE_URL=postgres://postgres:${PLAUSIBLE_DB_PASSWORD:-changeme_plausible_db}@${PROJECT_NAME}_plausible_db:5432/plausible_db
+      - CLICKHOUSE_DATABASE_URL=http://${PROJECT_NAME}_plausible_events_db:8123/plausible_events_db
+    depends_on:
+      plausible_db:
+        condition: service_healthy
+      plausible_events_db:
+        condition: service_healthy
+    networks:
+      - tribe_network
+
+  caddy_plausible:
+    image: caddy:2-alpine
+    container_name: ${PROJECT_NAME}_caddy_plausible
+    restart: unless-stopped
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME}
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PLAUSIBLE_PORT:-12005}:80"
+    volumes:
+      - ./config/plausible/Caddyfile:/etc/caddy/Caddyfile
+      - ./logs:/var/log/caddy
+      - plausible_caddy_data:/data
+      - plausible_caddy_config:/config
+    depends_on:
+      plausible:
+        condition: service_started
+    networks:
+      - tribe_network
+
+networks:
+  tribe_network:
+    name: ${PROJECT_NAME}_network
+
+##  for server with multiple dockers, manage IP manually
+#   ipam:
+#     config:
+#       - subnet: 172.30.0.0/24
+#         gateway: 172.30.0.1
+
+volumes:
+  junction_caddy_data:
+    name: ${PROJECT_NAME}_junction_caddy_data
+  junction_caddy_config:
+    name: ${PROJECT_NAME}_junction_caddy_config
+  tribe_caddy_data:
+    name: ${PROJECT_NAME}_tribe_caddy_data
+  tribe_caddy_config:
+    name: ${PROJECT_NAME}_tribe_caddy_config
+  dist_php_caddy_data:
+    name: ${PROJECT_NAME}_dist_php_caddy_data
+  dist_php_caddy_config:
+    name: ${PROJECT_NAME}_dist_php_caddy_config
+  plausible_caddy_data:
+    name: ${PROJECT_NAME}_plausible_caddy_data
+  plausible_caddy_config:
+    name: ${PROJECT_NAME}_plausible_caddy_config
+  phpmyadmin_caddy_data:
+    name: ${PROJECT_NAME}_phpmyadmin_caddy_data
+  phpmyadmin_caddy_config:
+    name: ${PROJECT_NAME}_phpmyadmin_caddy_config

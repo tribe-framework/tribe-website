@@ -33,7 +33,10 @@ mkdir -p \
     /uploads/cronicle/logs \
     /uploads/cronicle/plugins \
     /uploads/centrifugo \
-    /uploads/plausible/data/tmp
+    /uploads/plausible/data/tmp \
+    /uploads/.versions
+
+mkdir -p /logs
 
 # Default: www-data owns everything (php-fpm needs read/write across uploads)
 chown -R 33:33 /uploads
@@ -57,15 +60,17 @@ chown -R 1000:1000 /uploads/typesense 2>/dev/null || true
 #   files:       664 — owner+group rw, others r
 find /uploads -type d \
     -not -path "/uploads/mysql*" \
+    -not -path "/uploads/.versions*" \
     -exec chmod 775 {} +
 
 find /uploads -type f \
     -not -path "/uploads/mysql*" \
+    -not -path "/uploads/.versions*" \
     -exec chmod 664 {} +
 
-mkdir -p /applications/.versions /applications/junction/dist
+mkdir -p /config/junction/dist /workdir/applications/custom
 
-if [ ! -f /applications/junction/dist/index.php ]; then
+if [ ! -f /config/junction/dist/index.php ]; then
     echo "📦 Installing latest Junction..."
     JUNCTION_TMP=$(mktemp -d)
     if ! curl -fsSL -o "$JUNCTION_TMP/dist.zip" https://github.com/tribe-framework/junction/raw/refs/heads/master/dist.zip; then
@@ -75,9 +80,9 @@ if [ ! -f /applications/junction/dist/index.php ]; then
         JUNCTION_ROOT="$JUNCTION_TMP/extracted"
         [ -f "$JUNCTION_ROOT/index.php" ] || JUNCTION_ROOT="$JUNCTION_TMP/extracted/dist"
         if [ -f "$JUNCTION_ROOT/index.php" ]; then
-            cp -a "$JUNCTION_ROOT/." /applications/junction/dist/
-            mkdir -p /applications/.versions/junction
-            printf '{"tag":"%s","installed_at":%s}\n' "$JUNCTION_TAG" "$(date +%s)" > /applications/.versions/junction/installed.json
+            cp -a "$JUNCTION_ROOT/." /config/junction/dist/
+            mkdir -p /uploads/.versions/junction
+            printf '{"tag":"%s","installed_at":%s}\n' "$JUNCTION_TAG" "$(date +%s)" > /uploads/.versions/junction/installed.json
             echo "✅ Junction $JUNCTION_TAG installed!"
         else
             echo "⚠️  Junction's dist.zip has no index.php, skipping"
@@ -88,17 +93,20 @@ if [ ! -f /applications/junction/dist/index.php ]; then
     rm -rf "$JUNCTION_TMP"
 fi
 
-chown -R 33:33 /applications/.versions
-chown 33:33 /applications/tribe
-if [ -d /applications/tribe/vendor ]; then
-    chown -R 33:33 /applications/tribe/vendor
+chown -R 33:33 /uploads/.versions
+chown 33:33 /config/tribe/app
+if [ -d /config/tribe/app/vendor ]; then
+    chown -R 33:33 /config/tribe/app/vendor
 fi
-if [ -f /applications/tribe/composer.lock ]; then
-    chown 33:33 /applications/tribe/composer.lock
+if [ -f /config/tribe/app/composer.lock ]; then
+    chown 33:33 /config/tribe/app/composer.lock
 fi
-if [ -d /applications/junction/dist ]; then
-    find /applications/junction/dist -path /applications/junction/dist/uploads -prune -o -exec chown 33:33 {} +
+if [ -d /config/junction/dist ]; then
+    find /config/junction/dist -path /config/junction/dist/uploads -prune -o -exec chown 33:33 {} +
 fi
+
+find /workdir \( -path /workdir/applications -o -path /workdir/uploads -o -path /workdir/logs -o -path /workdir/.git -o -path /workdir/config/junction/dist -o -path /workdir/config/tribe/app/vendor \) -prune \
+    -o -type d -exec chgrp 33 {} + -exec chmod g+w {} + 2>/dev/null || true
 
 echo "✅ File permissions set!"
 

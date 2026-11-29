@@ -1,0 +1,26 @@
+{
+    "name": "tribe/tribe",
+    "description": "Tribe is a project management framework by Wildfire.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "tribe/core": "^5.2",
+        "vlucas/phpdotenv": "^5.2",
+        "alsvanzelf/jsonapi": "^2.4",
+        "phpmailer/phpmailer": "^6.7",
+        "guzzlehttp/guzzle": "^7.7",
+        "wikimedia/composer-merge-plugin": "^2.1"
+    },
+    "extra": {
+        "merge-plugin": {
+            "include": ["custom/composer.json"],
+            "recurse": false,
+            "merge-dev": false
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "wikimedia/composer-merge-plugin": true
+        }
+    }
+}
