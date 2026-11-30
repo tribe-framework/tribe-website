@@ -930,7 +930,8 @@ import ManualScripts from '../components/manual-scripts';
               <dd class="text-muted small mb-2">Scheduler for recurring jobs,
                 with a web UI.</dd>
               <dt>Plausible</dt>
-              <dd class="text-muted small mb-2">Self-hosted web analytics.</dd>
+              <dd class="text-muted small mb-2">Self-hosted web analytics. Runs only in the
+                Loom and Tor setups.</dd>
               <dt>phpMyAdmin</dt>
               <dd class="text-muted small mb-2">Web UI for browsing and managing
                 MySQL databases.</dd>
@@ -1174,7 +1175,7 @@ import ManualScripts from '../components/manual-scripts';
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >plausible/</td><td class="text-muted">Caddyfile and
-                        ClickHouse settings</td></tr>
+                        ClickHouse settings (Loom and Tor only)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >centrifugo/</td><td class="text-muted"><code
@@ -1260,7 +1261,7 @@ import ManualScripts from '../components/manual-scripts';
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >plausible/</td><td class="text-muted">Plausible PostgreSQL
-                    and ClickHouse data</td></tr>
+                    and ClickHouse data (Loom and Tor only)</td></tr>
                 <tr><td class="font-monospace text-nowrap pe-3">tor/</td><td
                     class="text-muted"
                   >Hidden service private keys and

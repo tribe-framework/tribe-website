@@ -202,25 +202,19 @@ import ManualScripts from '../components/manual-scripts';
 
           <h6 class="mt-4 mb-2">Supporting Services</h6>
           <div class="row g-3">
-            <div class="col-md-3">
-              <div class="service-link-card">
-                <h6>Plausible</h6>
-                <a href="http://localhost:12005" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">localhost:12005</a>
-              </div>
-            </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
               <div class="service-link-card">
                 <h6>Typesense</h6>
                 <span class="d-block mb-1 font-monospace text-muted">localhost:12006</span>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
               <div class="service-link-card">
                 <h6>Cronicle</h6>
                 <a href="http://localhost:12007" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">localhost:12007</a>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
               <div class="service-link-card">
                 <h6>Centrifugo</h6>
                 <span class="d-block mb-1 font-monospace text-muted">localhost:12008</span>

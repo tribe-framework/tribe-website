@@ -25,6 +25,7 @@ import ManualScripts from '../components/manual-scripts';
 			<div class="mt-2">
 				<span class="badge bg-dark me-1">MySQL</span>
 				<span class="badge bg-dark me-1">Tika</span>
+				<span class="badge bg-dark me-1">Plausible</span>
 				<span class="badge bg-dark me-1">Caddy</span>
 				<span class="badge bg-dark">Docker</span>
 			</div>
@@ -63,6 +64,7 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Tika — document text extraction</li>
 										<li>phpMyAdmin, Typesense — shared, Threads don't run their
 											own</li>
+										<li>Plausible — shared analytics, added by the Loom overlay</li>
 									</ul>
 								</div>
 							</div>
@@ -115,7 +117,10 @@ import ManualScripts from '../components/manual-scripts';
 										and publishes MySQL (<code>3306</code>) and Tika
 										(<code>9998</code>) on
 										<code>ADMIN_BIND_ADDRESS</code>
-										for admin access.</p>
+										for admin access. It also adds Plausible
+										(<code>PLAUSIBLE_PORT</code>, default
+										<code>12005</code>), which the standard stack does not
+										include.</p>
 								</div>
 							</div>
 						</div>
@@ -143,7 +148,7 @@ import ManualScripts from '../components/manual-scripts';
 						generate the shared stack's
 						<code>.env</code>
 						with the
-						<strong>tribe</strong>
+						<strong>loom</strong>
 						target and each Thread's with the
 						<strong>thread</strong>
 						target of the

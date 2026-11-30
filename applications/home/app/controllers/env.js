@@ -60,11 +60,16 @@ const PORT_FIELDS = [
   { key: 'JUNCTION_PORT', label: 'Junction Port', hide: true },
   { key: 'DIST_PORT', label: 'Dist Port', hide: true },
   { key: 'DIST_PHP_PORT', label: 'Dist PHP Port', hide: true },
-  { key: 'PLAUSIBLE_PORT', label: 'Plausible Port', hide: true },
   { key: 'TYPESENSE_PORT', label: 'Typesense Port', hide: true },
   { key: 'CRONICLE_PORT', label: 'Cronicle Port', hide: true },
   { key: 'CENTRIFUGO_PORT', label: 'Centrifugo Port', hide: true },
   { key: 'CENTRIFUGO_ADMIN_PORT', label: 'Centrifugo Admin Port', hide: true },
+];
+
+const LOOM_PORT_FIELDS = [
+  ...PORT_FIELDS.slice(0, 5),
+  { key: 'PLAUSIBLE_PORT', label: 'Plausible Port', hide: true },
+  ...PORT_FIELDS.slice(5),
 ];
 
 const APPLICATION_FIELDS = (email) => [
@@ -186,7 +191,7 @@ const PLAUSIBLE_FIELDS = [
     label: 'Plausible Base URL',
     hide: true,
     placeholder: 'https://analytics.domain.tld',
-    comment: 'Plausible Analytics (optional)',
+    comment: 'Plausible Analytics (Loom and Tor only)',
   },
   {
     key: 'PLAUSIBLE_SECRET_KEY_BASE',
@@ -271,36 +276,39 @@ const TAIL_FIELDS = [
   },
 ];
 
+const stackSchema = (loom) => [
+  {
+    key: 'PROJECT_NAME',
+    label: 'Project Name',
+    placeholder: 'tribe',
+    comment: 'Project Identity',
+  },
+  ...APPLICATION_FIELDS('tribe@domain.tld'),
+  ...DATABASE_FIELDS(true, true),
+  ...(loom ? LOOM_PORT_FIELDS : PORT_FIELDS),
+  ...DIST_FIELDS,
+  ...JUNCTION_FIELDS('http://localhost:12000'),
+  ...(loom ? PLAUSIBLE_FIELDS : []),
+  {
+    key: 'TYPESENSE_SHOW_PUBLIC_OBJECTS_ONLY',
+    label: 'Typesense Public Only',
+    hide: true,
+    placeholder: 'true',
+    comment: 'Typesense and Search',
+  },
+  {
+    key: 'TYPESENSE_API_KEY',
+    label: 'Typesense API Key',
+    hide: true,
+    placeholder: 'xyz',
+  },
+  ...TIKA_FIELDS(null),
+  ...TAIL_FIELDS,
+];
+
 const SCHEMAS = {
-  tribe: [
-    {
-      key: 'PROJECT_NAME',
-      label: 'Project Name',
-      placeholder: 'tribe',
-      comment: 'Project Identity',
-    },
-    ...APPLICATION_FIELDS('tribe@domain.tld'),
-    ...DATABASE_FIELDS(true, true),
-    ...PORT_FIELDS,
-    ...DIST_FIELDS,
-    ...JUNCTION_FIELDS('http://localhost:12000'),
-    ...PLAUSIBLE_FIELDS,
-    {
-      key: 'TYPESENSE_SHOW_PUBLIC_OBJECTS_ONLY',
-      label: 'Typesense Public Only',
-      hide: true,
-      placeholder: 'true',
-      comment: 'Typesense and Search',
-    },
-    {
-      key: 'TYPESENSE_API_KEY',
-      label: 'Typesense API Key',
-      hide: true,
-      placeholder: 'xyz',
-    },
-    ...TIKA_FIELDS(null),
-    ...TAIL_FIELDS,
-  ],
+  tribe: stackSchema(false),
+  loom: stackSchema(true),
   thread: [
     {
       key: 'PROJECT_NAME',
@@ -318,7 +326,6 @@ const SCHEMAS = {
     ...PORT_FIELDS,
     ...DIST_FIELDS,
     ...JUNCTION_FIELDS('http://localhost:13000'),
-    ...PLAUSIBLE_FIELDS,
     ...TIKA_FIELDS('Transcribe for Search'),
     ...TAIL_FIELDS,
   ],
@@ -407,7 +414,7 @@ export default class EnvController extends Controller {
   }
 
   get targets() {
-    return ['tribe', 'thread', 'junction', 'ember-tribe'];
+    return ['tribe', 'loom', 'thread', 'junction', 'ember-tribe'];
   }
 
   get portBaseHint() {

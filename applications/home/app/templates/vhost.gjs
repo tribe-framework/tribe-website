@@ -76,7 +76,7 @@ import ManualScripts from '../components/manual-scripts';
                 <tr><td>dist-php</td><td><code>DIST_PHP_URL</code></td><td
                   ><code>DIST_PHP_PORT</code>
                     (12004)</td><td>Offered</td></tr>
-                <tr><td>plausible</td><td><code
+                <tr><td>plausible (Loom and Tor only)</td><td><code
                     >PLAUSIBLE_BASE_URL</code></td><td><code
                     >PLAUSIBLE_PORT</code>
                     (12005)</td><td>—</td></tr>

@@ -60,9 +60,11 @@ import ManualScripts from '../components/manual-scripts';
                   <h6><strong>Adds</strong></h6>
                   <p class="small text-muted mb-0">A
                     <code>tor</code>
-                    daemon container that creates 5 hidden services: Tribe,
-                    Junction, Dist, Dist PHP and phpMyAdmin. Keys are generated on first boot and stored
-                    in
+                    daemon container that creates 6 hidden services: Tribe,
+                    Junction, Dist, Dist PHP, phpMyAdmin and Plausible. It also
+                    adds the Plausible analytics containers, which the standard
+                    stack does not include. Keys are generated on first boot and
+                    stored in
                     <code>uploads/tor/</code>.</p>
                 </div>
               </div>
@@ -167,12 +169,14 @@ import ManualScripts from '../components/manual-scripts';
             <strong><i class="fa-solid fa-ban me-1"></i>Analytics warning:</strong>
             Do
             <strong>not</strong>
-            configure Plausible or any clearnet analytics service — it
-            deanonymises visitors. Leave
-            <code>PLAUSIBLE_AUTH</code>
+            configure any clearnet analytics service — it deanonymises
+            visitors. Use the bundled Plausible, which is served as its own
+            hidden service. Set
+            <code>PLAUSIBLE_SECRET_KEY_BASE</code>,
+            <code>PLAUSIBLE_TOTP_VAULT_KEY</code>
             and
-            <code>PLAUSIBLE_DOMAIN</code>
-            blank.
+            <code>PLAUSIBLE_DB_PASSWORD</code>
+            in <code>.env</code>.
           </div>
         </div>
       </div>
@@ -215,7 +219,8 @@ import ManualScripts from '../components/manual-scripts';
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://ghi789...onion<br
               />
               dist-php &nbsp;&nbsp;&nbsp;&nbsp;http://jkl012...onion<br />
-              phpmyadmin &nbsp;&nbsp;http://mno345...onion
+              phpmyadmin &nbsp;&nbsp;http://mno345...onion<br />
+              plausible &nbsp;&nbsp;&nbsp;&nbsp;http://pqr678...onion
             </code>
           </div>
         </div>

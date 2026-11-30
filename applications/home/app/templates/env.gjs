@@ -18,7 +18,7 @@ import ManualPageNav from '../components/manual-page-nav';
       <h4 class="mb-1"><i class="fa-solid fa-file-code me-2"></i>Env File Maker</h4>
       <p class="text-muted mb-0 small">Fill in the fields to generate a
         <code>.env</code>
-        file for the shared stack, a Thread, Junction development or an
+        file for a standalone Tribe, the Loom shared stack, a Thread, Junction development or an
         ember-tribe app.</p>
     </div>
 
