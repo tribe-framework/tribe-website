@@ -11,7 +11,6 @@ Router.map(function () {
   this.route('frontend');
   this.route('backend');
   this.route('loom');
-  this.route('tor');
   this.route('structure');
   this.route('ai');
   this.route('ubuntu');

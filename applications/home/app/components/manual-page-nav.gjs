@@ -24,7 +24,6 @@ import { LinkTo } from '@ember/routing';
             {{if
               (or
                 (eq @activePage 'loom')
-                (eq @activePage 'tor')
                 (eq @activePage 'ai')
                 (eq @activePage 'structure')
               )
@@ -117,14 +116,6 @@ import { LinkTo } from '@ember/routing';
               class="dropdown-item {{if (eq @activePage 'backup') 'active'}}"
             >
               Restic Volume Backup
-            </LinkTo>
-          </li>
-          <li>
-            <LinkTo
-              @route="tor"
-              class="dropdown-item {{if (eq @activePage 'tor') 'active'}}"
-            >
-              Tor: Onion Network
             </LinkTo>
           </li>
           <li>

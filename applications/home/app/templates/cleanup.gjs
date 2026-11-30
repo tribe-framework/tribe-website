@@ -37,7 +37,7 @@ import ManualScripts from '../components/manual-scripts';
 					<ul class="small">
 						<li><code>uploads/</code>
 							holds the MySQL data, uploaded files, deployed sites, Cronicle,
-							Centrifugo, Plausible and Tor data.</li>
+							Centrifugo and Plausible data.</li>
 						<li><code>.env</code>
 							holds the passwords and settings.</li>
 					</ul>
@@ -110,9 +110,7 @@ import ManualScripts from '../components/manual-scripts';
 						<code>config/docker-compose.thread.yml</code>, and the thread has
 						<code>LOOM_PROJECT_NAME</code>
 						in its
-						<code>.env</code>. A Tor installation also has
-						<code>docker-compose.tor.yml</code>
-						in its root. The next steps differ for each.
+						<code>.env</code>. The next steps differ for each.
 					</div>
 				</div>
 			</div>
@@ -168,7 +166,7 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Stop and remove containers docker compose down volumes network thread tor"
+				data-step-name="Stop and remove containers docker compose down volumes network thread"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">4</span>
@@ -179,40 +177,15 @@ import ManualScripts from '../components/manual-scripts';
 					<p>This stops every container of the installation and removes the
 						containers, the Caddy volumes and the
 						<code>PROJECT_NAME_network</code>
-						network. Run the command that matches your installation:</p>
+						network. Run this command:</p>
 
-					<div class="row g-3">
-						<div class="col-md-6">
-							<div class="card method-item h-100">
-								<div class="card-body">
-									<h6><strong>Standard or Loom thread</strong></h6>
-									<div class="command-block mb-0">
-										<button
-											class="btn btn-sm copy-btn-block"
-											onclick="copyCmd('docker compose down -v --remove-orphans', this)"
-											type="button"
-										>Copy</button>
-										<code>docker compose down -v --remove-orphans</code>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="card method-item h-100">
-								<div class="card-body">
-									<h6><strong>Tor</strong></h6>
-									<div class="command-block mb-0">
-										<button
-											class="btn btn-sm copy-btn-block"
-											onclick="copyCmd('docker compose -f docker-compose.yml -f docker-compose.tor.yml down -v --remove-orphans', this)"
-											type="button"
-										>Copy</button>
-										<code>docker compose -f docker-compose.yml -f
-											docker-compose.tor.yml down -v --remove-orphans</code>
-									</div>
-								</div>
-							</div>
-						</div>
+					<div class="command-block mb-0">
+						<button
+							class="btn btn-sm copy-btn-block"
+							onclick="copyCmd('docker compose down -v --remove-orphans', this)"
+							type="button"
+						>Copy</button>
+						<code>docker compose down -v --remove-orphans</code>
 					</div>
 
 					<div class="alert alert-warning mt-3 mb-0">
@@ -235,7 +208,7 @@ import ManualScripts from '../components/manual-scripts';
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
 				<div class="step-body">
-					<p>Skip this step for a standard or Tor installation. Its database
+					<p>Skip this step for a standard installation. Its database
 						lives in
 						<code>uploads/mysql</code>
 						and is deleted in step 7.</p>

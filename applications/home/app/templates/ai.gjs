@@ -416,7 +416,7 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Tribe compose files infrastructure Docker multi-tenant Loom Tor AI context"
+				data-step-name="Tribe compose files infrastructure Docker multi-tenant Loom AI context"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">6</span>
@@ -426,15 +426,15 @@ import ManualScripts from '../components/manual-scripts';
 				</div>
 				<div class="step-body">
 					<p>
-						For Docker configuration, environment setup, multi-tenant Loom
-						provisioning, or Tor onion service configuration, the compose files
+						For Docker configuration, environment setup or multi-tenant Loom
+						provisioning, the compose files
 						in
 						<code>config/</code>
-						and the Tor README give the AI exact service names, port
+						give the AI exact service names, port
 						conventions and environment variable names.
 					</p>
 					<div class="row g-3">
-						<div class="col-md-4">
+						<div class="col-md-6">
 							<div class="card method-item h-100">
 								<div class="card-body">
 									<h6 class="mb-2"><strong>Tribe (standard)</strong></h6>
@@ -449,7 +449,7 @@ import ManualScripts from '../components/manual-scripts';
 								</div>
 							</div>
 						</div>
-						<div class="col-md-4">
+						<div class="col-md-6">
 							<div class="card method-item h-100">
 								<div class="card-body">
 									<h6 class="mb-2"><strong>Loom (multi-tenant)</strong></h6>
@@ -461,21 +461,6 @@ import ManualScripts from '../components/manual-scripts';
 										class="btn btn-sm btn-outline-dark"
 										rel="noopener noreferrer"
 									>docker-compose.thread.yml</a>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4">
-							<div class="card method-item h-100">
-								<div class="card-body">
-									<h6 class="mb-2"><strong>Tor (onion)</strong></h6>
-									<p class="small text-muted mb-2">Hidden service setup, onion
-										address generation, compose overlay structure.</p>
-									<a
-										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/tor/README.tor.md"
-										target="_blank"
-										class="btn btn-sm btn-outline-dark"
-										rel="noopener noreferrer"
-									>Tor README</a>
 								</div>
 							</div>
 						</div>
@@ -545,11 +530,6 @@ import ManualScripts from '../components/manual-scripts';
 							<tr>
 								<td>Configure multi-tenant Loom setup</td>
 								<td><code>docker-compose.thread.yml</code></td>
-								<td><code>docker-compose.tribe.yml</code></td>
-							</tr>
-							<tr>
-								<td>Set up Tor / onion services</td>
-								<td>Tor README</td>
 								<td><code>docker-compose.tribe.yml</code></td>
 							</tr>
 							<tr>

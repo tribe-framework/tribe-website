@@ -931,7 +931,7 @@ import ManualScripts from '../components/manual-scripts';
                 with a web UI.</dd>
               <dt>Plausible</dt>
               <dd class="text-muted small mb-2">Self-hosted web analytics. Runs only in the
-                Loom and Tor setups.</dd>
+                Loom setup.</dd>
               <dt>phpMyAdmin</dt>
               <dd class="text-muted small mb-2">Web UI for browsing and managing
                 MySQL databases.</dd>
@@ -987,26 +987,6 @@ import ManualScripts from '../components/manual-scripts';
                 includes
                 <code>config/docker-compose.thread.yml</code>. Has its own
                 database, uploads, ports, Tribe, Junction and dist sites.</dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card method-item h-100">
-          <div class="card-body">
-            <h6 class="mb-3"><strong>Tor (Onion Services)</strong></h6>
-            <dl class="mb-0">
-              <dt>Tor</dt>
-              <dd class="text-muted small mb-2">Overlay mode that routes all
-                traffic through
-                <code>.onion</code>
-                services. No host ports are exposed. Works with single-project
-                Tribe only.</dd>
-              <dt>.onion address</dt>
-              <dd class="text-muted small mb-0">A v3 hidden service address (56
-                chars, ed25519). Derived from a private key stored in
-                <code>uploads/tor/</code>. Permanent as long as the key is
-                preserved.</dd>
             </dl>
           </div>
         </div>
@@ -1175,7 +1155,7 @@ import ManualScripts from '../components/manual-scripts';
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >plausible/</td><td class="text-muted">Caddyfile and
-                        ClickHouse settings (Loom and Tor only)</td></tr>
+                        ClickHouse settings (Loom only)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >centrifugo/</td><td class="text-muted"><code
@@ -1201,12 +1181,6 @@ import ManualScripts from '../components/manual-scripts';
                         class="font-monospace text-nowrap pe-3"
                       >restic/</td><td class="text-muted">Restic backup scripts
                         and systemd units</td></tr>
-                    <tr><td class="font-monospace text-nowrap pe-3">tor/</td><td
-                        class="text-muted"
-                      >Compose overlay,
-                        <code>.env.tor.sample</code>,
-                        <code>torrc</code>,
-                        <code>tor-addresses.sh</code></td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >ubuntu/</td><td class="text-muted"><code
@@ -1261,12 +1235,7 @@ import ManualScripts from '../components/manual-scripts';
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >plausible/</td><td class="text-muted">Plausible PostgreSQL
-                    and ClickHouse data (Loom and Tor only)</td></tr>
-                <tr><td class="font-monospace text-nowrap pe-3">tor/</td><td
-                    class="text-muted"
-                  >Hidden service private keys and
-                    <code>hostname</code>
-                    files</td></tr>
+                    and ClickHouse data (Loom only)</td></tr>
               </tbody>
             </table>
           </div>

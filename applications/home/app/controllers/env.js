@@ -191,7 +191,7 @@ const PLAUSIBLE_FIELDS = [
     label: 'Plausible Base URL',
     hide: true,
     placeholder: 'https://analytics.domain.tld',
-    comment: 'Plausible Analytics (Loom and Tor only)',
+    comment: 'Plausible Analytics (Loom only)',
   },
   {
     key: 'PLAUSIBLE_SECRET_KEY_BASE',
