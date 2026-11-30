@@ -69,6 +69,9 @@ import ManualScripts from '../components/manual-scripts';
 											variants and HLS video</li>
 										<li>Search parameters, range queries, pagination patterns</li>
 										<li>Environment variable requirements</li>
+										<li>Centrifugo channels, connection tokens from
+											<code>socket.php</code>
+											and publishing from PHP</li>
 									</ul>
 								</div>
 							</div>
@@ -87,7 +90,7 @@ import ManualScripts from '../components/manual-scripts';
 									</ol>
 									<div class="mt-3">
 										<a
-											href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/applications/custom/README.md"
+											href="https://raw.githubusercontent.com/tribe-framework/tribe-core/refs/heads/master/README.md"
 											target="_blank"
 											class="btn btn-sm btn-outline-dark"
 											rel="noopener noreferrer"
@@ -126,8 +129,9 @@ import ManualScripts from '../components/manual-scripts';
 								<div class="card-body">
 									<h6 class="mb-2"><strong>What ember-tribe's README covers</strong></h6>
 									<ul class="small text-muted mb-0 ps-3">
-										<li>The 20+ mandatory code rules (EmberJS 6.x, Bootstrap 5,
-											field access via
+										<li>The 20+ mandatory code rules (EmberJS 7.x with Vite,
+											<code>.gjs</code>
+											templates, Bootstrap 5, field access via
 											<code>modules</code>, etc.)</li>
 										<li>EmberData query patterns:
 											<code>modules</code>
@@ -143,6 +147,8 @@ import ManualScripts from '../components/manual-scripts';
 										<li>File upload JavaScript pattern and the response shape</li>
 										<li><code>storylang.json</code>
 											spec format and how to use the CLI</li>
+										<li>Real-time messaging with Centrifugo: the realtime service,
+											the subscribe modifier and token requests</li>
 									</ul>
 								</div>
 							</div>
@@ -410,34 +416,36 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Tribe README infrastructure Docker multi-tenant AI context"
+				data-step-name="Tribe compose files infrastructure Docker multi-tenant Loom Tor AI context"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">6</span>
-					<span class="step-title">Infrastructure Work — attach the Tribe &amp;
-						Loom READMEs</span>
+					<span class="step-title">Infrastructure Work — attach the Tribe
+						compose files</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
 				<div class="step-body">
 					<p>
 						For Docker configuration, environment setup, multi-tenant Loom
-						provisioning, or Tor onion service configuration, the relevant
-						README files give the AI exact service names, port conventions and
-						environment variable names.
+						provisioning, or Tor onion service configuration, the compose files
+						in
+						<code>config/</code>
+						and the Tor README give the AI exact service names, port
+						conventions and environment variable names.
 					</p>
 					<div class="row g-3">
 						<div class="col-md-4">
 							<div class="card method-item h-100">
 								<div class="card-body">
-									<h6 class="mb-2"><strong>Tribe (main)</strong></h6>
-									<p class="small text-muted mb-2">Standard single-project
-										setup, default ports, Docker CLI commands.</p>
+									<h6 class="mb-2"><strong>Tribe (standard)</strong></h6>
+									<p class="small text-muted mb-2">Every service, default port,
+										volume and environment variable of the standard stack.</p>
 									<a
-										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/README.md"
+										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml"
 										target="_blank"
 										class="btn btn-sm btn-outline-dark"
 										rel="noopener noreferrer"
-									>tribe README</a>
+									>docker-compose.tribe.yml</a>
 								</div>
 							</div>
 						</div>
@@ -445,14 +453,14 @@ import ManualScripts from '../components/manual-scripts';
 							<div class="card method-item h-100">
 								<div class="card-body">
 									<h6 class="mb-2"><strong>Loom (multi-tenant)</strong></h6>
-									<p class="small text-muted mb-2">Thread isolation model, shared
-										services, port allocation, per-thread Compose layout.</p>
+									<p class="small text-muted mb-2">The Thread stack, its port
+										defaults and the external Loom network.</p>
 									<a
-										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/loom/README.loom.md"
+										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.thread.yml"
 										target="_blank"
 										class="btn btn-sm btn-outline-dark"
 										rel="noopener noreferrer"
-									>Loom README</a>
+									>docker-compose.thread.yml</a>
 								</div>
 							</div>
 						</div>
@@ -536,13 +544,13 @@ import ManualScripts from '../components/manual-scripts';
 							</tr>
 							<tr>
 								<td>Configure multi-tenant Loom setup</td>
-								<td>Loom README</td>
-								<td>Tribe main README</td>
+								<td><code>docker-compose.thread.yml</code></td>
+								<td><code>docker-compose.tribe.yml</code></td>
 							</tr>
 							<tr>
 								<td>Set up Tor / onion services</td>
 								<td>Tor README</td>
-								<td>Tribe main README</td>
+								<td><code>docker-compose.tribe.yml</code></td>
 							</tr>
 							<tr>
 								<td>Implement video upload &amp; playback</td>

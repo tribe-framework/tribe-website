@@ -1,4 +1,5 @@
 import { pageTitle } from 'ember-page-title';
+import { LinkTo } from '@ember/routing';
 import ManualHeader from '../components/manual-header';
 import ManualFooter from '../components/manual-footer';
 import ManualPageNav from '../components/manual-page-nav';
@@ -20,15 +21,14 @@ import ManualScripts from '../components/manual-scripts';
           <h5 class="mb-1"><i class="fa-solid fa-server me-2"></i>Vhost: Nginx
             Domain Virtual Hosting</h5>
           <p class="mb-0 small text-muted">Installs host-level nginx reverse
-            proxies for the BASE Tribe stack. Does not touch Docker — assumes
-            the root
-            <code>docker-compose.yml</code>
-            is already running and publishing services to localhost ports.</p>
+            proxies for the Tribe stack and requests certificates with
+            certbot. Reads every domain from
+            <code>.env</code>. Does not touch Docker — assumes the stack is
+            already running and publishing services to their host ports.</p>
         </div>
         <div class="col-md-4 text-md-end mt-2 mt-md-0">
           <span class="badge bg-dark me-1">nginx</span>
           <span class="badge bg-dark me-1">certbot</span>
-          <span class="badge bg-dark me-1">Cloudflare</span>
           <span class="badge bg-dark">Node.js</span>
         </div>
       </div>
@@ -38,7 +38,7 @@ import ManualScripts from '../components/manual-scripts';
 
       <div
         class="step-card open"
-        data-step-name="Vhost concept architecture nginx reverse proxy base stack services ports"
+        data-step-name="Vhost concept architecture nginx reverse proxy services ports domains env"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge"><i
@@ -49,29 +49,64 @@ import ManualScripts from '../components/manual-scripts';
         </div>
         <div class="step-body">
           <p><code>vhost</code>
-            is a single Node.js CLI file that wires host nginx to the four
-            base-stack services running inside Docker:</p>
+            is a single Node.js CLI file in the project root. It maps each
+            service's domain in
+            <code>.env</code>
+            to the service's host port:</p>
+          <div class="table-responsive mb-3">
+            <table class="table table-sm small mb-0">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Domain from</th>
+                  <th>Port from (default)</th>
+                  <th>www alias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>tribe</td><td><code>BARE_URL</code></td><td><code
+                    >TRIBE_PORT</code>
+                    (12000)</td><td>—</td></tr>
+                <tr><td>junction</td><td><code>JUNCTION_URL</code></td><td><code
+                    >JUNCTION_PORT</code>
+                    (12002)</td><td>—</td></tr>
+                <tr><td>dist</td><td><code>DIST_URL</code></td><td><code
+                    >DIST_PORT</code>
+                    (12003)</td><td>Offered</td></tr>
+                <tr><td>dist-php</td><td><code>DIST_PHP_URL</code></td><td
+                  ><code>DIST_PHP_PORT</code>
+                    (12004)</td><td>Offered</td></tr>
+                <tr><td>plausible</td><td><code
+                    >PLAUSIBLE_BASE_URL</code></td><td><code
+                    >PLAUSIBLE_PORT</code>
+                    (12005)</td><td>—</td></tr>
+                <tr><td>phpmyadmin</td><td><code
+                    >PHPMYADMIN_URL</code></td><td><code
+                    >PHPMYADMIN_PORT</code>
+                    (12001)</td><td>—</td></tr>
+                <tr><td>centrifugo</td><td><code
+                    >CENTRIFUGO_URL</code></td><td><code
+                    >CENTRIFUGO_PORT</code>
+                    (12008)</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong>Service Port Map</strong></h6>
-                  <p class="small text-muted mb-1">Read from
-                    <code>.env</code>
-                    (defaults shown):</p>
+                  <h6 class="mb-2"><strong>Which domains are used</strong></h6>
                   <ul class="small mb-0">
-                    <li><code>TRIBE_PORT</code>
-                      → tribe (default
-                      <code>12000</code>)</li>
-                    <li><code>JUNCTION_PORT</code>
-                      → junction (default
-                      <code>12002</code>)</li>
-                    <li><code>DIST_PORT</code>
-                      → dist static (default
-                      <code>12003</code>)</li>
-                    <li><code>DIST_PHP_PORT</code>
-                      → dist-php (default
-                      <code>12004</code>)</li>
+                    <li>A value may include a scheme and port.
+                      <code>vhost</code>
+                      uses only the hostname.</li>
+                    <li><code>BARE_URL</code>
+                      must be a public domain. The other services are skipped
+                      when their variable is empty.</li>
+                    <li>IP addresses, hostnames without a dot, and the
+                      Env File Maker's examples such as
+                      <code>junction.domain.tld</code>
+                      count as empty.</li>
                   </ul>
                 </div>
               </div>
@@ -83,14 +118,14 @@ import ManualScripts from '../components/manual-scripts';
                   <ul class="small mb-0">
                     <li>Writes
                       <code>/etc/nginx/sites-available/&lt;domain&gt;</code>
-                      and symlinks into
+                      and symlinks it into
                       <code>sites-enabled</code></li>
-                    <li>Reloads nginx, then runs
-                      <code>certbot --nginx</code>
-                      for the domain (+ optional alias)</li>
-                    <li>If Cloudflare creds are in
-                      <code>.env</code>, creates DNS records unproxied for ACME
-                      issuance then flips to proxied after certbot succeeds</li>
+                    <li>Checks the configuration with
+                      <code>nginx -t</code>
+                      and reloads nginx</li>
+                    <li>Runs
+                      <code>certbot --nginx --redirect</code>
+                      for the domain and its alias</li>
                     <li>Never replaces an existing nginx site file</li>
                   </ul>
                 </div>
@@ -99,18 +134,23 @@ import ManualScripts from '../components/manual-scripts';
           </div>
           <div class="alert alert-light mb-0">
             <strong>nginx block:</strong>
-            Each generated server block proxies
-            <code>http://127.0.0.1:&lt;port&gt;</code>
-            with WebSocket upgrade headers,
-            <code>client_max_body_size 2048M</code>, and 300 s timeouts. certbot
-            rewrites the block to add SSL automatically.
+            Each generated server block proxies to
+            <code>BIND_ADDRESS</code>
+            on the service's port, or to
+            <code>127.0.0.1</code>
+            when
+            <code>BIND_ADDRESS</code>
+            is empty or
+            <code>0.0.0.0</code>. It sets WebSocket upgrade headers,
+            <code>client_max_body_size 2048M</code>
+            and 300 s timeouts. certbot rewrites the block to add SSL.
           </div>
         </div>
       </div>
 
       <div
         class="step-card"
-        data-step-name="Vhost prerequisites root nginx certbot docker stack running"
+        data-step-name="Vhost prerequisites root nginx certbot docker stack running DNS"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">1</span>
@@ -119,14 +159,16 @@ import ManualScripts from '../components/manual-scripts';
         </div>
         <div class="step-body">
           <p>Before running
-            <code>vhost</code>, ensure the following are in place on the host:</p>
+            <code>vhost</code>, ensure the following are in place on the host.
+            <LinkTo @route="ubuntu">Ubuntu: Server Setup</LinkTo>
+            installs all of them.</p>
           <div class="row g-3">
             <div class="col-md-3">
               <div class="card method-item h-100">
                 <div class="card-body">
                   <code>docker compose up -d</code>
-                  <p class="small text-muted mb-0 mt-1">Root stack must be
-                    running and publishing services to their localhost ports</p>
+                  <p class="small text-muted mb-0 mt-1">The stack must be
+                    running and publishing services to their host ports</p>
                 </div>
               </div>
             </div>
@@ -144,7 +186,8 @@ import ManualScripts from '../components/manual-scripts';
                 <div class="card-body">
                   <code>certbot</code>
                   <p class="small text-muted mb-0 mt-1">certbot +
-                    python3-certbot-nginx installed for SSL issuance</p>
+                    python3-certbot-nginx installed, and every domain's DNS
+                    pointing at this server</p>
                 </div>
               </div>
             </div>
@@ -152,7 +195,9 @@ import ManualScripts from '../components/manual-scripts';
               <div class="card method-item h-100">
                 <div class="card-body">
                   <code>root</code>
-                  <p class="small text-muted mb-0 mt-1">Run as root — writing
+                  <p class="small text-muted mb-0 mt-1">Run with
+                    <code>sudo</code>
+                    — writing
                     <code>/etc/nginx</code>
                     and invoking certbot require elevated privileges</p>
                 </div>
@@ -164,7 +209,7 @@ import ManualScripts from '../components/manual-scripts';
 
       <div
         class="step-card"
-        data-step-name="Vhost configure env cloudflare contact email ports"
+        data-step-name="Vhost configure env domains contact email ports portmap"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">2</span>
@@ -172,15 +217,12 @@ import ManualScripts from '../components/manual-scripts';
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>Create <code>.env</code> from the sample if you haven't already, then open it:</p>
-          <div class="command-block mb-2">
-            <button
-              class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('cp .env.sample .env', this)"
-              type="button"
-            >Copy</button>
-            <code>cp .env.sample .env</code>
-          </div>
+          <p>Set the domains in
+            <code>.env</code>. The
+            <LinkTo @route="env">Env File Maker</LinkTo>
+            writes every variable that
+            <code>vhost</code>
+            reads. To edit an existing file:</p>
           <div class="command-block mb-2">
             <button
               class="btn btn-sm copy-btn-block"
@@ -189,16 +231,20 @@ import ManualScripts from '../components/manual-scripts';
             >Copy</button>
             <code>nano .env</code>
           </div>
-          <p class="mt-3 mb-2">Confirm the ports Docker published before editing — <code>vhost</code> reads <code>TRIBE_PORT</code>, <code>JUNCTION_PORT</code>, etc. directly from <code>.env</code>:</p>
+          <p class="mt-3 mb-2">Confirm the ports Docker published —
+            <code>vhost</code>
+            reads the port variables from
+            <code>.env</code>, so they must match:</p>
           <div class="command-block mb-3">
             <button
               class="btn btn-sm copy-btn-block"
               onclick="copyCmd('node portmap', this)"
               type="button"
             >Copy</button>
-            <code><span class="comment"># Lists every container → host port mapping</span><br>node portmap</code>
+            <code><span class="comment"># Lists every container → host port
+                mapping</span><br />node portmap</code>
           </div>
-          <div class="row g-3 mb-3">
+          <div class="row g-3">
             <div class="col-md-6">
               <div class="card method-item">
                 <div class="card-body">
@@ -218,53 +264,12 @@ import ManualScripts from '../components/manual-scripts';
               </div>
             </div>
           </div>
-          <p class="mb-2"><strong>Cloudflare DNS (optional)</strong>
-            — set all four to enable automatic DNS record management:</p>
-          <div class="row g-3">
-            <div class="col-md-3">
-              <div class="card method-item">
-                <div class="card-body">
-                  <code>CLOUDFLARE_API_EMAIL</code>
-                  <p class="small text-muted mb-0 mt-1">Account email for Global
-                    API Key auth</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3">
-              <div class="card method-item">
-                <div class="card-body">
-                  <code>CLOUDFLARE_API_KEY</code>
-                  <p class="small text-muted mb-0 mt-1">Global API Key from your
-                    Cloudflare profile</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3">
-              <div class="card method-item">
-                <div class="card-body">
-                  <code>CLOUDFLARE_ZONE_ID</code>
-                  <p class="small text-muted mb-0 mt-1">Zone ID of the domain
-                    from the Cloudflare dashboard</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-3">
-              <div class="card method-item">
-                <div class="card-body">
-                  <code>CLOUDFLARE_SERVER</code>
-                  <p class="small text-muted mb-0 mt-1">CNAME target — your
-                    server's hostname or
-                    <code>BARE_URL</code></p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
       <div
         class="step-card"
-        data-step-name="Vhost install domains nginx certbot SSL tribe junction dist"
+        data-step-name="Vhost install domains nginx certbot SSL tribe junction dist alias"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">3</span>
@@ -275,45 +280,44 @@ import ManualScripts from '../components/manual-scripts';
           <div class="command-block">
             <button
               class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('node vhost', this)"
+              onclick="copyCmd('sudo node vhost', this)"
               type="button"
             >Copy</button>
-            <code>node vhost</code>
+            <code>sudo node vhost</code>
           </div>
-          <div class="alert alert-success mt-3 mb-3">
-            <h6 class="alert-heading mb-1">What the installer does:</h6>
-            <p class="mb-0 small">
-              Prompts for a domain (and optional alias) for each service &bull;
-              Skips any domain that already has an nginx file &bull; Confirms
-              the working directory &bull; If Cloudflare is configured, creates
-              CNAME records (unproxied) before running certbot &bull; Writes the
-              nginx site, symlinks it, reloads nginx, then runs
-              <code>certbot --nginx --redirect</code>
-              &bull; Flips Cloudflare records to proxied on success
-            </p>
-          </div>
-          <p class="mb-2">The four services and their prompts:</p>
-          <div class="command-block">
-            <code>
-              Tribe domain &nbsp;&nbsp;&nbsp;&nbsp;(required)<br />
-              Junction domain&nbsp;(required)<br />
-              Dist domain &nbsp;&nbsp;&nbsp;&nbsp;(optional) + optional alias<br
-              />
-              Dist-PHP domain&nbsp;(optional) + optional alias
-            </code>
-          </div>
-          <div class="alert alert-warning mt-3 mb-0">
+          <p class="mt-3 mb-2">The installer works in two steps:</p>
+          <ol class="small">
+            <li>It shows the Tribe domain, then asks
+              <code>Install &lt;service&gt; (&lt;domain&gt;)? [Y/n]</code>
+              for every other service that has a domain. For dist and
+              dist-php, it also asks whether to add a
+              <code>www.</code>
+              alias.</li>
+            <li>It shows the working directory and every domain with its
+              upstream, and asks
+              <code>Proceed?</code>. It then writes, enables and reloads each
+              nginx site and runs certbot for it.</li>
+          </ol>
+          <div class="alert alert-warning mb-3">
             <strong>Never replaces existing sites.</strong>
-            If a domain or alias already has a file in
-            <code>/etc/nginx/sites-available/</code>, that service is silently
-            skipped.
+            If a domain or its alias already has a file in
+            <code>/etc/nginx/sites-available/</code>
+            or
+            <code>sites-enabled/</code>, that service is skipped with a
+            warning.
+          </div>
+          <div class="alert alert-info mb-0">
+            <strong>If certbot fails:</strong>
+            nginx keeps serving the domain on port 80. Fix DNS and run
+            <code>certbot --nginx -d &lt;domain&gt;</code>
+            again.
           </div>
         </div>
       </div>
 
       <div
         class="step-card"
-        data-step-name="Vhost status check nginx sites certificates"
+        data-step-name="Vhost status check nginx sites"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">4</span>
@@ -321,7 +325,7 @@ import ManualScripts from '../components/manual-scripts';
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>Show which base-stack services have nginx sites in
+          <p>Show which services have nginx sites in
             <code>sites-enabled</code>:</p>
           <div class="command-block">
             <button
@@ -332,14 +336,15 @@ import ManualScripts from '../components/manual-scripts';
             <code>node vhost status</code>
           </div>
           <p class="mt-3 mb-0 small text-muted">Each service is listed with its
-            port and the nginx filename if an enabled site is found, or marked
-            as having no nginx site.</p>
+            port, followed by the site files that
+            <code>vhost</code>
+            wrote for it, or marked as having no nginx site.</p>
         </div>
       </div>
 
       <div
         class="step-card"
-        data-step-name="Vhost uninstall remove nginx site DNS cloudflare domain"
+        data-step-name="Vhost uninstall remove nginx site domain certbot delete"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">5</span>
@@ -347,23 +352,23 @@ import ManualScripts from '../components/manual-scripts';
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>Remove the nginx site for a specific domain (and its Cloudflare DNS
-            record, if configured). Prompts for the exact
-            <code>server_name</code>:</p>
+          <p>Remove the nginx site for one domain. The script prompts for the
+            exact
+            <code>server_name</code>
+            and reloads nginx afterwards:</p>
           <div class="command-block">
             <button
               class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('node vhost uninstall', this)"
+              onclick="copyCmd('sudo node vhost uninstall', this)"
               type="button"
             >Copy</button>
-            <code>node vhost uninstall</code>
+            <code>sudo node vhost uninstall</code>
           </div>
           <div class="alert alert-warning mt-3 mb-0">
             <strong>Certificates are not removed.</strong>
-            Only the nginx site file and symlink are deleted (plus DNS if
-            Cloudflare is configured). Use
+            Only the nginx site file and its symlink are deleted. Use
             <code>certbot delete</code>
-            separately to revoke or clean up issued certificates.
+            separately to clean up issued certificates.
           </div>
         </div>
       </div>
@@ -385,10 +390,10 @@ import ManualScripts from '../components/manual-scripts';
                   <div class="command-block mb-2">
                     <button
                       class="btn btn-sm copy-btn-block"
-                      onclick="copyCmd('node vhost', this)"
+                      onclick="copyCmd('sudo node vhost', this)"
                       type="button"
                     >Copy</button>
-                    <code>node vhost</code>
+                    <code>sudo node vhost</code>
                   </div>
                   <p class="small text-muted mb-0">Interactive install (same as
                     <code>node vhost install</code>)</p>
@@ -406,8 +411,8 @@ import ManualScripts from '../components/manual-scripts';
                     >Copy</button>
                     <code>node vhost status</code>
                   </div>
-                  <p class="small text-muted mb-0">Show which service domains
-                    have nginx files and certs</p>
+                  <p class="small text-muted mb-0">Show which services have
+                    nginx sites</p>
                 </div>
               </div>
             </div>
@@ -417,13 +422,13 @@ import ManualScripts from '../components/manual-scripts';
                   <div class="command-block mb-2">
                     <button
                       class="btn btn-sm copy-btn-block"
-                      onclick="copyCmd('node vhost uninstall', this)"
+                      onclick="copyCmd('sudo node vhost uninstall', this)"
                       type="button"
                     >Copy</button>
-                    <code>node vhost uninstall</code>
+                    <code>sudo node vhost uninstall</code>
                   </div>
-                  <p class="small text-muted mb-0">Remove an nginx site (and its
-                    DNS) by domain name</p>
+                  <p class="small text-muted mb-0">Remove an nginx site by
+                    domain name</p>
                 </div>
               </div>
             </div>

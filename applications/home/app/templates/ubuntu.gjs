@@ -143,8 +143,10 @@ import ManualScripts from '../components/manual-scripts';
                       ></i>Node.js LTS</strong></h6>
                   <p class="small text-muted mb-0">Installed via NodeSource (v22
                     LTS). Runs the
-                    <code>tribe</code>
-                    CLI tool. Skipped if Node ≥ 20 is already present.</p>
+                    <code>vhost</code>
+                    and
+                    <code>portmap</code>
+                    CLI tools. Skipped if Node ≥ 20 is already present.</p>
                 </div>
               </div>
             </div>
@@ -161,7 +163,7 @@ import ManualScripts from '../components/manual-scripts';
                     are wired in automatically. The stock
                     <code>default</code>
                     vhost is removed so
-                    <code>tribe</code>
+                    <code>vhost</code>
                     configs take effect cleanly.</p>
                 </div>
               </div>
@@ -173,7 +175,7 @@ import ManualScripts from '../components/manual-scripts';
                         class="fa-solid fa-lock me-1"
                       ></i>certbot + nginx plugin</strong></h6>
                   <p class="small text-muted mb-0">Let's Encrypt client used by
-                    <code>node tribe</code>
+                    <code>node vhost</code>
                     to provision and renew SSL certificates for your domains
                     automatically.</p>
                 </div>
@@ -210,7 +212,7 @@ import ManualScripts from '../components/manual-scripts';
         </div>
         <div class="step-body">
           <p>certbot (invoked by
-            <code>node tribe</code>) performs an HTTP-01 challenge — your
+            <code>node vhost</code>) performs an HTTP-01 challenge — your
             domain's A / AAAA record must resolve to this server
             <strong>before</strong>
             you run it, or certificate issuance will fail.</p>

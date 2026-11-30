@@ -104,9 +104,10 @@ import ManualScripts from '../components/manual-scripts';
 					<div class="alert alert-info mb-0">
 						<strong>Which kind of installation is it?</strong>
 						A standard installation uses
-						<code>docker-compose.yml</code>. A Loom thread also uses
+						<code>docker-compose.yml</code>. A Loom thread's
 						<code>docker-compose.yml</code>
-						and has
+						includes
+						<code>config/docker-compose.thread.yml</code>, and the thread has
 						<code>LOOM_PROJECT_NAME</code>
 						in its
 						<code>.env</code>. A Tor installation also has
@@ -131,7 +132,10 @@ import ManualScripts from '../components/manual-scripts';
 						for this installation.</p>
 					<p class="mb-1">Remove the nginx site file of each domain. The script
 						asks for one domain at a time, so run it once for each of Tribe,
-						Junction, Dist, Dist PHP and Plausible:</p>
+						Junction, Dist, Dist PHP, Plausible, phpMyAdmin and Centrifugo, and
+						for each
+						<code>www.</code>
+						alias:</p>
 					<div class="command-block mb-3">
 						<button
 							class="btn btn-sm copy-btn-block"
@@ -214,7 +218,9 @@ import ManualScripts from '../components/manual-scripts';
 					<div class="alert alert-warning mt-3 mb-0">
 						<strong>Removing a Loom:</strong>
 						Threads share the Loom's MySQL and network. Remove every thread of a
-						Loom before you remove the Loom itself.
+						Loom before you remove the Loom itself. The Loom network is external,
+						so remove it by hand afterwards:
+						<code>docker network rm project_name_network</code>.
 					</div>
 				</div>
 			</div>

@@ -92,8 +92,14 @@ import ManualScripts from '../components/manual-scripts';
               target="_blank"
               rel="noopener noreferrer"
             >github.com/tribe-framework/tribe</a>
-            &mdash; the main Tribe repository that ships Junction together with
-            all Docker services.
+            &mdash; the main Tribe repository with all Docker services. Its
+            <code>setup</code>
+            container installs the latest Junction build from
+            <a
+              href="https://github.com/tribe-framework/junction"
+              target="_blank"
+              rel="noopener noreferrer"
+            >github.com/tribe-framework/junction</a>.
           </div>
         </div>
       </div>
@@ -176,19 +182,19 @@ import ManualScripts from '../components/manual-scripts';
                   <div class="command-block mb-2">
                     <button
                       class="btn btn-sm copy-btn-block"
-                      onclick="copyCmd('composer require tribe-framework/tribe-core', this)"
+                      onclick="copyCmd('composer require tribe/core', this)"
                       type="button"
                     >Copy</button>
-                    <code>composer require tribe-framework/tribe-core</code>
+                    <code>composer require tribe/core</code>
                   </div>
                   <p class="small text-muted mb-0">
-                    The Docker image runs
-                    <code>composer install</code>
-                    automatically on startup. In Loom mode,
-                    <code>composer install</code>
-                    runs once for the shared
-                    <code>tribe-base/</code>
-                    and is mounted read-only across all threads.
+                    <code>php_tribe</code>
+                    runs
+                    <code>config/tribe/composer.sh</code>
+                    on startup. It installs the packages in
+                    <code>config/tribe/app/composer.json</code>
+                    and merges in the packages from
+                    <code>applications/custom/composer.json</code>.
                   </p>
                 </div>
               </div>
@@ -271,21 +277,26 @@ import ManualScripts from '../components/manual-scripts';
                       <tr>
                         <td
                           class="font-monospace text-nowrap pe-3"
-                        >config/types.json</td>
-                        <td class="text-muted">Committed to the repo — the
-                          source of truth</td>
+                        >blueprint_record</td>
+                        <td class="text-muted">Stored in the database. Tribe
+                          uses the newest one marked active. Create, edit and
+                          activate blueprints from Junction's blueprints
+                          menu.</td>
                       </tr>
                       <tr>
                         <td
                           class="font-monospace text-nowrap pe-3"
-                        >uploads/types/*.json</td>
-                        <td class="text-muted">Overrides uploaded dynamically
-                          via Junction</td>
+                        >junction-init.json</td>
+                        <td class="text-muted">Default blueprint from the
+                          types.json repository, used until a blueprint is
+                          active</td>
                       </tr>
                       <tr>
-                        <td class="font-monospace text-nowrap pe-3">Remote URL</td>
-                        <td class="text-muted">GitHub repository blueprint —
-                          loadable remotely</td>
+                        <td
+                          class="font-monospace text-nowrap pe-3"
+                        >junction.json</td>
+                        <td class="text-muted">Junction's own types, merged
+                          into every blueprint</td>
                       </tr>
                     </tbody>
                   </table>
@@ -364,8 +375,13 @@ import ManualScripts from '../components/manual-scripts';
                       definitions via the
                       <code>types</code>
                       service</li>
-                    <li>Pre-installs Bootstrap 5, FontAwesome 6, animate.css,
-                      video.js, swiper, howler, sortablejs, papaparse</li>
+                    <li>Pre-installs Bootstrap 5, animate.css, video.js,
+                      swiper, howler, sortablejs, papaparse. FontAwesome 7
+                      loads from CDN.</li>
+                    <li>Builds with Vite and Embroider. Routes and components
+                      are single-file
+                      <code>.gjs</code>
+                      modules.</li>
                     <li>Includes 30+ built-in layout and interactive components</li>
                     <li>Ships with
                       <code>storylang</code>
@@ -662,9 +678,9 @@ import ManualScripts from '../components/manual-scripts';
             <code>tribe-core</code>
             automatically generates five resized variants using the same size
             labels used for HLS video quality levels. These variants are stored
-            alongside the original in the date-organised upload folder (<code
-            >uploads/YYYY/MM/DD/</code>) and are immediately available via the
-            API.
+            in size folders next to the original in the date-organised upload
+            folder (<code>uploads/YYYY/MM-Month/DD-Day/</code>) and are
+            immediately available via the API.
           </p>
           <div class="row g-3">
             <div class="col-md-6">
@@ -675,19 +691,19 @@ import ManualScripts from '../components/manual-scripts';
                     <tbody>
                       <tr><td class="font-monospace text-nowrap pe-2">xs</td><td
                           class="text-muted"
-                        >Extra small — thumbnail / icon use</td></tr>
+                        >100px max — thumbnail / icon use</td></tr>
                       <tr><td class="font-monospace text-nowrap pe-2">sm</td><td
                           class="text-muted"
-                        >Small — card previews and list views</td></tr>
+                        >350px max — card previews and list views</td></tr>
                       <tr><td class="font-monospace text-nowrap pe-2">md</td><td
                           class="text-muted"
-                        >Medium — standard content images</td></tr>
+                        >700px max — standard content images</td></tr>
                       <tr><td class="font-monospace text-nowrap pe-2">lg</td><td
                           class="text-muted"
-                        >Large — hero images and full-width layouts</td></tr>
+                        >1400px max — detail views and full-width layouts</td></tr>
                       <tr><td class="font-monospace text-nowrap pe-2">xl</td><td
                           class="text-muted"
-                        >Extra large — high-DPI / retina displays</td></tr>
+                        >2100px max — full-screen and high-DPI displays</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -698,18 +714,18 @@ import ManualScripts from '../components/manual-scripts';
                 <div class="card-body">
                   <h6 class="mb-2"><strong>Accessing variants in the frontend</strong></h6>
                   <p class="small text-muted mb-2">
-                    After a successful image upload, the API response includes a
-                    <code>sizes</code>
-                    object on the file. Each key maps to a URL for that variant.
-                    Use the appropriate size to avoid serving oversized images
-                    to smaller screens.
+                    After a successful image upload, the response includes one
+                    object per variant on the file. Each object has the
+                    variant's
+                    <code>url</code>. Use the appropriate size to avoid serving
+                    oversized images to smaller screens.
                   </p>
                   <code class="small d-block bg-light p-2 rounded">
-                    data.file.sizes.xs &nbsp;// thumbnail<br />
-                    data.file.sizes.sm &nbsp;// small<br />
-                    data.file.sizes.md &nbsp;// medium<br />
-                    data.file.sizes.lg &nbsp;// large<br />
-                    data.file.sizes.xl &nbsp;// extra large
+                    data.file.xs.url &nbsp;// thumbnail<br />
+                    data.file.sm.url &nbsp;// small<br />
+                    data.file.md.url &nbsp;// medium<br />
+                    data.file.lg.url &nbsp;// large<br />
+                    data.file.xl.url &nbsp;// extra large
                   </code>
                 </div>
               </div>
@@ -834,11 +850,13 @@ import ManualScripts from '../components/manual-scripts';
               <dt>Docker</dt>
               <dd class="text-muted small mb-2">Containerisation platform.
                 <code>docker-compose.yml</code>
-                defines all services, networks and volumes.</dd>
+                includes
+                <code>config/docker-compose.tribe.yml</code>, which defines all
+                services, networks and volumes.</dd>
               <dt>.env</dt>
               <dd class="text-muted small mb-0">Environment file holding secrets
-                and config — DB passwords, ports, project name. Never committed
-                to Git.</dd>
+                and config — DB passwords, ports, project name. Generated with
+                the Env File Maker. Never committed to Git.</dd>
             </dl>
           </div>
         </div>
@@ -900,16 +918,26 @@ import ManualScripts from '../components/manual-scripts';
                   href="https://typesense.org"
                   target="_blank" rel="noopener noreferrer"
                 >typesense.org</a>. Indexes Tribe content for full-text search.</dd>
+              <dt>Tika</dt>
+              <dd class="text-muted small mb-2">Extracts text from uploaded
+                documents, with OCR in English and Hindi, for transcription
+                and search.</dd>
+              <dt>Centrifugo</dt>
+              <dd class="text-muted small mb-2">Real-time messaging server.
+                Browsers connect over WebSocket with tokens issued by
+                <code>socket.php</code>.</dd>
+              <dt>Cronicle</dt>
+              <dd class="text-muted small mb-2">Scheduler for recurring jobs,
+                with a web UI.</dd>
+              <dt>Plausible</dt>
+              <dd class="text-muted small mb-2">Self-hosted web analytics.</dd>
               <dt>phpMyAdmin</dt>
               <dd class="text-muted small mb-2">Web UI for browsing and managing
                 MySQL databases.</dd>
-              <dt>FileBrowser</dt>
-              <dd class="text-muted small mb-0">Web UI for browsing and managing
-                uploaded files by
-                <a
-                  href="https://filebrowser.org"
-                  target="_blank" rel="noopener noreferrer"
-                >filebrowser.org</a>.</dd>
+              <dt>setup</dt>
+              <dd class="text-muted small mb-0">One-shot container that runs
+                <code>config/setup.sh</code>
+                before the other services start.</dd>
             </dl>
           </div>
         </div>
@@ -923,8 +951,9 @@ import ManualScripts from '../components/manual-scripts';
               <dd class="text-muted small mb-2">PHP dependency manager. Used to
                 install
                 <code>tribe-core</code>
-                and any other PHP packages. Runs once per project (or once per
-                Loom setup).</dd>
+                and any other PHP packages. Runs inside
+                <code>php_tribe</code>
+                on every start.</dd>
               <dt>npm</dt>
               <dd class="text-muted small mb-2">Node Package Manager. Used to
                 install
@@ -949,12 +978,14 @@ import ManualScripts from '../components/manual-scripts';
             <dl class="mb-0">
               <dt>Loom</dt>
               <dd class="text-muted small mb-2">Multi Tribe hosting mode. One
-                shared set of services (MySQL, Typesense, Caddy) supports many
-                isolated Threads.</dd>
+                shared stack runs MySQL and Tika for many isolated
+                Threads.</dd>
               <dt>Thread</dt>
-              <dd class="text-muted small mb-0">A single Tribe + Junction
-                instance within a Loom setup. Has its own database, uploads
-                folder and port pair. App code is shared read-only.</dd>
+              <dd class="text-muted small mb-0">A separate Tribe folder whose
+                <code>docker-compose.yml</code>
+                includes
+                <code>config/docker-compose.thread.yml</code>. Has its own
+                database, uploads, ports, Tribe, Junction and dist sites.</dd>
             </dl>
           </div>
         </div>
@@ -996,20 +1027,25 @@ import ManualScripts from '../components/manual-scripts';
               <tbody>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >docker-compose.yml</td><td class="text-muted">Standard
-                    single-project setup</td></tr>
+                  >docker-compose.yml</td><td class="text-muted">Includes
+                    <code>config/docker-compose.tribe.yml</code>. The Loom and
+                    Thread compose files are listed here, commented out.</td></tr>
                 <tr><td class="font-monospace text-nowrap pe-3">.env</td><td
                     class="text-muted"
-                  >Active environment (copy from
-                    <code>.env.sample</code>)</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >.env.sample</td><td class="text-muted">Standard env template</td></tr>
+                  >Active environment, generated with the
+                    <LinkTo @route="env">Env File Maker</LinkTo></td></tr>
+                <tr><td class="font-monospace text-nowrap pe-3">vhost</td><td
+                    class="text-muted"
+                  >Node.js CLI that writes host nginx sites and runs certbot</td></tr>
+                <tr><td class="font-monospace text-nowrap pe-3">portmap</td><td
+                    class="text-muted"
+                  >Node.js CLI that lists container to host port mappings</td></tr>
+                <tr><td class="font-monospace text-nowrap pe-3">.flame</td><td
+                    class="text-muted"
+                  >Marks the folder as a Flame folder for
+                    <code>ember-init</code></td></tr>
               </tbody>
             </table>
-            <p class="small text-muted mt-3 mb-0"><strong>After enabling Loom or
-                Tor</strong>, their compose and env files are moved here too.
-              See the Advanced guides.</p>
           </div>
         </div>
       </div>
@@ -1017,31 +1053,31 @@ import ManualScripts from '../components/manual-scripts';
       <div class="col-md-6">
         <div class="card method-item h-100">
           <div class="card-body">
-            <h6 class="mb-3"><strong>applications/</strong></h6>
+            <h6 class="mb-3"><strong>applications/</strong>
+              <span class="text-muted fw-normal small">(your code, never
+                touched by upgrades)</span></h6>
             <table class="table table-sm table-borderless mb-0 small">
               <tbody>
-                <tr><td class="font-monospace text-nowrap pe-3">tribe/</td><td
-                    class="text-muted"
-                  >Tribe PHP application (tribe-core + config)</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >junction/</td><td class="text-muted">Junction frontend build
-                    (<code>dist/</code>)</td></tr>
+                  >custom/</td><td class="text-muted">Custom PHP endpoints,
+                    served at
+                    <code>/custom/</code>
+                    on the Tribe domain. Mounted into
+                    <code>php_tribe</code>
+                    and
+                    <code>caddy_tribe</code>.</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >tribe-base/</td><td class="text-muted">Shared Tribe code for
-                    Loom (mounted
-                    <code>:ro</code>
-                    across all Threads)</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >threads/&lt;n&gt;/junction/</td><td
-                    class="text-muted"
-                  >Per-thread Junction builds (Loom)</td></tr>
+                  >custom/composer.json</td><td class="text-muted">Composer
+                    packages for custom code. Merged into Tribe's packages on
+                    the next start of
+                    <code>php_tribe</code>.</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >&lt;your-ember-app&gt;/</td><td class="text-muted">Your
-                    EmberJS application (ember-tribe + storylang)</td></tr>
+                    EmberJS application, created by
+                    <code>ember-init</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -1051,27 +1087,81 @@ import ManualScripts from '../components/manual-scripts';
       <div class="col-12">
         <div class="card method-item">
           <div class="card-body">
-            <h6 class="mb-3"><strong>config/</strong></h6>
+            <h6 class="mb-3"><strong>config/</strong>
+              <span class="text-muted fw-normal small">(framework files,
+                replaced by framework upgrades)</span></h6>
             <div class="row">
-              <div class="col-md-4">
-                <p class="small fw-semibold mb-1">Standard</p>
+              <div class="col-md-6">
+                <p class="small fw-semibold mb-1">Stack</p>
                 <table class="table table-sm table-borderless mb-3 small">
                   <tbody>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >types.json</td><td class="text-muted">Junction blueprint
-                        — tracks &amp; modules</td></tr>
+                      >docker-compose.tribe.yml</td><td class="text-muted">The
+                        standard stack: every service, network and volume</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >mysql/</td><td class="text-muted"><code>my.cnf</code>,
+                      >docker-compose.loom.yml</td><td class="text-muted">Loom
+                        overlay for the shared stack</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >docker-compose.thread.yml</td><td class="text-muted">Thread
+                        stack that joins a Loom</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >setup.sh</td><td class="text-muted">Run by the
+                        <code>setup</code>
+                        container on every start: permissions, database, user,
+                        schema, Junction install, default sites</td></tr>
+                  </tbody>
+                </table>
+                <p class="small fw-semibold mb-1">Tribe and Junction</p>
+                <table class="table table-sm table-borderless mb-3 small">
+                  <tbody>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >tribe/app/</td><td class="text-muted">The Tribe PHP
+                        application:
+                        <code>api.php</code>,
+                        <code>auth.php</code>,
+                        <code>uploads.php</code>,
+                        <code>search.php</code>,
+                        <code>socket.php</code>,
+                        <code>upgrades.php</code>,
+                        <code>composer.json</code>
+                        and the health page</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >tribe/Caddyfile</td><td class="text-muted">Caddy
+                        config for the Tribe domain</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >tribe/composer.sh</td><td class="text-muted">Installs
+                        Tribe and custom Composer packages when
+                        <code>php_tribe</code>
+                        starts</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >junction/dist/</td><td class="text-muted">Junction
+                        build, installed by
+                        <code>setup.sh</code>
+                        and updated from Junction (gitignored)</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >junction/Caddyfile</td><td class="text-muted">Caddy
+                        config for the Junction domain</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-md-6">
+                <p class="small fw-semibold mb-1">Services</p>
+                <table class="table table-sm table-borderless mb-3 small">
+                  <tbody>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >mysql/</td><td class="text-muted"><code>my.cnf</code>
+                        (kept on upgrade),
                         <code>install.sql</code></td></tr>
-                    <tr><td
-                        class="font-monospace text-nowrap pe-3"
-                      >tribe/</td><td class="text-muted">Caddyfile, supervisord,
-                        watcher, indexers</td></tr>
-                    <tr><td
-                        class="font-monospace text-nowrap pe-3"
-                      >junction/</td><td class="text-muted">Caddyfile</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >dist/</td><td class="text-muted">Caddyfile (static site)</td></tr>
@@ -1080,49 +1170,49 @@ import ManualScripts from '../components/manual-scripts';
                       >dist-php/</td><td class="text-muted">Caddyfile (PHP site)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >backup.sh</td><td class="text-muted">MySQL backup script</td></tr>
+                      >phpmyadmin/</td><td class="text-muted">Caddyfile</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >ember/</td><td class="text-muted">Ember init scripts (<code
-                        >ember-init.sh</code>,
-                        <code>.ps1</code>)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="col-md-4">
-                <p class="small fw-semibold mb-1">Loom</p>
-                <table class="table table-sm table-borderless mb-3 small">
-                  <tbody>
+                      >plausible/</td><td class="text-muted">Caddyfile and
+                        ClickHouse settings</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >loom/</td><td class="text-muted">Compose files,
-                        <code>loom.sh</code>,
-                        <code>.env.loom.sample</code>,
-                        <code>setup.sh</code>,
-                        <code>index_db.php</code></td></tr>
+                      >centrifugo/</td><td class="text-muted"><code
+                        >config.json</code>
+                        (channel namespaces),
+                        <code>entrypoint.sh</code>
+                        (allowed origins)</td></tr>
                   </tbody>
                 </table>
-                <p class="small fw-semibold mb-1">Tor</p>
+                <p class="small fw-semibold mb-1">Tools</p>
                 <table class="table table-sm table-borderless mb-0 small">
                   <tbody>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >ember/</td><td class="text-muted"><code
+                        >ember-init.sh</code>,
+                        <code>ember-init.ps1</code></td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >metadata/</td><td class="text-muted">Metadata generator
+                        scripts</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >restic/</td><td class="text-muted">Restic backup scripts
+                        and systemd units</td></tr>
                     <tr><td class="font-monospace text-nowrap pe-3">tor/</td><td
                         class="text-muted"
                       >Compose overlay,
                         <code>.env.tor.sample</code>,
                         <code>torrc</code>,
                         <code>tor-addresses.sh</code></td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >ubuntu/</td><td class="text-muted"><code
+                        >setup.sh</code>
+                        server provisioning</td></tr>
                   </tbody>
                 </table>
-              </div>
-              <div class="col-md-4">
-                <div class="alert alert-light small mb-0 mt-3 mt-md-0">
-                  Loom and Tor config files stay in
-                  <code>config/loom/</code>
-                  and
-                  <code>config/tor/</code>
-                  until you activate those modes. The setup guides walk you
-                  through moving them to root.
-                </div>
               </div>
             </div>
           </div>
@@ -1139,34 +1229,38 @@ import ManualScripts from '../components/manual-scripts';
               <tbody>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
+                  >YYYY/MM-Month/DD-Day/</td><td class="text-muted">Uploaded
+                    files, organised by date. Images generate xs/sm/md/lg/xl
+                    variants; videos generate HLS streams.</td></tr>
+                <tr><td
+                    class="font-monospace text-nowrap pe-3"
                   >sites/dist/</td><td class="text-muted">Static site files</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >sites/dist-php/</td><td class="text-muted">PHP site files</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >types/*.json</td><td class="text-muted">Dynamic types.json
-                    overrides uploaded via Junction</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >YYYY/MM/DD/</td><td class="text-muted">Uploaded files,
-                    organised by date. Images generate xs/sm/md/lg/xl variants;
-                    videos generate HLS streams.</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >threads/&lt;n&gt;/</td><td class="text-muted">Per-thread
-                    uploads (Loom) — preserved on
-                    <code>destroy</code></td></tr>
-                <tr><td class="font-monospace text-nowrap pe-3">backups/</td><td
+                  >.versions/</td><td class="text-muted">Installed versions
+                    and the previous version of Junction, Tribe packages and
+                    the framework, kept for one revert</td></tr>
+                <tr><td class="font-monospace text-nowrap pe-3">mysql/</td><td
                     class="text-muted"
-                  >Automated MySQL dumps</td></tr>
+                  >MySQL data directory</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >typesense/</td><td class="text-muted">Typesense data
                     directory</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >filebrowser/</td><td class="text-muted">FileBrowser database</td></tr>
+                  >cronicle/</td><td class="text-muted">Cronicle data, logs
+                    and plugins</td></tr>
+                <tr><td
+                    class="font-monospace text-nowrap pe-3"
+                  >centrifugo/</td><td class="text-muted">Centrifugo data</td></tr>
+                <tr><td
+                    class="font-monospace text-nowrap pe-3"
+                  >plausible/</td><td class="text-muted">Plausible PostgreSQL
+                    and ClickHouse data</td></tr>
                 <tr><td class="font-monospace text-nowrap pe-3">tor/</td><td
                     class="text-muted"
                   >Hidden service private keys and
@@ -1181,46 +1275,35 @@ import ManualScripts from '../components/manual-scripts';
       <div class="col-md-6">
         <div class="card method-item h-100">
           <div class="card-body">
-            <h6 class="mb-3"><strong>threads/</strong>
-              <span class="text-muted fw-normal small">(Loom only)</span></h6>
-            <table class="table table-sm table-borderless mb-0 small">
-              <tbody>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >.registry.json</td><td class="text-muted">Port + DB registry,
-                    managed by
-                    <code>loom.sh</code></td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >&lt;n&gt;/docker-compose.yml</td><td
-                    class="text-muted"
-                  >Generated by <code>loom.sh create</code></td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >&lt;n&gt;/.env</td><td class="text-muted">Generated once,
-                    never overwritten</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >&lt;n&gt;/config/tribe/</td><td class="text-muted">Per-thread
-                    Caddyfile</td></tr>
-                <tr><td
-                    class="font-monospace text-nowrap pe-3"
-                  >&lt;n&gt;/config/junction/</td><td
-                    class="text-muted"
-                  >Per-thread Caddyfile</td></tr>
-              </tbody>
-            </table>
-            <div class="mt-3">
-              <h6 class="mb-3"><strong>logs/</strong>
-                <span
-                  class="text-muted fw-normal small"
-                >(gitignored)</span></h6>
+            <h6 class="mb-3"><strong>logs/</strong>
+              <span class="text-muted fw-normal small">(gitignored)</span></h6>
+            <p class="small text-muted mb-0">Caddy access logs and PHP logs of
+              every service.</p>
+            <div class="mt-4">
+              <h6 class="mb-3"><strong>Inside the containers</strong></h6>
               <table class="table table-sm table-borderless mb-0 small">
                 <tbody>
                   <tr><td
                       class="font-monospace text-nowrap pe-3"
-                    >threads/&lt;n&gt;/</td><td class="text-muted">Per-thread
-                      runtime logs (Loom)</td></tr>
+                    >/var/www/html</td><td class="text-muted"><code
+                      >config/tribe/app</code>
+                      in
+                      <code>php_tribe</code>,
+                      <code>config/junction/dist</code>
+                      in
+                      <code>php_junction</code></td></tr>
+                  <tr><td
+                      class="font-monospace text-nowrap pe-3"
+                    >/var/www/html/custom</td><td class="text-muted"><code
+                      >applications/custom</code></td></tr>
+                  <tr><td
+                      class="font-monospace text-nowrap pe-3"
+                    >/var/www/html/uploads</td><td class="text-muted"><code
+                      >uploads/</code></td></tr>
+                  <tr><td
+                      class="font-monospace text-nowrap pe-3"
+                    >/var/www/project</td><td class="text-muted">The project
+                      root, used by framework upgrades</td></tr>
                 </tbody>
               </table>
             </div>

@@ -120,14 +120,16 @@ import ManualScripts from '../components/manual-scripts';
           <h5 class="mb-2">Frontend (EmberJS)</h5>
           <p class="mb-0">
             <strong>Serve:</strong>
-            <code>ember s</code><br />
+            <code>npm start</code><br />
             <strong>Access:</strong>
             <a
               href="http://localhost:4200"
               target="_blank" rel="noopener noreferrer"
             >localhost:4200</a><br />
             <strong>Build:</strong>
-            <code>ember build -prod</code>
+            <code>npm run build</code><br />
+            <strong>PHP middleware:</strong>
+            <code>node php-dist</code>
           </p>
         </div>
       </div>

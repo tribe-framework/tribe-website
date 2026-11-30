@@ -16,133 +16,137 @@ import ManualScripts from '../components/manual-scripts';
         <div class="col-md-8">
           <h5 class="mb-1"><i class="fa-solid fa-arrow-up-right-dots me-2"></i>Upgrade
             Tribe</h5>
-          <p class="mb-0 small text-muted">One script syncs the latest Tribe
-            framework files into your project — without touching your
-            environment, uploads, logs, or custom code.</p>
+          <p class="mb-0 small text-muted">Junction's Version upgrades window
+            updates the Tribe framework, Junction and the Tribe packages. It
+            keeps the previous version of each for one revert, and never
+            touches your environment, uploads, logs or custom code.</p>
         </div>
         <div class="col-md-4 text-md-end mt-2 mt-md-0">
-          <span class="badge bg-dark me-1">rsync</span>
-          <span class="badge bg-dark me-1">git</span>
-          <span class="badge bg-dark">non-destructive</span>
+          <span class="badge bg-dark me-1">Junction</span>
+          <span class="badge bg-dark me-1">composer</span>
+          <span class="badge bg-dark">one-step revert</span>
         </div>
       </div>
     </div>
 
     <div class="steps-container mb-5">
 
-      {{! ── Run the upgrade ── }}
+      {{! ── Open the window ── }}
       <div
         class="step-card open"
-        data-step-name="upgrade tribe script rsync git clone sync"
+        data-step-name="upgrade version upgrades junction menu sign in"
       >
         <div class="step-header" onclick="toggleStep(this)">
-          <span class="step-badge"><i class="fa-solid fa-terminal"></i></span>
-          <span class="step-title">Run the Upgrade Script</span>
+          <span class="step-badge">1</span>
+          <span class="step-title">Open Version Upgrades</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>From inside your project root (or pass the project path as an
-            argument). The script is non-destructive — it never overwrites your
-            <code>.env</code>, uploads, logs, or custom folders.</p>
-          <div class="command-block mb-3">
-            <button
-              class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('curl -s https://raw.githubusercontent.com/tribe-framework/tribe/master/config/tribe/upgrade.sh -o upgrade.sh; chmod +x upgrade.sh; bash upgrade.sh; rm upgrade.sh', this)"
-              type="button"
-            >Copy</button>
-            <code><span class="comment"># Download and run from your project
-                root</span><br />curl -s
-              https://raw.githubusercontent.com/tribe-framework/tribe/master/config/tribe/upgrade.sh
-              \ -o upgrade.sh; chmod +x upgrade.sh; bash upgrade.sh; rm upgrade.sh</code>
-          </div>
-          <p class="mb-1 small text-muted">Or, if you already have the script,
-            pass your project path explicitly:</p>
-          <div class="command-block mb-3">
-            <button
-              class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('bash upgrade.sh /path/to/your/project', this)"
-              type="button"
-            >Copy</button>
-            <code>bash upgrade.sh /path/to/your/project</code>
-          </div>
-          <p class="mb-2">After the sync completes, review what changed before
-            restarting services:</p>
-          <div class="command-block mb-0">
-            <button
-              class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('git diff', this)"
-              type="button"
-            >Copy</button>
-            <code>git diff</code>
+          <p>Log in to Junction, open the 3 dots menu on the top right corner,
+            and choose
+            <strong>Version upgrades</strong>. The window shows the installed
+            and the latest version of the framework, Junction and the Tribe
+            packages, and the previous version that is available for revert.</p>
+          <div class="alert alert-info mb-0">
+            <strong>Access:</strong>
+            <code>upgrades.php</code>
+            answers only a logged-in Junction session from Junction's own
+            origin (<code>JUNCTION_URL</code>, or
+            <code>localhost</code>
+            on
+            <code>JUNCTION_PORT</code>). Only one upgrade or revert runs at a
+            time.
           </div>
         </div>
       </div>
 
-      {{! ── What gets updated ── }}
+      {{! ── What each upgrade does ── }}
       <div
         class="step-card"
-        data-step-name="upgrade what updated synced rsync files framework"
+        data-step-name="upgrade framework junction tribe packages composer update dist.zip"
       >
         <div class="step-header" onclick="toggleStep(this)">
-          <span class="step-badge"><i class="fa-solid fa-box-open"></i></span>
-          <span class="step-title">What Gets Updated</span>
+          <span class="step-badge">2</span>
+          <span class="step-title">Choose What to Upgrade</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>The script clones the latest
-            <code>tribe-framework/tribe</code>
-            repo into a temp directory and
-            <code>rsync</code>s it into your project, skipping protected paths.</p>
           <div class="row g-3">
-            <div class="col-md-6">
+            <div class="col-md-4">
               <div class="card method-item h-100">
                 <div class="card-body">
                   <h6 class="mb-2"><strong><i
-                        class="fa-solid fa-file-code me-1"
-                      ></i>Framework Files</strong></h6>
-                  <p class="small text-muted mb-0">All core Tribe framework
-                    files — scripts, configs, application code — are synced from
-                    the latest
-                    <code>master</code>
-                    branch. Existing files are overwritten in place.</p>
+                        class="fa-solid fa-cubes me-1"
+                      ></i>Tribe (framework)</strong></h6>
+                  <p class="small text-muted mb-2">Downloads the latest commit
+                    of
+                    <code>tribe-framework/tribe</code>
+                    and replaces the framework files in the project folder,
+                    including everything in
+                    <code>config/</code>.</p>
+                  <p class="small text-muted mb-0">Runs
+                    <code>composer update</code>
+                    when
+                    <code>config/tribe/app/composer.json</code>
+                    changed.</p>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
               <div class="card method-item h-100">
                 <div class="card-body">
                   <h6 class="mb-2"><strong><i
-                        class="fa-solid fa-shield-halved me-1"
-                      ></i>Protected Paths</strong></h6>
-                  <p class="small text-muted mb-0">The following are
-                    <strong>never touched</strong>:
-                    <code>.env</code>,
-                    <code>uploads/</code>,
-                    <code>logs/</code>,
-                    <code>config/mysql/</code>,
-                    <code>applications/tribe/custom</code>, and
-                    <code>threads/</code>.</p>
+                        class="fa-solid fa-table-columns me-1"
+                      ></i>Junction</strong></h6>
+                  <p class="small text-muted mb-2">Downloads
+                    <code>dist.zip</code>
+                    from
+                    <code>tribe-framework/junction</code>
+                    and syncs it into
+                    <code>config/junction/dist/</code>.</p>
+                  <p class="small text-muted mb-0">Keeps
+                    <code>assets/css/custom.css</code>,
+                    <code>assets/js/custom.js</code>,
+                    <code>.env</code>
+                    and
+                    <code>uploads</code>. Junction reloads when it is done.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong><i
+                        class="fa-solid fa-box-open me-1"
+                      ></i>Tribe packages</strong></h6>
+                  <p class="small text-muted mb-2">Runs
+                    <code>composer update</code>
+                    in
+                    <code>config/tribe/app/</code>
+                    to bring
+                    <code>tribe/core</code>
+                    and the other packages to their newest allowed versions.</p>
+                  <p class="small text-muted mb-0">Reports each package whose
+                    version changed.</p>
                 </div>
               </div>
             </div>
           </div>
           <div class="alert alert-light mt-3 mb-0">
-            <strong>How it works:</strong>
-            The upstream repo is cloned with
-            <code>--depth=1</code>
-            into
-            <code>/tmp</code>, then
-            <code>rsync -av</code>
-            copies it into your project with exclude flags for every protected
-            path. The temp clone is removed automatically when done.
+            <strong>Automatic rollback:</strong>
+            every upgrade backs up the current version first. If the download,
+            the file sync or
+            <code>composer update</code>
+            fails, or the new packages do not load, the backup is restored and
+            nothing changes.
           </div>
         </div>
       </div>
 
-      {{! ── Protected paths detail ── }}
+      {{! ── Protected paths ── }}
       <div
         class="step-card"
-        data-step-name="upgrade exclude protected paths env uploads logs custom threads mysql"
+        data-step-name="upgrade protected paths env uploads logs applications custom docker-compose my.cnf"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge"><i class="fa-solid fa-lock"></i></span>
@@ -150,62 +154,70 @@ import ManualScripts from '../components/manual-scripts';
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>These paths are excluded from every upgrade run. Your project-specific
-            data and customisations are always preserved.</p>
+          <p>A framework upgrade never replaces these paths:</p>
           <div class="row g-3">
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
                   <h6 class="mb-2"><strong><code>.env</code></strong></h6>
                   <p class="small text-muted mb-0">Your environment variables —
-                    secrets, database credentials, domain names. Never replaced.</p>
+                    secrets, database credentials, domain names.</p>
                 </div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><code>uploads/</code></strong></h6>
-                  <p class="small text-muted mb-0">User-uploaded files and media.
-                    Untouched regardless of upgrade.</p>
+                  <h6 class="mb-2"><strong><code
+                      >docker-compose.yml</code></strong></h6>
+                  <p class="small text-muted mb-0">Your choice of included
+                    compose files, such as the Loom or Thread setup.</p>
                 </div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><code>logs/</code></strong></h6>
-                  <p class="small text-muted mb-0">Application and service logs.
-                    Left in place so you keep a full history across upgrades.</p>
+                  <h6 class="mb-2"><strong><code>applications/</code></strong></h6>
+                  <p class="small text-muted mb-0">Your custom PHP in
+                    <code>applications/custom/</code>
+                    and your Ember applications.</p>
                 </div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><code>config/mysql/</code></strong></h6>
-                  <p class="small text-muted mb-0">Project-specific database
-                    configuration. Preserved to avoid breaking your DB setup.</p>
+                  <h6 class="mb-2"><strong><code>uploads/</code>
+                      and
+                      <code>logs/</code></strong></h6>
+                  <p class="small text-muted mb-0">Uploaded files, service
+                    data, deployed sites, version backups and logs.</p>
                 </div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><code>applications/tribe/custom</code></strong></h6>
-                  <p class="small text-muted mb-0">Your custom Tribe application
-                    code. This folder is the designated place for project-level
-                    overrides — it is always skipped.</p>
+                  <h6 class="mb-2"><strong><code
+                      >config/mysql/my.cnf</code></strong></h6>
+                  <p class="small text-muted mb-0">Your MySQL tuning. The rest
+                    of
+                    <code>config/</code>
+                    is replaced.</p>
                 </div>
               </div>
             </div>
             <div class="col-md-6">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><code>threads/</code></strong></h6>
-                  <p class="small text-muted mb-0">Loom thread stacks. Always
-                    excluded. Each thread is its own self-contained Docker
-                    Compose stack and is upgraded on its own.</p>
+                  <h6 class="mb-2"><strong>Generated files</strong></h6>
+                  <p class="small text-muted mb-0"><code
+                    >config/tribe/app/vendor</code>,
+                    <code>config/tribe/app/composer.lock</code>
+                    and
+                    <code>config/junction/dist</code>
+                    are left to their own upgrades.</p>
                 </div>
               </div>
             </div>
@@ -213,23 +225,25 @@ import ManualScripts from '../components/manual-scripts';
         </div>
       </div>
 
-      {{! ── After the upgrade ── }}
+      {{! ── After a framework upgrade ── }}
       <div
         class="step-card"
-        data-step-name="upgrade after restart docker compose services review diff"
+        data-step-name="upgrade after restart docker compose up services review diff"
       >
         <div class="step-header" onclick="toggleStep(this)">
-          <span class="step-badge"><i class="fa-solid fa-rotate"></i></span>
-          <span class="step-title">After the Upgrade</span>
+          <span class="step-badge">3</span>
+          <span class="step-title">After a Framework Upgrade</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>Once the sync completes, restart your services to pick up any
-            updated images or config:</p>
+          <p>The result lists every added (<code>+</code>), changed
+            (<code>~</code>) and removed (<code>-</code>) file. Changes inside
+            <code>config/tribe/app/</code>
+            take effect immediately. When any other file changed, Junction asks
+            you to apply the new configuration on the host:</p>
 
           <div class="steps-container mb-0">
 
-            {{! Step 1 }}
             <div class="step-card">
               <div class="step-header" onclick="toggleStep(this)">
                 <span class="step-badge">1</span>
@@ -243,13 +257,11 @@ import ManualScripts from '../components/manual-scripts';
                     onclick="copyCmd('git diff', this)"
                     type="button"
                   >Copy</button>
-                  <code>git diff<br /><span class="comment"># Review all updated
-                      files before restarting</span></code>
+                  <code>git diff</code>
                 </div>
               </div>
             </div>
 
-            {{! Step 2 }}
             <div class="step-card">
               <div class="step-header" onclick="toggleStep(this)">
                 <span class="step-badge">2</span>
@@ -268,11 +280,10 @@ import ManualScripts from '../components/manual-scripts';
               </div>
             </div>
 
-            {{! Step 3 }}
             <div class="step-card">
               <div class="step-header" onclick="toggleStep(this)">
                 <span class="step-badge">3</span>
-                <span class="step-title">Restart the Stack</span>
+                <span class="step-title">Apply the Configuration</span>
                 <i class="fa-solid fa-chevron-down step-chevron"></i>
               </div>
               <div class="step-body">
@@ -289,36 +300,104 @@ import ManualScripts from '../components/manual-scripts';
 
           </div>{{! end inner steps-container }}
 
-          <div class="row g-3 mt-3">
-            <div class="col-md-6">
+          <div class="alert alert-warning mt-3 mb-0">
+            <strong>docker-compose.yml is kept:</strong>
+            compare it with the upstream
+            <a
+              href="https://github.com/tribe-framework/tribe/blob/master/docker-compose.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >docker-compose.yml</a>
+            after an upgrade, in case the list of included compose files
+            changed.
+          </div>
+        </div>
+      </div>
+
+      {{! ── Revert ── }}
+      <div
+        class="step-card"
+        data-step-name="upgrade revert previous version rollback versions folder"
+      >
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-badge">4</span>
+          <span class="step-title">Revert</span>
+          <i class="fa-solid fa-chevron-down step-chevron"></i>
+        </div>
+        <div class="step-body">
+          <p>Each of the three has a
+            <strong>Revert</strong>
+            button while a previous version exists. Revert restores that
+            version, and the version you revert from is not kept. A reverted
+            framework also needs
+            <code>docker compose up -d</code>
+            on the host.</p>
+          <div class="alert alert-light mb-0">
+            <strong>Where backups live:</strong>
+            <code>uploads/.versions/</code>, mounted into
+            <code>php_tribe</code>
+            at
+            <code>/var/www/versions</code>. It holds one folder each for
+            <code>framework</code>,
+            <code>junction</code>
+            and
+            <code>tribe</code>, with the installed version in
+            <code>installed.json</code>
+            and the backup in
+            <code>previous/</code>.
+          </div>
+        </div>
+      </div>
+
+      {{! ── Custom code ── }}
+      <div
+        class="step-card"
+        data-step-name="upgrade custom code applications custom junction custom.css custom.js threads"
+      >
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-badge"><i class="fa-solid fa-code-branch"></i></span>
+          <span class="step-title">Keeping Customisations</span>
+          <i class="fa-solid fa-chevron-down step-chevron"></i>
+        </div>
+        <div class="step-body">
+          <div class="row g-3">
+            <div class="col-md-4">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><i
-                        class="fa-solid fa-triangle-exclamation me-1"
-                      ></i>Check for Breaking Changes</strong></h6>
-                  <p class="small text-muted mb-0">Always read the upstream
-                    changelog or commit history after a major upgrade. Framework
-                    updates may change environment variable names, service
-                    ports, or compose structure.</p>
+                  <h6 class="mb-2"><strong>Custom PHP</strong></h6>
+                  <p class="small text-muted mb-0">Keep endpoints in
+                    <code>applications/custom/</code>
+                    and their packages in
+                    <code>applications/custom/composer.json</code>. Edits to
+                    files in
+                    <code>config/</code>
+                    are lost on the next framework upgrade.</p>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
               <div class="card method-item h-100">
                 <div class="card-body">
-                  <h6 class="mb-2"><strong><i
-                        class="fa-solid fa-code-branch me-1"
-                      ></i>Custom Code</strong></h6>
-                  <p class="small text-muted mb-0">Keep project-level overrides
-                    inside
-                    <code>applications/tribe/custom</code>
-                    — that folder is always skipped and will never conflict
-                    with upstream changes.</p>
+                  <h6 class="mb-2"><strong>Junction styling</strong></h6>
+                  <p class="small text-muted mb-0">Put Junction overrides in
+                    <code>config/junction/dist/assets/css/custom.css</code>
+                    and
+                    <code>config/junction/dist/assets/js/custom.js</code>.
+                    Every other Junction file is replaced.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong>Loom Threads</strong></h6>
+                  <p class="small text-muted mb-0">Each Thread is its own Tribe
+                    folder with its own Junction. Upgrade every Thread from its
+                    own Version upgrades window.</p>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -332,30 +411,30 @@ import ManualScripts from '../components/manual-scripts';
     <div class="row g-3 mb-4">
       <div class="col-md-6">
         <div class="alert alert-dark mb-0">
-          <h5 class="mb-2">Script Usage</h5>
+          <h5 class="mb-2">Where</h5>
           <p class="mb-0">
-            <strong>From project root:</strong>
-            <code>bash upgrade.sh</code><br />
-            <strong>Explicit path:</strong>
-            <code>bash upgrade.sh /path/to/project</code>
+            <strong>Junction:</strong>
+            3 dots menu → Version upgrades<br />
+            <strong>After framework changes:</strong>
+            <code>docker compose up -d</code>
           </p>
         </div>
       </div>
       <div class="col-md-6">
         <div class="alert alert-dark mb-0">
-          <h5 class="mb-2">Always Excluded</h5>
+          <h5 class="mb-2">Never Replaced</h5>
           <p class="mb-0">
             <code>.env</code>
+            &nbsp;·&nbsp;
+            <code>docker-compose.yml</code>
+            &nbsp;·&nbsp;
+            <code>applications/</code>
             &nbsp;·&nbsp;
             <code>uploads/</code>
             &nbsp;·&nbsp;
             <code>logs/</code>
             &nbsp;·&nbsp;
-            <code>config/mysql/</code>
-            &nbsp;·&nbsp;
-            <code>applications/tribe/custom</code>
-            &nbsp;·&nbsp;
-            <code>threads/</code>
+            <code>config/mysql/my.cnf</code>
           </p>
         </div>
       </div>

@@ -96,19 +96,67 @@ import ManualScripts from '../components/manual-scripts';
 						container name (<code>DB_HOST</code>,
 						<code>TIKA_HOST</code>), no published host ports required.
 					</div>
+					<div class="row g-3 mb-3">
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Shared stack setup</strong></h6>
+									<p class="small text-muted mb-2">In the shared stack's
+										<code>docker-compose.yml</code>, uncomment the Loom
+										overlay:</p>
+									<pre class="small bg-light p-2 mb-2"><code>include:
+  - path:
+      - config/docker-compose.tribe.yml
+      - config/docker-compose.loom.yml
+    project_directory: .</code></pre>
+									<p class="small text-muted mb-0">The overlay declares the
+										network
+										<code>external: true</code>
+										and publishes MySQL (<code>3306</code>) and Tika
+										(<code>9998</code>) on
+										<code>ADMIN_BIND_ADDRESS</code>
+										for admin access.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Thread setup</strong></h6>
+									<p class="small text-muted mb-2">Each Thread is a separate
+										copy of the Tribe template. In its
+										<code>docker-compose.yml</code>, replace the standard stack
+										with the Thread stack:</p>
+									<pre class="small bg-light p-2 mb-2"><code>include:
+  - path:
+      - config/docker-compose.thread.yml
+    project_directory: .</code></pre>
+									<p class="small text-muted mb-0">Ports default to
+										<code>13000</code>–<code>13009</code>. Give each Thread
+										its own block of 10.</p>
+								</div>
+							</div>
+						</div>
+					</div>
 					<div class="alert alert-light mb-3">
-						<strong>Setup:</strong>
-						generate the shared stack's and each Thread's
+						<strong>Environment:</strong>
+						generate the shared stack's
 						<code>.env</code>
 						with the
-						<LinkTo @route="env">Env File Maker</LinkTo>. In the shared stack's
-						<code>docker-compose.yml</code>, uncomment
-						<code>external: true</code>
-						under
-						<code>networks.tribe_network</code>. Use
-						<code>docker-compose.thread.yml</code>
-						as each Thread's
-						<code>docker-compose.yml</code>.
+						<strong>tribe</strong>
+						target and each Thread's with the
+						<strong>thread</strong>
+						target of the
+						<LinkTo @route="env">Env File Maker</LinkTo>. In a Thread's
+						<code>.env</code>, set
+						<code>LOOM_PROJECT_NAME</code>
+						to the shared stack's
+						<code>PROJECT_NAME</code>, and
+						<code>DB_ROOT_PASSWORD</code>
+						to the shared stack's root password. The Thread's
+						<code>setup</code>
+						container uses it to create the Thread's database and user in
+						the shared MySQL.
 					</div>
 					<div class="card method-item">
 						<div class="card-body">

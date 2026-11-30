@@ -60,8 +60,8 @@ import ManualScripts from '../components/manual-scripts';
                   <h6><strong>Adds</strong></h6>
                   <p class="small text-muted mb-0">A
                     <code>tor</code>
-                    daemon container that creates 6 hidden services — one per
-                    Tribe service. Keys are generated on first boot and stored
+                    daemon container that creates 5 hidden services: Tribe,
+                    Junction, Dist, Dist PHP and phpMyAdmin. Keys are generated on first boot and stored
                     in
                     <code>uploads/tor/</code>.</p>
                 </div>
@@ -74,8 +74,7 @@ import ManualScripts from '../components/manual-scripts';
                   <p class="small text-muted mb-0">All
                     <code>ports:</code>
                     bindings from every service. Nothing is reachable on the
-                    host — only through Tor. Admin tools (phpMyAdmin,
-                    FileBrowser) become Tor-only.</p>
+                    host — only through Tor. phpMyAdmin becomes Tor-only.</p>
                 </div>
               </div>
             </div>
@@ -216,8 +215,7 @@ import ManualScripts from '../components/manual-scripts';
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://ghi789...onion<br
               />
               dist-php &nbsp;&nbsp;&nbsp;&nbsp;http://jkl012...onion<br />
-              phpmyadmin &nbsp;&nbsp;http://mno345...onion<br />
-              filebrowser &nbsp;http://pqr678...onion
+              phpmyadmin &nbsp;&nbsp;http://mno345...onion
             </code>
           </div>
         </div>
@@ -412,8 +410,7 @@ import ManualScripts from '../components/manual-scripts';
               <ul class="list-unstyled mb-0">
                 <li class="mb-2"><i
                     class="fa-solid fa-circle-xmark text-danger me-2"
-                  ></i>Admin ports (phpMyAdmin, FileBrowser) never exposed on
-                  clearnet</li>
+                  ></i>Admin ports (phpMyAdmin) never exposed on clearnet</li>
                 <li class="mb-2"><i
                     class="fa-solid fa-circle-xmark text-danger me-2"
                   ></i>No host port bindings — all

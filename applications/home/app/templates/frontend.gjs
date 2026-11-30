@@ -140,11 +140,11 @@ import ManualScripts from '../components/manual-scripts';
           <div class="command-block">
             <button
               class="btn btn-sm copy-btn-block"
-              onclick="copyCmd('cd applications/home', this)"
+              onclick="copyCmd('cd applications/your-app-name', this)"
               type="button"
             >Copy</button>
             <code><span class="comment"># Navigate to your Ember application
-                directory</span><br />cd /path/to/applications/ember/directory</code>
+                directory</span><br />cd applications/your-app-name</code>
           </div>
         </div>
       </div>
@@ -258,7 +258,8 @@ import ManualScripts from '../components/manual-scripts';
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
-          <p>When you're ready to deploy, build your application for production:</p>
+          <p>When you're ready to deploy, build your application for
+            production with Vite:</p>
           <div class="command-block">
             <button
               class="btn btn-sm copy-btn-block"
@@ -414,7 +415,14 @@ import ManualScripts from '../components/manual-scripts';
           <div class="alert alert-info mt-3 mb-0">
             <strong>Included automatically:</strong>
             php-dist is bundled with every ember-tribe installation — no
-            separate install step needed.
+            separate install step needed. The PHP files come from
+            <code>public/</code>, and
+            <code>public/composer.json</code>
+            declares their packages. The
+            <code>php_dist</code>
+            container runs
+            <code>composer install</code>
+            for the deployed site when it starts.
           </div>
         </div>
       </div>
@@ -451,15 +459,20 @@ import ManualScripts from '../components/manual-scripts';
                     >Copy</button>
                     <code>node storylang</code>
                   </div>
-                  <p class="small mb-1">Then drop the viewer anywhere in your
-                    app:</p>
+                  <p class="small mb-1">The preinstalled
+                    <code>index</code>
+                    route already renders the viewer from
+                    <code>/storylang.json</code>. To show it in another
+                    template, import it there:</p>
                   <div class="command-block mb-0">
                     <button
                       class="btn btn-sm copy-btn-block"
-                      onclick="copyCmd('<Storylang::Index />', this)"
+                      onclick="copyCmd('import StorylangIndex from \'../components/storylang/index\';', this)"
                       type="button"
                     >Copy</button>
-                    <code>&lt;Storylang::Index /&gt;</code>
+                    <code>import StorylangIndex from
+                      '../components/storylang/index';<br /><br
+                      />&lt;StorylangIndex /&gt;</code>
                   </div>
                 </div>
               </div>
@@ -480,10 +493,12 @@ import ManualScripts from '../components/manual-scripts';
                   <div class="command-block mb-2">
                     <button
                       class="btn btn-sm copy-btn-block"
-                      onclick="copyCmd('<Editorjs @jsondata={{@model.modules.body}} />', this)"
+                      onclick="copyCmd('import Editorjs from \'../components/editorjs\';', this)"
                       type="button"
                     >Copy</button>
-                    <code>&lt;Editorjs @jsondata=\{{@model.modules.body}} /&gt;</code>
+                    <code>import Editorjs from '../components/editorjs';<br
+                      /><br />&lt;Editorjs @jsondata=\{{@model.modules.body}}
+                      /&gt;</code>
                   </div>
                 </div>
               </div>
