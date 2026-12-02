@@ -1,18 +1,26 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
-$font-family-sans-serif: "Roboto", sans-serif !default;
-$display-font-family: "Roboto", sans-serif !default;
+$font-family-sans-serif: "Inter", system-ui, sans-serif !default;
+$display-font-family: "Inter", system-ui, sans-serif !default;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, monospace !default;
 
-$primary: #000000 !default;
-$secondary: #cccccc !default;
-$success: #00ff00 !default;
-$info: #0000ff !default;
-$warning: #ffff00 !default;
-$danger: #ff0000 !default;
-$light: #eeeeee !default;
-$dark: #333333 !default;
+$primary: #2f6fed !default;
+$secondary: #64748b !default;
+$success: #16a34a !default;
+$info: #0ea5e9 !default;
+$warning: #f59e0b !default;
+$danger: #dc2626 !default;
+$light: #f1f5f9 !default;
+$dark: #0f172a !default;
 
-$enable-rounded: false !default;
+$body-color: #1e293b !default;
+$link-color: $primary !default;
+$border-color: #e2e8f0 !default;
+
+$enable-rounded: true !default;
+$border-radius: 0.375rem !default;
+$border-radius-sm: 0.25rem !default;
+$border-radius-lg: 0.5rem !default;
 $enable-negative-margins: true !default;
 $enable-cssgrid: true !default;
 
@@ -35,24 +43,7 @@ $spacers: (
 @import "animate.css/animate";
 
 .flame-bg {
-  background: linear-gradient(
-    0deg,
-    rgba(153, 51, 153, 1) 0%,
-    rgba(255, 51, 153, 1) 100%
-  );
-  background-color: rgba(0, 0, 0, 0);
-  background-position-x: 0%;
-  background-position-y: 0%;
-  background-repeat: repeat;
-  background-attachment: scroll;
-  background-image: linear-gradient(
-    0deg,
-    rgb(153, 51, 153) 0%,
-    rgb(255, 51, 153) 100%
-  );
-  background-size: auto;
-  background-origin: padding-box;
-  background-clip: border-box;
+  background-image: linear-gradient(0deg, rgb(153, 51, 153) 0%, rgb(255, 51, 153) 100%);
   height: 100vh;
   width: 100vw;
 }
@@ -60,87 +51,346 @@ $spacers: (
 @import "ember-power-select";
 
 // ============================================================
-// Tribe Manual Styles
+// Tribe Manual: layout
 // ============================================================
+
+$topbar-h: 60px;
+$sidebar-w: 272px;
+$content-max: 940px;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$surface: #ffffff;
+$canvas: #f8fafc;
+$line: #e2e8f0;
+$muted: #64748b;
+
+@keyframes docs-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes docs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 .tribe-manual {
   min-height: 100vh;
-  background: #fafafa;
-}
+  background: $canvas;
+  padding-top: $topbar-h;
+  padding-left: $sidebar-w;
+  -webkit-font-smoothing: antialiased;
 
-.manual-header {
-  border-bottom: 4px solid $primary;
+  > .container,
+  > .container-fluid {
+    max-width: $content-max;
+    margin-left: 0;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    animation: docs-fade-up 0.4s $ease both;
 
-  .lead {
-    color: #aaa !important;
+    &:has(.md-editor, .he-editor) {
+      max-width: none;
+    }
   }
 
-  .input-group-text {
-    border-color: #555;
-    color: #999;
+
+  a {
+    transition: color 0.15s ease;
   }
 
-  .form-control {
-    border-color: #555;
+  .btn {
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  .btn-dark,
+  .btn-dark.bg-black {
+    @include button-variant($primary, $primary, $hover-background: shade-color($primary, 12%), $hover-border: shade-color($primary, 12%));
+    background-color: $primary !important;
+  }
+
+  .btn-outline-dark {
+    @include button-outline-variant($primary);
+  }
+
+  .card {
+    border-color: $line;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .form-control,
+  .form-select {
+    border-color: $line;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
     &:focus {
       border-color: $primary;
-      box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.15);
+      box-shadow: 0 0 0 3px rgba($primary, 0.15);
     }
+  }
+
+  :not(pre):not(.command-block) > code {
+    background: rgba($primary, 0.07);
+    color: shade-color($primary, 25%);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+
+  h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 }
 
-// Section Dividers
+.docs-nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.docs-topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: $topbar-h;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid $line;
+}
+
+.docs-logo {
+  display: inline-flex;
+  color: $dark;
+  transition: color 0.2s ease;
+
+  svg {
+    height: 26px;
+    width: auto;
+  }
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.docs-logo-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $primary;
+  background: rgba($primary, 0.08);
+  border: 1px solid rgba($primary, 0.2);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.docs-topbar-link {
+  margin-left: auto;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: $muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.docs-menu-btn {
+  display: none;
+  cursor: pointer;
+  color: $dark;
+  padding: 6px 8px;
+  margin-right: -8px;
+  border-radius: $border-radius;
+
+  &:hover {
+    background: $light;
+  }
+}
+
+.docs-sidebar {
+  position: fixed;
+  top: $topbar-h;
+  bottom: 0;
+  left: 0;
+  width: $sidebar-w;
+  z-index: 1020;
+  overflow-y: auto;
+  padding: 1.75rem 1rem 3rem 1.5rem;
+  background: $surface;
+  border-right: 1px solid $line;
+  scrollbar-width: thin;
+  transition: transform 0.3s $ease;
+}
+
+.docs-nav-section + .docs-nav-section {
+  margin-top: 1.5rem;
+}
+
+.docs-nav-heading {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $dark;
+  margin: 0 0 0.5rem 0.75rem;
+}
+
+.docs-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 1px solid $line;
+}
+
+.docs-nav-link {
+  position: relative;
+  display: block;
+  padding: 6px 12px;
+  margin-left: -1px;
+  font-size: 0.875rem;
+  color: $muted;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.2s ease, background-color 0.15s ease, padding-left 0.2s $ease;
+
+  &:hover {
+    color: $dark;
+    border-left-color: #cbd5e1;
+    padding-left: 15px;
+  }
+
+  &.active {
+    color: $primary;
+    font-weight: 600;
+    border-left-color: $primary;
+    background: linear-gradient(90deg, rgba($primary, 0.07), transparent);
+  }
+}
+
+.docs-backdrop {
+  display: none;
+}
+
+.manual-header {
+  padding-top: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.manual-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $dark;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $line;
+}
+
+@include media-breakpoint-down(lg) {
+  .tribe-manual {
+    padding-left: 0;
+
+    > .container,
+    > .container-fluid {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  .docs-menu-btn {
+    display: inline-flex;
+  }
+
+  .docs-sidebar {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid $line;
+    transform: translateX(100%);
+    box-shadow: none;
+  }
+
+  .docs-nav-toggle:checked ~ .docs-sidebar {
+    transform: none;
+    box-shadow: 0 10px 40px rgba($dark, 0.15);
+  }
+
+  .docs-nav-toggle:checked ~ .docs-backdrop {
+    display: block;
+    position: fixed;
+    inset: $topbar-h 0 0 0;
+    z-index: 1010;
+    background: rgba($dark, 0.3);
+    animation: docs-fade 0.2s ease both;
+  }
+}
+
+// ============================================================
+// Content components
+// ============================================================
+
 .section-divider {
-  border-top: 3px solid $primary;
-  margin: 40px 0 20px;
+  border-top: 1px solid $line;
+  margin: 48px 0 24px;
   position: relative;
 }
 
 .section-label {
   position: absolute;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #fafafa;
-  padding: 0 20px;
+  top: -10px;
+  left: 0;
+  background: $canvas;
+  padding-right: 12px;
   color: $primary;
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-// Step Cards
 .step-card {
-  border: 1px solid #ddd;
-  margin-bottom: -1px;
-  background: #fff;
-  transition: box-shadow 0.15s ease;
+  border: 1px solid $line;
+  border-radius: $border-radius-lg;
+  margin-bottom: 0.75rem;
+  background: $surface;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-  &:first-child {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  &:last-child {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+  &:hover {
+    border-color: #cbd5e1;
   }
 
   &.open {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-color: rgba($primary, 0.35);
+    box-shadow: 0 1px 2px rgba($dark, 0.04), 0 4px 14px rgba($primary, 0.06);
 
     .step-body {
       display: block;
+      animation: docs-fade-up 0.3s $ease both;
     }
 
     .step-chevron {
       transform: rotate(180deg);
+      color: $primary;
     }
 
     .step-header {
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid $line;
+    }
+
+    .step-badge {
+      background: $primary;
+      color: #fff;
     }
   }
 }
@@ -151,63 +401,75 @@ $spacers: (
   padding: 14px 20px;
   cursor: pointer;
   user-select: none;
-  transition: background 0.1s ease;
+  transition: background-color 0.15s ease;
 
   &:hover {
-    background: #f8f8f8;
+    background: #f8fafc;
   }
 }
 
 .step-badge {
-  background: $primary;
-  color: #fff;
-  width: 28px;
-  height: 28px;
+  background: rgba($primary, 0.1);
+  color: $primary;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   margin-right: 12px;
   flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .step-title {
   font-weight: 600;
   flex-grow: 1;
+  color: $dark;
 }
 
 .step-chevron {
-  color: #999;
-  transition: transform 0.2s ease;
+  color: #94a3b8;
+  transition: transform 0.25s $ease, color 0.2s ease;
   flex-shrink: 0;
 }
 
 .step-body {
   display: none;
-  padding: 20px;
+  padding: 20px 24px;
 }
 
-// Command Blocks
 .command-block {
-  background: #1a1a1a;
-  color: #d4d4d4;
+  background: #0f172a;
+  color: #e2e8f0;
   padding: 16px 20px;
-  margin: 10px 0;
+  margin: 12px 0;
   position: relative;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   overflow-x: auto;
+  border-radius: $border-radius;
+  border: 1px solid #1e293b;
 
   code {
     background: transparent;
-    color: #d4d4d4;
+    color: #e2e8f0;
     padding: 0;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: $font-family-monospace;
   }
 
   .comment {
-    color: #6a9955;
+    color: #7dd3a8;
     font-style: italic;
+  }
+
+  .copy-btn-block {
+    opacity: 0.6;
+  }
+
+  &:hover .copy-btn-block {
+    opacity: 1;
   }
 }
 
@@ -215,42 +477,46 @@ $spacers: (
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #444;
-  border-color: #555;
-  color: #ccc;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #cbd5e1;
   font-size: 0.75rem;
   padding: 2px 10px;
+  border-radius: $border-radius-sm;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 
   &:hover {
-    background: #555;
-    border-color: #666;
+    background: $primary;
+    border-color: $primary;
     color: #fff;
   }
 
   &.copied {
-    background: #198754 !important;
-    border-color: #198754 !important;
+    background: $success !important;
+    border-color: $success !important;
     color: #fff !important;
   }
 }
 
-// Method Items (platform-specific cards)
 .method-item {
-  border-left: 4px solid $primary;
+  a:hover &,
+  &:hover {
+    box-shadow: 0 4px 14px rgba($primary, 0.1);
+    transform: translateY(-1px);
+  }
 }
 
-// Service Link Cards
 .service-link-card {
-  border: 1px solid #dee2e6;
+  border: 1px solid $line;
+  border-radius: $border-radius;
+  background: $surface;
   padding: 12px 16px;
   margin-bottom: 8px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    border-color: $primary;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    border-color: rgba($primary, 0.5);
+    box-shadow: 0 2px 8px rgba($primary, 0.08);
   }
 
   h6 {
@@ -268,19 +534,18 @@ $spacers: (
   }
 }
 
-// Repository Cards
 .repo-card {
-  border: 1px solid #ddd;
-  background: #fff;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-  color: $dark;
+  border: 1px solid $line;
+  border-radius: $border-radius;
+  background: $surface;
+  color: $body-color;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    border-color: $primary;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    color: $primary;
+    border-color: rgba($primary, 0.5);
+    box-shadow: 0 4px 14px rgba($primary, 0.1);
+    transform: translateY(-1px);
+    color: $body-color;
   }
 
   h6 {
@@ -290,125 +555,15 @@ $spacers: (
   }
 }
 
-.manual-page-nav {
-  border-bottom: none;
-
-  .nav-tabs {
-    border-bottom: 1px solid #e0e0e0;
-    gap: 2px;
-  }
-
-  .nav-item {
-    position: relative;
-  }
-
-  .nav-link {
-    color: #888;
-    font-weight: 500;
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 10px 18px 9px;
-    margin-bottom: -1px;
-    background: transparent;
-    border-radius: 0;
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
-    white-space: nowrap;
-
-    &:hover {
-      color: $primary;
-      background: transparent;
-      border-bottom-color: #ccc;
-    }
-
-    &.active {
-      color: $primary;
-      font-weight: 700;
-      background: transparent;
-      border-bottom: 2px solid $primary;
-    }
-
-    // Dropdown caret tweak
-    &.dropdown-toggle {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-
-      &::after {
-        margin-top: 1px;
-        opacity: 0.5;
-        transition: opacity 0.2s ease;
-      }
-
-      &:hover::after,
-      &.active::after {
-        opacity: 1;
-      }
-    }
-
-    i {
-      font-size: 0.75rem;
-      opacity: 0.7;
-    }
-  }
-
-  // Dropdown menu styling
-  .dropdown-menu {
-    border: 1px solid #e8e8e8;
-    border-radius: 0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    padding: 4px 0;
-    min-width: 200px;
-    margin-top: 0;
-  }
-
-  .dropdown-item {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    padding: 8px 16px;
-    color: #555;
-    transition:
-      background 0.15s ease,
-      color 0.15s ease;
-
-    i {
-      opacity: 0.5;
-      transition: opacity 0.15s ease;
-    }
-
-    &:hover,
-    &:focus {
-      background: #f5f5f5;
-      color: $primary;
-
-      i {
-        opacity: 1;
-      }
-    }
-
-    &.active {
-      background: #f0f0f0;
-      color: $primary;
-      font-weight: 700;
-
-      i {
-        opacity: 1;
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .tribe-manual *,
+  .tribe-manual *::before,
+  .tribe-manual *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-// ============================================================
-// Markdown Editor  —  append to app/styles/app.scss
-// (goes after the bootstrap import, alongside the other
-//  .tribe-manual sections; uses the same $primary/flat-edge
-//  language as the manual pages)
-// ============================================================
 
 $md-border: #ddd;
 $md-chrome: #f4f4f4;
