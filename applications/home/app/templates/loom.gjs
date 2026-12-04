@@ -49,9 +49,12 @@ import ManualScripts from '../components/manual-scripts';
 						<strong>shared services</strong>
 						(run once) from
 						<strong>Threads</strong>
-						(one Compose stack per tenant). There is no CLI. A Thread is a
-						directory you copy, configure, and bring up with
-						<code>docker compose</code>.</p>
+						(one Compose stack per tenant). A Thread is a directory next to
+						the shared stack with its own
+						<code>docker-compose.yml</code>
+						and
+						<code>.env</code>. Create Threads from Junction's Threads page,
+						or copy and configure one by hand.</p>
 					<div class="row g-3 mb-3">
 						<div class="col-md-6">
 							<div class="card method-item h-100">
@@ -136,9 +139,11 @@ import ManualScripts from '../components/manual-scripts';
   - path:
       - config/docker-compose.thread.yml
     project_directory: .</code></pre>
-									<p class="small text-muted mb-0">Ports default to
-										<code>13000</code>–<code>13009</code>. Give each Thread
-										its own block of 10.</p>
+									<p class="small text-muted mb-0">Each Thread takes its own
+										block of 10 ports inside the shared stack's
+										<code>THREAD_PORT_RANGE</code>
+										(default
+										<code>13000-13999</code>).</p>
 								</div>
 							</div>
 						</div>
@@ -152,7 +157,10 @@ import ManualScripts from '../components/manual-scripts';
 						target and each Thread's with the
 						<strong>thread</strong>
 						target of the
-						<LinkTo @route="env">Env File Maker</LinkTo>. In a Thread's
+						<LinkTo @route="env">Env File Maker</LinkTo>. The loom target
+						writes
+						<code>THREAD_PORT_RANGE</code>, the ports from which Threads get
+						their blocks of 10. In a Thread's
 						<code>.env</code>, set
 						<code>LOOM_PROJECT_NAME</code>
 						to the shared stack's
@@ -188,6 +196,262 @@ import ManualScripts from '../components/manual-scripts';
 							<p class="small text-muted mb-0">This only needs to be done
 								once per server. Every Thread and the shared stack then join
 								this same network by name.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom loomd install host agent systemd socket junction threads"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">1</span>
+					<span class="step-title">Install loomd</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p><code>loomd</code>
+						is a small Node.js service in the shared stack's folder. It
+						creates and starts Threads and installs their domains for
+						Junction. It runs on the host as root, so the web containers stay
+						unprivileged and never get the Docker socket. Install it once:</p>
+					<div class="command-block mb-3">
+						<button
+							class="btn btn-sm copy-btn-block"
+							onclick="copyCmd('sudo node loomd install', this)"
+							type="button"
+						>Copy</button>
+						<code>sudo node loomd install</code>
+					</div>
+					<div class="row g-3">
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<code>systemd</code>
+									<p class="small text-muted mb-0 mt-1">Installs and starts
+										<code>loomd-&lt;PROJECT_NAME&gt;.service</code></p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<code>.loomd/loomd.sock</code>
+									<p class="small text-muted mb-0 mt-1">Junction reaches loomd
+										through this socket, via
+										<code>loom.php</code>, only after you sign in</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<code>docker git unzip nginx certbot</code>
+									<p class="small text-muted mb-0 mt-1">Required on the host.
+										<LinkTo @route="ubuntu">Ubuntu: Server Setup</LinkTo>
+										installs all of them.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="alert alert-light mt-3 mb-0">
+						<strong>Loom only:</strong>
+						loomd refuses to install unless the shared stack's
+						<code>docker-compose.yml</code>
+						includes
+						<code>config/docker-compose.loom.yml</code>. Junction shows the
+						Threads menu item only in that case.
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom create thread junction env ports range release compose up"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">2</span>
+					<span class="step-title">Create a Thread from Junction</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>Open Junction of the shared stack and choose
+						<strong>Threads</strong>
+						from the menu. The New Thread form is a Thread
+						<code>.env</code>
+						generator. Enter a name and the URLs; passwords are generated.
+						<strong>Create and start</strong>
+						then:</p>
+					<ol class="small">
+						<li>Checks that the port block is still free</li>
+						<li>Downloads the latest tagged Tribe release from GitHub into
+							<code>&lt;parent folder&gt;/&lt;name&gt;</code></li>
+						<li>Writes the Thread stack
+							<code>docker-compose.yml</code>
+							and the
+							<code>.env</code></li>
+						<li>Gives the folder to the owner of the shared stack's folder</li>
+						<li>Runs
+							<code>docker compose up -d</code></li>
+					</ol>
+					<div class="alert alert-light mb-3">
+						<strong>Port detection:</strong>
+						loomd proposes the first block of 10 inside
+						<code>THREAD_PORT_RANGE</code>
+						where no port appears in the
+						<code>.env</code>
+						of any folder next to the shared stack and no port is in use on
+						the host. You can pick another free block.
+					</div>
+					<div class="alert alert-light mb-0">
+						<strong>Copied from the shared stack:</strong>
+						<code>LOOM_PROJECT_NAME</code>,
+						<code>DB_HOST</code>,
+						<code>TIKA_HOST</code>,
+						<code>PHPMYADMIN_PORT</code>,
+						<code>BIND_ADDRESS</code>,
+						<code>ADMIN_BIND_ADDRESS</code>,
+						<code>DEFAULT_TIMEZONE</code>
+						and
+						<code>DB_ROOT_PASSWORD</code>. The root password is written
+						into the Thread's
+						<code>.env</code>
+						on the server and is never sent to the browser.
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom thread domains vhost nginx certbot dns start stop restart log"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">3</span>
+					<span class="step-title">Domains and Thread Controls</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>Each Thread row lists its containers and the domains in its
+						<code>.env</code>, with nginx and certificate state. Once DNS
+						points at the server, tick the services and
+						<code>www.</code>
+						aliases and choose
+						<strong>Install domains</strong>. loomd runs the shared stack's
+						<code>vhost</code>
+						for the Thread:</p>
+					<div class="command-block mb-3">
+						<code>node vhost install --dir=&lt;thread&gt; --yes
+							--services=tribe,junction --www=dist</code>
+					</div>
+					<p class="mb-3"><strong>Start</strong>,
+						<strong>Restart</strong>
+						and
+						<strong>Stop</strong>
+						run
+						<code>docker compose up -d</code>,
+						<code>restart</code>
+						and
+						<code>stop</code>
+						in the Thread folder. Every job streams its output into the page.
+						loomd runs one job at a time.</p>
+					<div class="alert alert-light mb-0">
+						<strong>Never replaces existing sites.</strong>
+						A domain that already has an nginx site file is skipped, as with
+						<LinkTo @route="vhost">sudo node vhost</LinkTo>.
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom existing threads detection manual threads loom project name"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">4</span>
+					<span class="step-title">Existing Threads</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>Threads installed by hand appear on the Threads page without any
+						import. loomd lists every folder next to the shared stack that
+						meets both conditions:</p>
+					<ul class="small">
+						<li>Its
+							<code>docker-compose.yml</code>
+							includes
+							<code>config/docker-compose.thread.yml</code></li>
+						<li>Its
+							<code>.env</code>
+							sets
+							<code>LOOM_PROJECT_NAME</code>
+							to the shared stack's
+							<code>PROJECT_NAME</code></li>
+					</ul>
+					<p class="mb-0">The ports in every folder's
+						<code>.env</code>
+						count as taken, whether or not that folder is a Thread.</p>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom loomd command reference install uninstall status"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge"><i class="fa-solid fa-terminal"></i></span>
+					<span class="step-title">Command Reference</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<div class="row g-3">
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('sudo node loomd install', this)"
+											type="button"
+										>Copy</button>
+										<code>sudo node loomd install</code>
+									</div>
+									<p class="small text-muted mb-0">Install and start the
+										systemd service</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('node loomd status', this)"
+											type="button"
+										>Copy</button>
+										<code>node loomd status</code>
+									</div>
+									<p class="small text-muted mb-0">Show the service state,
+										socket, Threads folder and port range</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('sudo node loomd uninstall', this)"
+											type="button"
+										>Copy</button>
+										<code>sudo node loomd uninstall</code>
+									</div>
+									<p class="small text-muted mb-0">Remove the service.
+										Threads keep running.</p>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>

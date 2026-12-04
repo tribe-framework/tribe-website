@@ -119,6 +119,16 @@ const APPLICATION_FIELDS = (email) => [
   },
 ];
 
+const THREAD_RANGE_FIELDS = [
+  {
+    key: 'THREAD_PORT_RANGE',
+    label: 'Thread Port Range',
+    placeholder: '13000-13999',
+    hint: 'loomd gives each new Thread a free block of 10 ports inside this range.',
+    comment: 'Threads (Loom only)',
+  },
+];
+
 const DATABASE_FIELDS = (rootGenerate, phpMyAdminUrl) => [
   {
     key: 'DB_ROOT_PASSWORD',
@@ -289,6 +299,7 @@ const stackSchema = (loom) => [
   ...DIST_FIELDS,
   ...JUNCTION_FIELDS('http://localhost:12000'),
   ...(loom ? PLAUSIBLE_FIELDS : []),
+  ...(loom ? THREAD_RANGE_FIELDS : []),
   {
     key: 'TYPESENSE_SHOW_PUBLIC_OBJECTS_ONLY',
     label: 'Typesense Public Only',
@@ -419,7 +430,7 @@ export default class EnvController extends Controller {
 
   get portBaseHint() {
     return this.activeTarget === 'thread'
-      ? 'Threads use blocks of 10 from 13000 — 13000, 13010, 13020 …'
+      ? "Threads use blocks of 10 inside the Loom's THREAD_PORT_RANGE — 13000, 13010, 13020 …"
       : '12000 → 12000, 12001 … 12009 (shared services stack)';
   }
 
