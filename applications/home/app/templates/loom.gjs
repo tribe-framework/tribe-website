@@ -164,7 +164,9 @@ import ManualScripts from '../components/manual-scripts';
 						<code>.env</code>, set
 						<code>LOOM_PROJECT_NAME</code>
 						to the shared stack's
-						<code>PROJECT_NAME</code>, and
+						<code>PROJECT_NAME</code>,
+						<code>LOOM_DIR</code>
+						to the absolute path of the shared stack's folder, and
 						<code>DB_ROOT_PASSWORD</code>
 						to the shared stack's root password. The Thread's
 						<code>setup</code>
@@ -314,6 +316,7 @@ import ManualScripts from '../components/manual-scripts';
 					<div class="alert alert-light mb-0">
 						<strong>Copied from the shared stack:</strong>
 						<code>LOOM_PROJECT_NAME</code>,
+						<code>LOOM_DIR</code>,
 						<code>DB_HOST</code>,
 						<code>TIKA_HOST</code>,
 						<code>PHPMYADMIN_PORT</code>,
@@ -405,6 +408,63 @@ import ManualScripts from '../components/manual-scripts';
 					<p class="mb-0">The ports in every folder's
 						<code>.env</code>
 						count as taken, whether or not that folder is a Thread.</p>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom custom junction build dist.zip applications junction threads LOOM_DIR loom-junction"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">5</span>
+					<span class="step-title">Custom Junction</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>Put your
+						<code>app.scss</code>,
+						<code>favicon.png</code>,
+						<code>attribution.gjs</code>
+						and logo components in the shared stack's
+						<code>applications/junction/</code>, and build them from the
+						shared stack's Version upgrades window, as described in
+						<LinkTo @route="upgrade">Upgrade Tribe</LinkTo>. The build
+						writes
+						<code>uploads/.versions/junction-custom/dist.zip</code>
+						in the shared stack's folder.</p>
+					<ul class="small">
+						<li>Each Thread mounts that folder read-only at
+							<code>/var/www/loom-junction</code>
+							in its
+							<code>php_tribe</code>, through
+							<code>LOOM_DIR</code>
+							in its
+							<code>.env</code>.</li>
+						<li>A new Thread starts with the shared stack's custom build when
+							one exists, and with Junction from GitHub otherwise.</li>
+						<li>An existing Thread shows the shared stack's build as its
+							<strong>Loom</strong>
+							source in its own Version upgrades window, and installs it
+							from there with
+							<strong>Update</strong>.</li>
+						<li>The shared stack only prepares the dist. It never updates a
+							Thread's Junction.</li>
+						<li>A Thread with its own files in its own
+							<code>applications/junction/</code>
+							builds and installs its own dist, and ignores the shared
+							stack's build.</li>
+					</ul>
+					<div class="alert alert-light mb-0">
+						<strong>Threads created before this change:</strong>
+						add
+						<code>LOOM_DIR=&lt;absolute path of the shared stack's folder&gt;</code>
+						to the Thread's
+						<code>.env</code>, then run
+						<code>docker compose up -d</code>
+						in the Thread's folder. Without
+						<code>LOOM_DIR</code>, the Thread keeps installing Junction
+						from GitHub.
+					</div>
 				</div>
 			</div>
 

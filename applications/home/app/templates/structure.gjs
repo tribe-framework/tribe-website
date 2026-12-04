@@ -1056,6 +1056,16 @@ import ManualScripts from '../components/manual-scripts';
                     <code>php_tribe</code>.</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
+                  >junction/</td><td class="text-muted">Your Junction
+                    <code>app.scss</code>,
+                    <code>favicon.png</code>,
+                    <code>attribution.gjs</code>
+                    and logo components, all in this folder without
+                    sub-folders. Mounted into
+                    <code>junction_builder</code>
+                    for a custom Junction build.</td></tr>
+                <tr><td
+                    class="font-monospace text-nowrap pe-3"
                   >&lt;your-ember-app&gt;/</td><td class="text-muted">Your
                     EmberJS application, created by
                     <code>ember-init</code></td></tr>
@@ -1131,6 +1141,13 @@ import ManualScripts from '../components/manual-scripts';
                         class="font-monospace text-nowrap pe-3"
                       >junction/Caddyfile</td><td class="text-muted">Caddy
                         config for the Junction domain</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
+                      >junction/builder.mjs</td><td class="text-muted">Run by
+                        the
+                        <code>junction_builder</code>
+                        container to build a custom Junction from
+                        <code>applications/junction/</code></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1217,7 +1234,13 @@ import ManualScripts from '../components/manual-scripts';
                     class="font-monospace text-nowrap pe-3"
                   >.versions/</td><td class="text-muted">Installed versions
                     and the previous version of Junction, Tribe packages and
-                    the framework, kept for one revert</td></tr>
+                    the framework, kept for one revert. Also holds the custom
+                    Junction build: its cache in
+                    <code>junction-build/</code>
+                    and its
+                    <code>dist.zip</code>
+                    in
+                    <code>junction-custom/</code>.</td></tr>
                 <tr><td class="font-monospace text-nowrap pe-3">mysql/</td><td
                     class="text-muted"
                   >MySQL data directory</td></tr>

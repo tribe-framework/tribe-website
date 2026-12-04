@@ -25,7 +25,7 @@ function base64Key(bytes) {
 }
 
 function isExample(placeholder) {
-  return /domain\.tld/.test(placeholder ?? '');
+  return /domain\.tld|^\/path\/to\//.test(placeholder ?? '');
 }
 
 // derived(projectName, loomProjectName) → value
@@ -187,12 +187,6 @@ const JUNCTION_FIELDS = (apiUrl) => [
     placeholder: '',
   },
   { key: 'TRIBE_API_URL', label: 'Tribe API URL', placeholder: apiUrl },
-  {
-    key: 'HIDE_TRIBE_ATTRIBUTION',
-    label: 'Hide Tribe Attribution',
-    hide: true,
-    placeholder: 'false',
-  },
 ];
 
 const PLAUSIBLE_FIELDS = [
@@ -332,6 +326,12 @@ const SCHEMAS = {
       label: 'Loom Project Name',
       placeholder: 'tribe',
     },
+    {
+      key: 'LOOM_DIR',
+      label: 'Loom Folder',
+      placeholder: '/path/to/loom',
+      hint: 'Absolute path of the Loom folder on the host. Threads install the Loom\'s custom Junction build from it.',
+    },
     ...APPLICATION_FIELDS('thread@domain.tld'),
     ...DATABASE_FIELDS(false, false),
     ...PORT_FIELDS,
@@ -375,12 +375,6 @@ const SCHEMAS = {
       label: 'Plausible Embed URL',
       hide: true,
       placeholder: '',
-    },
-    {
-      key: 'HIDE_TRIBE_ATTRIBUTION',
-      label: 'Hide Tribe Attribution',
-      hide: true,
-      placeholder: 'false',
     },
   ],
   'ember-tribe': [

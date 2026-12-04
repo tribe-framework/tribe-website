@@ -1,3 +1,4 @@
+import { LinkTo } from '@ember/routing';
 import ManualHeader from '../components/manual-header';
 import ManualFooter from '../components/manual-footer';
 import ManualPageNav from '../components/manual-page-nav';
@@ -17,9 +18,10 @@ import ManualScripts from '../components/manual-scripts';
           <h5 class="mb-1"><i class="fa-solid fa-arrow-up-right-dots me-2"></i>Upgrade
             Tribe</h5>
           <p class="mb-0 small text-muted">Junction's Version upgrades window
-            updates the Tribe framework, Junction and the Tribe packages. It
-            keeps the previous version of each for one revert, and never
-            touches your environment, uploads, logs or custom code.</p>
+            updates the Tribe framework, Junction and the Tribe packages, and
+            builds a custom Junction from your own styles, favicon, logo and
+            attribution. It keeps the previous version of each for one revert,
+            and never touches your environment, uploads, logs or custom code.</p>
         </div>
         <div class="col-md-4 text-md-end mt-2 mt-md-0">
           <span class="badge bg-dark me-1">Junction</span>
@@ -44,9 +46,11 @@ import ManualScripts from '../components/manual-scripts';
         <div class="step-body">
           <p>Log in to Junction, open the 3 dots menu on the top right corner,
             and choose
-            <strong>Version upgrades</strong>. The window shows the installed
-            and the latest version of the framework, Junction and the Tribe
-            packages, and the previous version that is available for revert.</p>
+            <strong>Version upgrades</strong>. Junction's footer also shows the
+            installed versions of Junction, Tribe and Tribe core, and clicking
+            them opens the same window. The window shows the installed and the
+            latest version of the framework, Junction and the Tribe packages,
+            and the previous version that is available for revert.</p>
           <div class="alert alert-info mb-0">
             <strong>Access:</strong>
             <code>upgrades.php</code>
@@ -98,12 +102,14 @@ import ManualScripts from '../components/manual-scripts';
                   <h6 class="mb-2"><strong><i
                         class="fa-solid fa-table-columns me-1"
                       ></i>Junction</strong></h6>
-                  <p class="small text-muted mb-2">Downloads
+                  <p class="small text-muted mb-2">Installs
                     <code>dist.zip</code>
-                    from
+                    from the source shown on the card, and syncs it into
+                    <code>config/junction/dist/</code>. The source is a
+                    <a href="#custom-junction">custom build</a>
+                    when one applies, and otherwise
                     <code>tribe-framework/junction</code>
-                    and syncs it into
-                    <code>config/junction/dist/</code>.</p>
+                    on GitHub.</p>
                   <p class="small text-muted mb-0">Keeps
                     <code>assets/css/custom.css</code>,
                     <code>assets/js/custom.js</code>,
@@ -139,6 +145,153 @@ import ManualScripts from '../components/manual-scripts';
             <code>composer update</code>
             fails, or the new packages do not load, the backup is restored and
             nothing changes.
+          </div>
+        </div>
+      </div>
+
+      {{! ── Custom Junction ── }}
+      <div
+        class="step-card"
+        id="custom-junction"
+        data-step-name="upgrade custom junction build applications junction app.scss favicon.png attribution.gjs logo dist.zip junction_builder loom threads"
+      >
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-badge"><i class="fa-solid fa-paintbrush"></i></span>
+          <span class="step-title">Custom Junction Build</span>
+          <i class="fa-solid fa-chevron-down step-chevron"></i>
+        </div>
+        <div class="step-body">
+          <p>Put any of these files directly in
+            <code>applications/junction/</code>, without sub-folders. Each file
+            replaces Junction's own file of the same role. Files you leave out
+            keep Junction's defaults.</p>
+          <table class="table table-sm small mb-3">
+            <thead>
+              <tr><th>File in <code>applications/junction/</code></th><th
+                >Replaces</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>app.scss</code></td><td
+                ><code>app/styles/app.scss</code></td></tr>
+              <tr><td><code>favicon.png</code></td><td
+                ><code>public/favicon.png</code></td></tr>
+              <tr><td><code>attribution.gjs</code></td><td
+                ><code>app/components/attribution.gjs</code>, the
+                  attribution in the footer</td></tr>
+              <tr><td><code>&lt;name&gt;.gjs</code>, such as
+                  <code>full.gjs</code>,
+                  <code>icon.gjs</code>,
+                  <code>flame.gjs</code>,
+                  <code>arrows.gjs</code>,
+                  <code>wordmark.gjs</code>
+                  or
+                  <code>center.gjs</code></td><td
+                ><code>app/components/logo/&lt;name&gt;.gjs</code></td></tr>
+            </tbody>
+          </table>
+
+          <div class="steps-container mb-3">
+
+            <div class="step-card">
+              <div class="step-header" onclick="toggleStep(this)">
+                <span class="step-badge">1</span>
+                <span class="step-title">Build</span>
+                <i class="fa-solid fa-chevron-down step-chevron"></i>
+              </div>
+              <div class="step-body">
+                <p class="mb-2">Version upgrades shows a
+                  <strong>Custom Junction build</strong>
+                  card when
+                  <code>applications/junction/</code>
+                  holds at least one of these files. Choose
+                  <strong>Build</strong>. The
+                  <code>junction_builder</code>
+                  container downloads the source of the latest Junction tag,
+                  puts your files in place, and runs
+                  <code>npm install</code>,
+                  <code>npm run build</code>
+                  and
+                  <code>php-dist</code>. The build runs in the background and
+                  takes several minutes. Its output streams into the card.</p>
+                <p class="mb-0">The result is
+                  <code>uploads/.versions/junction-custom/dist.zip</code>,
+                  versioned as
+                  <code>&lt;tag&gt;+custom.&lt;hash&gt;</code>, where the hash
+                  identifies your files. The card shows
+                  <strong>rebuild available</strong>
+                  when your files change or Junction publishes a new tag.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-header" onclick="toggleStep(this)">
+                <span class="step-badge">2</span>
+                <span class="step-title">Install</span>
+                <i class="fa-solid fa-chevron-down step-chevron"></i>
+              </div>
+              <div class="step-body">
+                <p class="mb-0">A build only prepares the dist. Choose
+                  <strong>Update</strong>
+                  on the
+                  <strong>Junction dist</strong>
+                  card to install it. Installing works like any Junction
+                  upgrade: the current version is backed up, kept for one
+                  revert, and restored automatically if the install fails.</p>
+              </div>
+            </div>
+
+          </div>{{! end inner steps-container }}
+
+          <p>The Junction dist card names its source. Junction is installed
+            from the first source that applies:</p>
+          <ol class="small">
+            <li><strong>applications/junction</strong>: this installation has
+              its own files, and installs its own build.</li>
+            <li><strong>Loom</strong>: this is a Thread without its own files,
+              and its Loom has prepared a custom build.</li>
+            <li><strong>GitHub</strong>: neither applies, and the latest tag of
+              <code>tribe-framework/junction</code>
+              is installed.</li>
+          </ol>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong>Attribution</strong></h6>
+                  <p class="small text-muted mb-0">Junction's footer has two
+                    parts: the attribution and the installed versions.
+                    <code>attribution.gjs</code>
+                    replaces only the attribution, so the versions and the link
+                    to Version upgrades stay. The component receives
+                    <code>@index</code>
+                    and can import a logo with
+                    <code>./logo/&lt;name&gt;.gjs</code>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong>Loom Threads</strong></h6>
+                  <p class="small text-muted mb-0">A Loom with its own files
+                    builds the dist for itself and for its Threads. Each Thread
+                    installs it from its own Version upgrades window. The Loom
+                    never updates a Thread's Junction.
+                    The Custom Junction step of
+                    <LinkTo @route="loom">Loom: Multi Tribe Hosting</LinkTo>
+                    explains the setup.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>HIDE_TRIBE_ATTRIBUTION is removed.</strong>
+            Junction ignores it. Replace the attribution with
+            <code>applications/junction/attribution.gjs</code>
+            instead, and delete the variable from
+            <code>.env</code>.
           </div>
         </div>
       </div>
@@ -180,7 +333,8 @@ import ManualScripts from '../components/manual-scripts';
                 <div class="card-body">
                   <h6 class="mb-2"><strong><code>applications/</code></strong></h6>
                   <p class="small text-muted mb-0">Your custom PHP in
-                    <code>applications/custom/</code>
+                    <code>applications/custom/</code>, your Junction files in
+                    <code>applications/junction/</code>
                     and your Ember applications.</p>
                 </div>
               </div>
@@ -344,7 +498,11 @@ import ManualScripts from '../components/manual-scripts';
             <code>tribe</code>, with the installed version in
             <code>installed.json</code>
             and the backup in
-            <code>previous/</code>.
+            <code>previous/</code>. The custom Junction build keeps its
+            working files and cache in
+            <code>junction-build/</code>
+            and its result in
+            <code>junction-custom/</code>.
           </div>
         </div>
       </div>
@@ -379,11 +537,18 @@ import ManualScripts from '../components/manual-scripts';
               <div class="card method-item h-100">
                 <div class="card-body">
                   <h6 class="mb-2"><strong>Junction styling</strong></h6>
-                  <p class="small text-muted mb-0">Put Junction overrides in
+                  <p class="small text-muted mb-0">Put your styles, favicon,
+                    logo and attribution in
+                    <code>applications/junction/</code>
+                    and build a
+                    <a href="#custom-junction">custom Junction</a>. Small
+                    overrides also work in
                     <code>config/junction/dist/assets/css/custom.css</code>
                     and
                     <code>config/junction/dist/assets/js/custom.js</code>.
-                    Every other Junction file is replaced.</p>
+                    Every other file in
+                    <code>config/junction/dist/</code>
+                    is replaced.</p>
                 </div>
               </div>
             </div>
@@ -414,7 +579,10 @@ import ManualScripts from '../components/manual-scripts';
           <h5 class="mb-2">Where</h5>
           <p class="mb-0">
             <strong>Junction:</strong>
-            3 dots menu → Version upgrades<br />
+            3 dots menu → Version upgrades, or the versions in the footer<br />
+            <strong>Custom Junction:</strong>
+            <code>applications/junction/</code>
+            → Build → Update<br />
             <strong>After framework changes:</strong>
             <code>docker compose up -d</code>
           </p>
