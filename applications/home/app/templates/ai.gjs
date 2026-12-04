@@ -98,6 +98,10 @@ import ManualScripts from '../components/manual-scripts';
 											<i class="fa-solid fa-file-lines me-1"></i>tribe-core
 											README (raw)
 										</a>
+										<div class="command-block mt-2 mb-0">
+											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe-core/refs/heads/master/README.md', this)" type="button">Copy</button>
+											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe-core/refs/heads/master/README.md</code>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -176,6 +180,10 @@ import ManualScripts from '../components/manual-scripts';
 											<i class="fa-solid fa-file-lines me-1"></i>ember-tribe
 											README (raw)
 										</a>
+										<div class="command-block mt-2 mb-0">
+											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md', this)" type="button">Copy</button>
+											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md</code>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -259,6 +267,10 @@ import ManualScripts from '../components/manual-scripts';
 											<i class="fa-solid fa-file-lines me-1"></i>Flame README
 											(raw)
 										</a>
+										<div class="command-block mt-2 mb-0">
+											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/flame/refs/heads/master/README.md', this)" type="button">Copy</button>
+											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/flame/refs/heads/master/README.md</code>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -313,22 +325,18 @@ import ManualScripts from '../components/manual-scripts';
 						<div class="col-md-6">
 							<div class="card method-item h-100">
 								<div class="card-body">
-									<h6 class="mb-2"><strong>How Junction AI deliverables work</strong></h6>
+									<h6 class="mb-2"><strong>Paste-ready output</strong></h6>
 									<p class="small text-muted mb-2">
-										When you describe your project in Junction's AI prompt, it
-										returns a single JSON object with two keys:
+										The README instructs the AI to return only the raw
+										<code>types.json</code>
+										object, with no code fences and no surrounding text.
 									</p>
-									<code class="small d-block bg-light p-2 rounded">
-										{<br />
-										&nbsp;&nbsp;"html": "consultation summary",<br />
-										&nbsp;&nbsp;"json": "types.json blueprint"<br />
-										}
-									</code>
-									<p class="small text-muted mt-2 mb-2">The
-										<code>html</code>
-										key contains a three-paragraph strategic consultation. The
-										<code>json</code>
-										key is the ready-to-use blueprint.</p>
+									<p class="small text-muted mb-2">
+										Copy the response as it is and paste it into
+										<strong>Paste a blueprint</strong>
+										in Junction. The blueprint is saved as inactive until you
+										use it from the blueprints menu.
+									</p>
 									<a
 										href="https://raw.githubusercontent.com/tribe-framework/types.json/refs/heads/master/README.md"
 										target="_blank"
@@ -338,6 +346,10 @@ import ManualScripts from '../components/manual-scripts';
 										<i class="fa-solid fa-file-lines me-1"></i>types.json README
 										(raw)
 									</a>
+									<div class="command-block mt-2 mb-0">
+										<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/types.json/refs/heads/master/README.md', this)" type="button">Copy</button>
+										<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/types.json/refs/heads/master/README.md</code>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -427,40 +439,72 @@ import ManualScripts from '../components/manual-scripts';
 				<div class="step-body">
 					<p>
 						For Docker configuration, environment setup or multi-tenant Loom
-						provisioning, the compose files
-						in
-						<code>config/</code>
-						give the AI exact service names, port
+						provisioning, attach the compose files in <code>config/</code> that match
+						the stack you are working on. They give the AI exact service names, port
 						conventions and environment variable names.
 					</p>
 					<div class="row g-3">
-						<div class="col-md-6">
+						<div class="col-md-4">
 							<div class="card method-item h-100">
 								<div class="card-body">
 									<h6 class="mb-2"><strong>Tribe (standard)</strong></h6>
-									<p class="small text-muted mb-2">Every service, default port,
-										volume and environment variable of the standard stack.</p>
+									<p class="small text-muted mb-2">Every service, default port, volume and environment variable of the standard stack.</p>
 									<a
 										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml"
 										target="_blank"
 										class="btn btn-sm btn-outline-dark"
 										rel="noopener noreferrer"
 									>docker-compose.tribe.yml</a>
+									<div class="command-block mt-2 mb-3">
+										<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml', this)" type="button">Copy</button>
+										<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml</code>
+									</div>
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6">
+						<div class="col-md-4">
 							<div class="card method-item h-100">
 								<div class="card-body">
-									<h6 class="mb-2"><strong>Loom (multi-tenant)</strong></h6>
-									<p class="small text-muted mb-2">The Thread stack, its port
-										defaults and the external Loom network.</p>
+									<h6 class="mb-2"><strong>Loom (shared services)</strong></h6>
+									<p class="small text-muted mb-2">The standard stack plus the Loom overlay, which declares the external network, publishes MySQL and Tika on <code>ADMIN_BIND_ADDRESS</code> and adds Plausible.</p>
+									<a
+										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml"
+										target="_blank"
+										class="btn btn-sm btn-outline-dark"
+										rel="noopener noreferrer"
+									>docker-compose.tribe.yml</a>
+									<div class="command-block mt-2 mb-3">
+										<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml', this)" type="button">Copy</button>
+										<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.tribe.yml</code>
+									</div>
+									<a
+										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.loom.yml"
+										target="_blank"
+										class="btn btn-sm btn-outline-dark"
+										rel="noopener noreferrer"
+									>docker-compose.loom.yml</a>
+									<div class="command-block mt-2 mb-3">
+										<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.loom.yml', this)" type="button">Copy</button>
+										<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.loom.yml</code>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Thread (per tenant)</strong></h6>
+									<p class="small text-muted mb-2">The Thread stack, its port defaults from <code>13000</code> and its connection to the shared Loom network.</p>
 									<a
 										href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.thread.yml"
 										target="_blank"
 										class="btn btn-sm btn-outline-dark"
 										rel="noopener noreferrer"
 									>docker-compose.thread.yml</a>
+									<div class="command-block mt-2 mb-3">
+										<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.thread.yml', this)" type="button">Copy</button>
+										<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/config/docker-compose.thread.yml</code>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -529,8 +573,10 @@ import ManualScripts from '../components/manual-scripts';
 							</tr>
 							<tr>
 								<td>Configure multi-tenant Loom setup</td>
+								<td><code>docker-compose.tribe.yml</code>
+									+
+									<code>docker-compose.loom.yml</code></td>
 								<td><code>docker-compose.thread.yml</code></td>
-								<td><code>docker-compose.tribe.yml</code></td>
 							</tr>
 							<tr>
 								<td>Implement video upload &amp; playback</td>

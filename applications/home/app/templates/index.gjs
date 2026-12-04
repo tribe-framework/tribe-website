@@ -42,6 +42,14 @@ import ManualScripts from '../components/manual-scripts';
               View on GitHub
             </a>
           </div>
+          <div class="command-block">
+            <button
+              class="btn btn-sm copy-btn-block"
+              onclick="copyCmd('https://github.com/tribe-framework/tribe.git', this)"
+              type="button"
+            >Copy</button>
+            <code>https://github.com/tribe-framework/tribe.git</code>
+          </div>
         </div>
       </div>
 
