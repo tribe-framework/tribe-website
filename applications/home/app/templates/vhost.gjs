@@ -126,7 +126,7 @@ import ManualScripts from '../components/manual-scripts';
                     <li>Runs
                       <code>certbot --nginx --redirect</code>
                       for the domain and its alias</li>
-                    <li>Never replaces an existing nginx site file</li>
+                    <li>Never touches a domain that nginx already serves</li>
                   </ul>
                 </div>
               </div>
@@ -303,7 +303,13 @@ import ManualScripts from '../components/manual-scripts';
             If a domain or its alias already has a file in
             <code>/etc/nginx/sites-available/</code>
             or
-            <code>sites-enabled/</code>, that service is skipped with a
+            <code>sites-enabled/</code>, or is already listed in a
+            <code>server_name</code>
+            in
+            <code>sites-enabled/</code>,
+            <code>conf.d/</code>
+            or
+            <code>nginx.conf</code>, that service is skipped with a
             warning.
           </div>
           <div class="alert alert-info mb-0">

@@ -285,6 +285,13 @@ import ManualScripts from '../components/manual-scripts';
 						then:</p>
 					<ol class="small">
 						<li>Checks that the port block is still free</li>
+						<li>Refuses the name if Docker has any container of a Compose
+							project with that name, or any container named
+							<code>&lt;name&gt;_…</code></li>
+						<li>Refuses the name if the shared MySQL has
+							<code>&lt;name&gt;_db</code>
+							or
+							<code>&lt;name&gt;_user</code></li>
 						<li>Downloads the latest tagged Tribe release from GitHub into
 							<code>&lt;parent folder&gt;/&lt;name&gt;</code></li>
 						<li>Writes the Thread stack
@@ -356,9 +363,16 @@ import ManualScripts from '../components/manual-scripts';
 						in the Thread folder. Every job streams its output into the page.
 						loomd runs one job at a time.</p>
 					<div class="alert alert-light mb-0">
-						<strong>Never replaces existing sites.</strong>
-						A domain that already has an nginx site file is skipped, as with
-						<LinkTo @route="vhost">sudo node vhost</LinkTo>.
+						<strong>Never touches served domains.</strong>
+						A domain is refused when any file in
+						<code>sites-enabled</code>,
+						<code>conf.d</code>
+						or
+						<code>nginx.conf</code>
+						already lists it in
+						<code>server_name</code>.
+						<LinkTo @route="vhost">sudo node vhost</LinkTo>
+						skips such a domain too.
 					</div>
 				</div>
 			</div>
