@@ -285,14 +285,6 @@ import ManualScripts from '../components/manual-scripts';
               </div>
             </div>
           </div>
-
-          <div class="alert alert-light mt-3 mb-0">
-            <strong>HIDE_TRIBE_ATTRIBUTION is removed.</strong>
-            Junction ignores it. Replace the attribution with
-            <code>applications/junction/attribution.gjs</code>
-            instead, and delete the variable from
-            <code>.env</code>.
-          </div>
         </div>
       </div>
 
