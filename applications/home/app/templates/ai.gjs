@@ -24,6 +24,14 @@ import ManualScripts from '../components/manual-scripts';
 				Attaching the right README as context before asking an AI assistant to
 				generate code dramatically improves the quality of the output.
 			</p>
+			<p class="mb-0 small mt-2">
+				The READMEs of types.json, ember-tribe, tribe-core and tribe are also
+				listed in Junction's
+				<strong>Docs</strong>
+				window. Open it from the footer or from the header menu, and use
+				<strong>Copy URL</strong>
+				next to each README.
+			</p>
 		</div>
 
 		<div class="steps-container mb-5">
@@ -112,27 +120,33 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Frontend ember-tribe README AI context EmberJS"
+				data-step-name="Frontend ember-tribe tribe README AI context EmberJS Docker services search uploads realtime Typesense Tika Centrifugo Cronicle deploy"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">2</span>
-					<span class="step-title">Frontend Projects — attach ember-tribe's
-						README</span>
+					<span class="step-title">Frontend Projects: attach ember-tribe's and
+						tribe's READMEs</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
 				<div class="step-body">
 					<p>
-						When building or extending a Tribe frontend — routes, components,
-						services, forms, file upload UI, data querying — attach
-						<strong>ember-tribe's README</strong>. It contains everything an AI
-						needs to generate valid, idiomatic Tribe frontend code.
+						When building or extending a Tribe frontend, attach
+						<strong>ember-tribe's README</strong>
+						and
+						<strong>tribe's README</strong>. ember-tribe's README covers how
+						to write the frontend: routes, components, services, forms, file
+						upload UI and data querying. tribe's README covers what the Docker
+						stack offers that frontend: which services run, which endpoints and
+						ports they use, and how to deploy. With both attached, the AI uses
+						the stack's search, uploads, real-time messaging and scheduled jobs
+						instead of building them again.
 					</p>
 					<div class="row g-3">
 						<div class="col-md-6">
 							<div class="card method-item h-100">
 								<div class="card-body">
 									<h6 class="mb-2"><strong>What ember-tribe's README covers</strong></h6>
-									<ul class="small text-muted mb-0 ps-3">
+									<ul class="small text-muted mb-3 ps-3">
 										<li>The 20+ mandatory code rules (EmberJS 7.x with Vite,
 											<code>.gjs</code>
 											templates, Bootstrap 5, field access via
@@ -154,67 +168,6 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Real-time messaging with Centrifugo: the realtime service,
 											the subscribe modifier and token requests</li>
 									</ul>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="card method-item h-100">
-								<div class="card-body">
-									<h6 class="mb-2"><strong>Ideal prompt structure</strong></h6>
-									<p class="small text-muted mb-2">After attaching the README,
-										structure your prompt like this:</p>
-									<div class="bg-light p-2 rounded small font-monospace">
-										[Paste ember-tribe README]<br />
-										[Paste tribe README]<br /><br />
-										Here is my types.json: [paste]<br />
-										Here is my storylang.json: [paste]<br /><br />
-										Build me a route that lists all [type] records, with
-										pagination and search.
-									</div>
-									<div class="mt-3">
-										<a
-											href="https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md"
-											target="_blank"
-											class="btn btn-sm btn-outline-dark"
-											rel="noopener noreferrer"
-										>
-											<i class="fa-solid fa-file-lines me-1"></i>ember-tribe
-											README (raw)
-										</a>
-										<div class="command-block mt-2 mb-0">
-											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md', this)" type="button">Copy</button>
-											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md</code>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div
-				class="step-card"
-				data-step-name="tribe README Docker services frontend search uploads realtime Typesense Tika Centrifugo Cronicle deploy AI context"
-			>
-				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">3</span>
-					<span class="step-title">Frontend Projects: also attach tribe's README</span>
-					<i class="fa-solid fa-chevron-down step-chevron"></i>
-				</div>
-				<div class="step-body">
-					<p>
-						ember-tribe's README covers how to write the frontend.
-						<strong>tribe's README</strong>
-						covers what the Docker stack offers that frontend: which services
-						run, which endpoints and ports they use, and how to deploy. Attach
-						both, and the AI can use search, uploads, real-time messaging and
-						scheduled jobs instead of building them again.
-					</p>
-					<div class="row g-3">
-						<div class="col-md-6">
-							<div class="card method-item h-100">
-								<div class="card-body">
 									<h6 class="mb-2"><strong>What tribe's README covers</strong></h6>
 									<ul class="small text-muted mb-0 ps-3">
 										<li>How tribe, tribe-core, Junction, types.json and
@@ -228,23 +181,38 @@ import ManualScripts from '../components/manual-scripts';
 											and when to deploy to
 											<code>dist-php</code></li>
 									</ul>
-									<p class="small text-muted mt-2 mb-0">It links to the
-										ember-tribe and tribe-core READMEs for details, so it
-										stays short.</p>
 								</div>
 							</div>
 						</div>
 						<div class="col-md-6">
 							<div class="card method-item h-100">
 								<div class="card-body">
-									<h6 class="mb-2"><strong>Example prompt</strong></h6>
+									<h6 class="mb-2"><strong>Ideal prompt structure</strong></h6>
+									<p class="small text-muted mb-2">After attaching both READMEs,
+										structure your prompt like this:</p>
 									<div class="bg-light p-2 rounded small font-monospace">
 										[Paste ember-tribe README]<br />
 										[Paste tribe README]<br /><br />
-										Add a search page for [type] that uses the stack's search
-										endpoint and highlights matches.
+										Here is my types.json: [paste]<br />
+										Here is my storylang.json: [paste]<br /><br />
+										Build me a route that lists all [type] records, with
+										pagination and a search box that uses the stack's search
+										endpoint.
 									</div>
 									<div class="mt-3">
+										<a
+											href="https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md"
+											target="_blank"
+											class="btn btn-sm btn-outline-dark"
+											rel="noopener noreferrer"
+										>
+											<i class="fa-solid fa-file-lines me-1"></i>ember-tribe
+											README (raw)
+										</a>
+										<div class="command-block mt-2 mb-3">
+											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md', this)" type="button">Copy</button>
+											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/ember-tribe/refs/heads/master/README.md</code>
+										</div>
 										<a
 											href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/README.md"
 											target="_blank"
@@ -271,7 +239,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="HTML-only websites Flame README AI context HTML Editor Bootstrap"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">4</span>
+					<span class="step-badge">3</span>
 					<span class="step-title">HTML-only Websites — attach Flame's README</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -358,7 +326,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="types.json blueprint AI context data architecture Junction"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">5</span>
+					<span class="step-badge">4</span>
 					<span class="step-title">Data Architecture — attach the types.json
 						README</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
@@ -440,7 +408,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="storylang.json AI spec full-stack frontend specification"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">6</span>
+					<span class="step-badge">5</span>
 					<span class="step-title">Use storylang.json as your AI Frontend Spec</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -496,6 +464,75 @@ import ManualScripts from '../components/manual-scripts';
 										The AI will generate code that fits seamlessly into your
 										existing architecture — correct field names, correct service
 										names, correct patterns from day one.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Junction Docs own markdown project docs specs AI context upload"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">6</span>
+					<span class="step-title">Project Docs: keep your own markdown files in
+						Junction</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>
+						Junction's
+						<strong>Docs</strong>
+						window holds the framework READMEs and your own markdown files.
+						Upload project notes, feature specs, style guides or prompts there,
+						and every AI session on the project can start from the same context.
+					</p>
+					<div class="row g-3">
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Add a document</strong></h6>
+									<ol class="small text-muted mb-0 ps-3">
+										<li>Open
+											<strong>Docs</strong>
+											from Junction's footer or from the header menu</li>
+										<li>Click
+											<strong>Add document</strong>
+											and enter a title</li>
+										<li>Upload a
+											<code>.md</code>
+											file</li>
+										<li>Click
+											<strong>Save changes</strong></li>
+									</ol>
+									<p class="small text-muted mt-2 mb-0">
+										You can rename, replace or remove your own documents. The
+										four framework READMEs are locked and cannot be edited.
+									</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Use it as AI context</strong></h6>
+									<p class="small text-muted mb-2">
+										Use
+										<strong>Copy URL</strong>
+										next to each document, then attach the README and your
+										project docs that fit the task:
+									</p>
+									<div class="bg-light p-2 rounded small font-monospace">
+										[Paste ember-tribe README]<br />
+										[Paste project-spec.md]<br /><br />
+										Build the checkout flow described in the spec.
+									</div>
+									<p class="small text-muted mt-2 mb-0">
+										Anyone who has a document's URL can read it. Do not upload
+										passwords, keys or other secrets.
 									</p>
 								</div>
 							</div>
