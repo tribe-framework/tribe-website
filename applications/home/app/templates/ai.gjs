@@ -164,7 +164,8 @@ import ManualScripts from '../components/manual-scripts';
 									<p class="small text-muted mb-2">After attaching the README,
 										structure your prompt like this:</p>
 									<div class="bg-light p-2 rounded small font-monospace">
-										[Paste ember-tribe README]<br /><br />
+										[Paste ember-tribe README]<br />
+										[Paste tribe README]<br /><br />
 										Here is my types.json: [paste]<br />
 										Here is my storylang.json: [paste]<br /><br />
 										Build me a route that lists all [type] records, with
@@ -194,10 +195,83 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="HTML-only websites Flame README AI context HTML Editor Bootstrap"
+				data-step-name="tribe README Docker services frontend search uploads realtime Typesense Tika Centrifugo Cronicle deploy AI context"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">3</span>
+					<span class="step-title">Frontend Projects: also attach tribe's README</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>
+						ember-tribe's README covers how to write the frontend.
+						<strong>tribe's README</strong>
+						covers what the Docker stack offers that frontend: which services
+						run, which endpoints and ports they use, and how to deploy. Attach
+						both, and the AI can use search, uploads, real-time messaging and
+						scheduled jobs instead of building them again.
+					</p>
+					<div class="row g-3">
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>What tribe's README covers</strong></h6>
+									<ul class="small text-muted mb-0 ps-3">
+										<li>How tribe, tribe-core, Junction, types.json and
+											ember-tribe fit together</li>
+										<li>Every service with its default port and binding</li>
+										<li>Frontend features the stack provides: Typesense search,
+											upload processing, file fields, Tika text extraction,
+											Centrifugo, custom PHP endpoints, Cronicle and Plausible</li>
+										<li>When to deploy to
+											<code>dist</code>
+											and when to deploy to
+											<code>dist-php</code></li>
+									</ul>
+									<p class="small text-muted mt-2 mb-0">It links to the
+										ember-tribe and tribe-core READMEs for details, so it
+										stays short.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Example prompt</strong></h6>
+									<div class="bg-light p-2 rounded small font-monospace">
+										[Paste ember-tribe README]<br />
+										[Paste tribe README]<br /><br />
+										Add a search page for [type] that uses the stack's search
+										endpoint and highlights matches.
+									</div>
+									<div class="mt-3">
+										<a
+											href="https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/README.md"
+											target="_blank"
+											class="btn btn-sm btn-outline-dark"
+											rel="noopener noreferrer"
+										>
+											<i class="fa-solid fa-file-lines me-1"></i>tribe README
+											(raw)
+										</a>
+										<div class="command-block mt-2 mb-0">
+											<button class="btn btn-sm copy-btn-block" onclick="copyCmd('https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/README.md', this)" type="button">Copy</button>
+											<code class="small text-break">https://raw.githubusercontent.com/tribe-framework/tribe/refs/heads/master/README.md</code>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="HTML-only websites Flame README AI context HTML Editor Bootstrap"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">4</span>
 					<span class="step-title">HTML-only Websites — attach Flame's README</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -284,7 +358,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="types.json blueprint AI context data architecture Junction"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">4</span>
+					<span class="step-badge">5</span>
 					<span class="step-title">Data Architecture — attach the types.json
 						README</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
@@ -307,6 +381,10 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Full field type reference: all HTML5 input types +
 											Junction-specific (<code>editorjs</code>,
 											<code>file_uploader</code>,
+											<code>single-file</code>,
+											<code>csv-file</code>,
+											<code>html-file</code>,
+											<code>md-file</code>,
 											<code>select</code>)</li>
 										<li>Five
 											<code>var_type</code>
@@ -362,7 +440,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="storylang.json AI spec full-stack frontend specification"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">5</span>
+					<span class="step-badge">6</span>
 					<span class="step-title">Use storylang.json as your AI Frontend Spec</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -431,7 +509,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="Tribe compose files infrastructure Docker multi-tenant Loom AI context"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">6</span>
+					<span class="step-badge">7</span>
 					<span class="step-title">Infrastructure Work — attach the Tribe
 						compose files</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
@@ -517,7 +595,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="AI prompting quick reference cheat sheet tribe"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">7</span>
+					<span class="step-badge">8</span>
 					<span class="step-title">Quick Reference — What to attach for each
 						task</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
@@ -548,6 +626,15 @@ import ManualScripts from '../components/manual-scripts';
 									<code>types.json</code>
 									+
 									<code>storylang.json</code></td>
+							</tr>
+							<tr>
+								<td>Use search, uploads, file fields, real-time or scheduled
+									jobs from a frontend</td>
+								<td><code>tribe</code>
+									README +
+									<code>ember-tribe</code>
+									README</td>
+								<td>Your <code>types.json</code></td>
 							</tr>
 							<tr>
 								<td>Build or edit an HTML-only website</td>

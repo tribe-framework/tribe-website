@@ -664,10 +664,91 @@ import ManualScripts from '../components/manual-scripts';
 
       <div
         class="step-card"
-        data-step-name="image sizes variants xs sm md lg xl tribe-core uploads"
+        data-step-name="file fields single-file csv-file html-file md-file uploader Junction input type"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">8</span>
+          <span class="step-title">File Fields</span>
+          <i class="fa-solid fa-chevron-down step-chevron"></i>
+        </div>
+        <div class="step-body">
+          <p>
+            Junction has two kinds of file input. The
+            <code>file_uploader</code>
+            module attaches any number of files to an object. The single file
+            fields each hold one file, and a type can have several of them.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong>Single file input types</strong></h6>
+                  <table class="table table-sm table-borderless mb-0 small">
+                    <tbody>
+                      <tr><td class="font-monospace text-nowrap pe-3">single-file</td><td
+                          class="text-muted"
+                        >Any file type that tribe-core allows, including
+                          <code>.docx</code></td></tr>
+                      <tr><td class="font-monospace text-nowrap pe-3">csv-file</td><td
+                          class="text-muted"
+                        ><code>.csv</code>
+                          only. ember-tribe renders it as a searchable
+                          table.</td></tr>
+                      <tr><td class="font-monospace text-nowrap pe-3">html-file</td><td
+                          class="text-muted"
+                        ><code>.html</code>
+                          and
+                          <code>.htm</code>
+                          only. ember-tribe renders it in a script-enabled
+                          iframe.</td></tr>
+                      <tr><td class="font-monospace text-nowrap pe-3">md-file</td><td
+                          class="text-muted"
+                        ><code>.md</code>
+                          and
+                          <code>.markdown</code>
+                          only. ember-tribe renders it as a Markdown
+                          document.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6 class="mb-2"><strong>How to declare it</strong></h6>
+                  <code class="small d-block bg-light p-2 rounded mb-2">
+                    {<br />
+                    &nbsp;&nbsp;"input_slug": "report_csv",<br />
+                    &nbsp;&nbsp;"input_type": "csv-file",<br />
+                    &nbsp;&nbsp;"var_type": "json",<br />
+                    &nbsp;&nbsp;"input_placeholder": "Report data"<br />
+                    }
+                  </code>
+                  <p class="small text-muted mb-0">
+                    The field stores the upload response as one object with
+                    <code>url</code>,
+                    <code>name</code>
+                    and
+                    <code>mime</code>. Each upload is also saved as a
+                    <code>file_record</code>. The placement rules for
+                    <code>file_uploader</code>
+                    do not apply to these fields, and they are left out of bulk
+                    edit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="step-card"
+        data-step-name="image sizes variants xs sm md lg xl tribe-core uploads"
+      >
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-badge">9</span>
           <span class="step-title">Image Size Variants</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
@@ -739,7 +820,7 @@ import ManualScripts from '../components/manual-scripts';
         data-step-name="HLS HTTP Live Streaming video adaptive upload tribe-core"
       >
         <div class="step-header" onclick="toggleStep(this)">
-          <span class="step-badge">9</span>
+          <span class="step-badge">10</span>
           <span class="step-title">HLS (M3U8 Video Streaming)</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>

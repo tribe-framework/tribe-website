@@ -507,6 +507,95 @@ import ManualScripts from '../components/manual-scripts';
         </div>
       </div>
 
+      <div
+        class="step-card"
+        data-step-name="File viewers csv-file html-file md-file CsvFile HtmlFile MdFile markdown table iframe"
+      >
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-badge"><i class="fa-solid fa-file-lines"></i></span>
+          <span class="step-title">File Viewers</span>
+          <i class="fa-solid fa-chevron-down step-chevron"></i>
+        </div>
+        <div class="step-body">
+          <p>
+            ember-tribe ships a viewer for each of Junction's
+            <code>csv-file</code>,
+            <code>html-file</code>
+            and
+            <code>md-file</code>
+            fields. Each component takes the stored file object, or a URL
+            string, as
+            <code>@file</code>. Relative URLs resolve against
+            <code>TRIBE_API_URL</code>.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6><strong><i class="fa-solid fa-file-csv me-1"></i>
+                      CSV Table</strong></h6>
+                  <p class="small">A Bootstrap table with a search box that
+                    filters rows as you type. Pass
+                    <code>@noHeader=\{{true}}</code>
+                    when the first row is data.</p>
+                  <div class="command-block mb-2">
+                    <button
+                      class="btn btn-sm copy-btn-block"
+                      onclick="copyCmd('import CsvFile from \'../components/csv-file\';', this)"
+                      type="button"
+                    >Copy</button>
+                    <code>import CsvFile from '../components/csv-file';<br /><br />&lt;CsvFile @file=\{{@model.modules.data_csv}} /&gt;</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6><strong><i class="fa-solid fa-file-code me-1"></i>
+                      HTML Frame</strong></h6>
+                  <p class="small">A scrollable iframe where JavaScript runs,
+                    with
+                    <code>sandbox="allow-scripts allow-same-origin"</code>. Set
+                    the height with
+                    <code>@height</code>
+                    (default
+                    <code>75vh</code>).</p>
+                  <div class="command-block mb-2">
+                    <button
+                      class="btn btn-sm copy-btn-block"
+                      onclick="copyCmd('import HtmlFile from \'../components/html-file\';', this)"
+                      type="button"
+                    >Copy</button>
+                    <code>import HtmlFile from '../components/html-file';<br /><br />&lt;HtmlFile @file=\{{@model.modules.embed_html}} /&gt;</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card method-item h-100">
+                <div class="card-body">
+                  <h6><strong><i class="fa-brands fa-markdown me-1"></i>
+                      Markdown Document</strong></h6>
+                  <p class="small">GitHub-flavoured Markdown with highlighted
+                    code, footnotes, KaTeX math, Mermaid diagrams, emoji
+                    shortcodes and heading anchors, sanitised with
+                    DOMPurify.</p>
+                  <div class="command-block mb-2">
+                    <button
+                      class="btn btn-sm copy-btn-block"
+                      onclick="copyCmd('import MdFile from \'../components/md-file\';', this)"
+                      type="button"
+                    >Copy</button>
+                    <code>import MdFile from '../components/md-file';<br /><br />&lt;MdFile @file=\{{@model.modules.notes_md}} /&gt;</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <ManualFooter />
