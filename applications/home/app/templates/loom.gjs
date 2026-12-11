@@ -283,19 +283,31 @@ import ManualScripts from '../components/manual-scripts';
 						from the menu. The New Thread form is a Thread
 						<code>.env</code>
 						generator. Enter a name and the URLs; passwords are generated.
+						The name can use hyphens, underscores, spaces or camel case:
+						<code>my-project</code>,
+						<code>my_project</code>,
+						<code>my project</code>
+						and
+						<code>myProject</code>
+						all give the folder
+						<code>my-project</code>
+						and
+						<code>PROJECT_NAME=my_project</code>. Hyphens in
+						<code>DB_PASS</code>
+						become underscores.
 						<strong>Create and start</strong>
 						then:</p>
 					<ol class="small">
 						<li>Checks that the port block is still free</li>
 						<li>Refuses the name if Docker has any container of a Compose
-							project with that name, or any container named
-							<code>&lt;name&gt;_…</code></li>
+							project named after the folder, or any container named
+							<code>&lt;project_name&gt;_…</code></li>
 						<li>Refuses the name if the shared MySQL has
-							<code>&lt;name&gt;_db</code>
+							<code>&lt;project_name&gt;_db</code>
 							or
-							<code>&lt;name&gt;_user</code></li>
+							<code>&lt;project_name&gt;_user</code></li>
 						<li>Downloads the latest tagged Tribe release from GitHub into
-							<code>&lt;parent folder&gt;/&lt;name&gt;</code></li>
+							<code>&lt;parent folder&gt;/&lt;folder-name&gt;</code></li>
 						<li>Writes the Thread stack
 							<code>docker-compose.yml</code>
 							and the
