@@ -24,6 +24,16 @@ function base64Key(bytes) {
   return btoa(String.fromCharCode(...buf));
 }
 
+function snakeName(raw) {
+  return String(raw ?? '')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .join('_');
+}
+
 function isExample(placeholder) {
   return /domain\.tld|^\/path\/to\//.test(placeholder ?? '');
 }
@@ -320,6 +330,7 @@ const SCHEMAS = {
       label: 'Project Name',
       placeholder: 'thread',
       comment: 'Project Identity',
+      hint: 'Written with underscores. The Thread folder uses hyphens: my_project lives in my-project.',
     },
     {
       key: 'LOOM_PROJECT_NAME',
@@ -448,7 +459,10 @@ export default class EnvController extends Controller {
 
   @action
   generate() {
-    const projectName = (this.values['PROJECT_NAME'] ?? 'tribe').trim();
+    const thread = this.activeTarget === 'thread';
+    const typedName =
+      (this.values['PROJECT_NAME'] ?? '').trim() || (thread ? 'thread' : 'tribe');
+    const projectName = thread ? snakeName(typedName) : typedName;
     const loomProjectName = (this.values['LOOM_PROJECT_NAME'] ?? '').trim();
     const lines = [];
     let lastComment = null;
@@ -475,6 +489,9 @@ export default class EnvController extends Controller {
           this.values[field.key] ??
           (isExample(field.placeholder) ? '' : (field.placeholder ?? ''));
       }
+
+      if (thread && field.key === 'PROJECT_NAME') val = projectName;
+      if (thread && field.key === 'DB_PASS') val = String(val).replace(/-/g, '_');
 
       lines.push(`${field.key}=${val}`);
     }
