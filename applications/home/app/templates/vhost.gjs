@@ -76,7 +76,7 @@ import ManualScripts from '../components/manual-scripts';
                 <tr><td>dist-php</td><td><code>DIST_PHP_URL</code></td><td
                   ><code>DIST_PHP_PORT</code>
                     (12004)</td><td>Offered</td></tr>
-                <tr><td>plausible (Loom only)</td><td><code
+                <tr><td>plausible (Loom, Plausible on)</td><td><code
                     >PLAUSIBLE_BASE_URL</code></td><td><code
                     >PLAUSIBLE_PORT</code>
                     (12005)</td><td>—</td></tr>
@@ -84,7 +84,7 @@ import ManualScripts from '../components/manual-scripts';
                     >PHPMYADMIN_URL</code></td><td><code
                     >PHPMYADMIN_PORT</code>
                     (12001)</td><td>—</td></tr>
-                <tr><td>centrifugo</td><td><code
+                <tr><td>centrifugo (Centrifugo on)</td><td><code
                     >CENTRIFUGO_URL</code></td><td><code
                     >CENTRIFUGO_PORT</code>
                     (12008)</td><td>—</td></tr>
@@ -107,6 +107,12 @@ import ManualScripts from '../components/manual-scripts';
                       Env File Maker's examples such as
                       <code>junction.domain.tld</code>
                       count as empty.</li>
+                    <li>centrifugo is offered only while
+                      <code>docker-compose.yml</code>
+                      includes
+                      <code>config/centrifugo/docker-compose.centrifugo.yml</code>, and
+                      plausible only while it includes
+                      <code>config/plausible/docker-compose.plausible.yml</code>.</li>
                   </ul>
                 </div>
               </div>
@@ -375,6 +381,14 @@ import ManualScripts from '../components/manual-scripts';
             Only the nginx site file and its symlink are deleted. Use
             <code>certbot delete</code>
             separately to clean up issued certificates.
+          </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>After switching Centrifugo off:</strong>
+            the nginx site of
+            <code>CENTRIFUGO_URL</code>, such as
+            <code>ws.domain.tld</code>, stays. Run
+            <code>sudo node vhost uninstall</code>
+            in the project folder and enter that domain to remove it.
           </div>
         </div>
       </div>

@@ -205,6 +205,7 @@ const PLAUSIBLE_FIELDS = [
     label: 'Plausible Base URL',
     hide: true,
     placeholder: 'https://analytics.domain.tld',
+    hint: 'Used once Plausible is switched on with sudo node loomd plausible on. It is off by default.',
     comment: 'Plausible Analytics (Loom only)',
   },
   {
@@ -251,6 +252,7 @@ const TAIL_FIELDS = [
     label: 'Cronicle Secret Key',
     hide: true,
     generate: uuid,
+    hint: 'Used once Cronicle is switched on. It is off by default.',
     comment: 'Cronicle',
   },
   {
@@ -263,6 +265,7 @@ const TAIL_FIELDS = [
     key: 'CENTRIFUGO_URL',
     label: 'Centrifugo URL',
     placeholder: 'https://ws.domain.tld',
+    hint: 'Used once Centrifugo is switched on. It is off by default.',
     comment: 'Centrifugo',
   },
   {

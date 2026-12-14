@@ -457,6 +457,74 @@ import ManualScripts from '../components/manual-scripts';
             after an upgrade, in case the list of included compose files
             changed.
           </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>Updating to the release where Centrifugo, Cronicle and
+              Plausible became optional:</strong>
+            they moved to
+            <code>config/centrifugo/docker-compose.centrifugo.yml</code>,
+            <code>config/cronicle/docker-compose.cronicle.yml</code>
+            and
+            <code>config/plausible/docker-compose.plausible.yml</code>, which
+            <code>docker-compose.yml</code>
+            includes only when each one is switched on. After the update, run
+            these in the project folder, and in each Thread folder:
+            <div class="command-block mt-2 mb-2">
+              <button
+                class="btn btn-sm copy-btn-block"
+                onclick="copyCmd('docker compose up -d --force-recreate setup && docker compose up -d', this)"
+                type="button"
+              >Copy</button>
+              <code>docker compose up -d --force-recreate setup &amp;&amp; docker
+                compose up -d</code>
+            </div>
+            The
+            <code>setup</code>
+            container checks once. When
+            <code>CENTRIFUGO_URL</code>
+            is set to a public domain, it adds
+            <code>config/centrifugo/docker-compose.centrifugo.yml</code>
+            to
+            <code>docker-compose.yml</code>
+            and Centrifugo stays on. Otherwise it removes the
+            <code>&lt;PROJECT_NAME&gt;_centrifugo</code>
+            container and Centrifugo is off. It records the check in
+            <code>uploads/.versions/centrifugo-migrated</code>.
+          </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>Cronicle:</strong>
+            Cronicle is off after the update in every installation. The
+            <code>setup</code>
+            container removes the
+            <code>&lt;PROJECT_NAME&gt;_cronicle</code>
+            container. Jobs and logs stay in
+            <code>uploads/cronicle/</code>. To keep using Cronicle, switch it
+            back on with
+            <code>sudo node loomd cronicle on [thread]</code>
+            in a Loom, or uncomment
+            <code>config/cronicle/docker-compose.cronicle.yml</code>
+            in
+            <code>docker-compose.yml</code>
+            and run
+            <code>docker compose up -d</code>.
+          </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>Plausible in a Loom:</strong>
+            the same release moved Plausible to
+            <code>config/plausible/docker-compose.plausible.yml</code>, which is off by
+            default. The same two commands in the Loom folder keep an existing
+            Loom unchanged. When
+            <code>uploads/plausible/db</code>
+            exists, the
+            <code>setup</code>
+            container adds
+            <code>config/plausible/docker-compose.plausible.yml</code>
+            to
+            <code>docker-compose.yml</code>
+            after
+            <code>config/docker-compose.loom.yml</code>, and Plausible stays
+            on. It records the check in
+            <code>uploads/.versions/plausible-migrated</code>.
+          </div>
         </div>
       </div>
 
@@ -477,7 +545,14 @@ import ManualScripts from '../components/manual-scripts';
             version, and the version you revert from is not kept. A reverted
             framework also needs
             <code>docker compose up -d</code>
-            on the host.</p>
+            on the host. Before reverting the framework to a release without
+            <code>config/centrifugo/docker-compose.centrifugo.yml</code>,
+            <code>config/cronicle/docker-compose.cronicle.yml</code>
+            and
+            <code>config/plausible/docker-compose.plausible.yml</code>, comment those
+            lines out in
+            <code>docker-compose.yml</code>, because Docker Compose refuses to
+            start with a missing include.</p>
           <div class="alert alert-light mb-0">
             <strong>Where backups live:</strong>
             <code>uploads/.versions/</code>, mounted into

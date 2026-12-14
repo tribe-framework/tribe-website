@@ -1006,13 +1006,25 @@ import ManualScripts from '../components/manual-scripts';
               <dt>Centrifugo</dt>
               <dd class="text-muted small mb-2">Real-time messaging server.
                 Browsers connect over WebSocket with tokens issued by
-                <code>socket.php</code>.</dd>
+                <code>socket.php</code>. Optional and switched off by default.
+                It runs only while
+                <code>docker-compose.yml</code>
+                includes
+                <code>config/centrifugo/docker-compose.centrifugo.yml</code>.</dd>
               <dt>Cronicle</dt>
               <dd class="text-muted small mb-2">Scheduler for recurring jobs,
-                with a web UI.</dd>
+                with a web UI. Optional and switched off by default. It runs
+                only while
+                <code>docker-compose.yml</code>
+                includes
+                <code>config/cronicle/docker-compose.cronicle.yml</code>.</dd>
               <dt>Plausible</dt>
               <dd class="text-muted small mb-2">Self-hosted web analytics. Runs only in the
-                Loom setup.</dd>
+                Loom setup, while
+                <code>docker-compose.yml</code>
+                includes
+                <code>config/plausible/docker-compose.plausible.yml</code>. Off by
+                default.</dd>
               <dt>phpMyAdmin</dt>
               <dd class="text-muted small mb-2">Web UI for browsing and managing
                 MySQL databases.</dd>
@@ -1090,8 +1102,9 @@ import ManualScripts from '../components/manual-scripts';
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >docker-compose.yml</td><td class="text-muted">Includes
-                    <code>config/docker-compose.tribe.yml</code>. The Loom and
-                    Thread compose files are listed here, commented out.</td></tr>
+                    <code>config/docker-compose.tribe.yml</code>. The Centrifugo,
+                    Cronicle, Loom, Plausible and Thread compose files are listed
+                    here, commented out.</td></tr>
                 <tr><td class="font-monospace text-nowrap pe-3">.env</td><td
                     class="text-muted"
                   >Active environment, generated with the
@@ -1252,12 +1265,21 @@ import ManualScripts from '../components/manual-scripts';
                       >phpmyadmin/</td><td class="text-muted">Caddyfile</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >plausible/</td><td class="text-muted">Caddyfile and
+                      >plausible/</td><td class="text-muted"><code
+                        >docker-compose.plausible.yml</code>
+                        (included when Plausible is switched on), Caddyfile and
                         ClickHouse settings (Loom only)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
+                      >cronicle/</td><td class="text-muted"><code
+                        >docker-compose.cronicle.yml</code>
+                        (included when Cronicle is switched on)</td></tr>
+                    <tr><td
+                        class="font-monospace text-nowrap pe-3"
                       >centrifugo/</td><td class="text-muted"><code
-                        >config.json</code>
+                        >docker-compose.centrifugo.yml</code>
+                        (included when Centrifugo is switched on),
+                        <code>config.json</code>
                         (channel namespaces),
                         <code>entrypoint.sh</code>
                         (allowed origins)</td></tr>
@@ -1335,7 +1357,8 @@ import ManualScripts from '../components/manual-scripts';
                     and plugins</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >centrifugo/</td><td class="text-muted">Centrifugo data</td></tr>
+                  >centrifugo/</td><td class="text-muted">Centrifugo data,
+                    created once Centrifugo is switched on</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >plausible/</td><td class="text-muted">Plausible PostgreSQL

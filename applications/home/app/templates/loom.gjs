@@ -67,7 +67,7 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Tika — document text extraction</li>
 										<li>phpMyAdmin, Typesense — shared, Threads don't run their
 											own</li>
-										<li>Plausible — shared analytics, added by the Loom overlay</li>
+										<li>Plausible — shared analytics, optional and off by default</li>
 									</ul>
 								</div>
 							</div>
@@ -83,7 +83,7 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Its own MySQL database and least-privilege user</li>
 										<li>Tribe, Junction, Dist (static) and Dist-PHP sites, each
 											behind its own Caddy</li>
-										<li>Cronicle and Centrifugo</li>
+										<li>Centrifugo and Cronicle, each when switched on</li>
 										<li><code>docker-compose.yml</code>,
 											<code>.env</code>, uploads, and logs</li>
 									</ul>
@@ -112,7 +112,10 @@ import ManualScripts from '../components/manual-scripts';
 									<pre class="small bg-light p-2 mb-2"><code>include:
   - path:
       - config/docker-compose.tribe.yml
+      # - config/centrifugo/docker-compose.centrifugo.yml
+      # - config/cronicle/docker-compose.cronicle.yml
       - config/docker-compose.loom.yml
+      # - config/plausible/docker-compose.plausible.yml
     project_directory: .</code></pre>
 									<p class="small text-muted mb-0">The overlay declares the
 										network
@@ -120,10 +123,12 @@ import ManualScripts from '../components/manual-scripts';
 										and publishes MySQL (<code>3306</code>) and Tika
 										(<code>9998</code>) on
 										<code>ADMIN_BIND_ADDRESS</code>
-										for admin access. It also adds Plausible
+										for admin access. Plausible
 										(<code>PLAUSIBLE_PORT</code>, default
-										<code>12005</code>), which the standard stack does not
-										include.</p>
+										<code>12005</code>) is off by default. It runs only while
+										<code>config/plausible/docker-compose.plausible.yml</code>
+										is included. Switch it with
+										<code>sudo node loomd plausible on|off</code>.</p>
 								</div>
 							</div>
 						</div>
@@ -138,6 +143,8 @@ import ManualScripts from '../components/manual-scripts';
 									<pre class="small bg-light p-2 mb-2"><code>include:
   - path:
       - config/docker-compose.thread.yml
+      # - config/centrifugo/docker-compose.centrifugo.yml
+      # - config/cronicle/docker-compose.cronicle.yml
     project_directory: .</code></pre>
 									<p class="small text-muted mb-0">Each Thread takes its own
 										block of 10 ports inside the shared stack's
@@ -394,10 +401,112 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Loom existing threads detection manual threads loom project name"
+				data-step-name="Loom centrifugo cronicle optional switch on off thread loomd junction ws domain scheduler"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge">4</span>
+					<span class="step-title">Centrifugo and Cronicle</span>
+					<i class="fa-solid fa-chevron-down step-chevron"></i>
+				</div>
+				<div class="step-body">
+					<p>Centrifugo and Cronicle are optional and switched off in a new
+						Thread. Each one is on while the Thread's
+						<code>docker-compose.yml</code>
+						includes its compose file:</p>
+					<ul class="small">
+						<li>Centrifugo:
+							<code>config/centrifugo/docker-compose.centrifugo.yml</code></li>
+						<li>Cronicle:
+							<code>config/cronicle/docker-compose.cronicle.yml</code></li>
+					</ul>
+					<p>Switch each one from the Thread row in Junction with
+						<strong>Switch on</strong>
+						or
+						<strong>Switch off</strong>, or with loomd on the host:</p>
+					<div class="command-block mb-2">
+						<button
+							class="btn btn-sm copy-btn-block"
+							onclick="copyCmd('sudo node loomd centrifugo on my-thread', this)"
+							type="button"
+						>Copy</button>
+						<code>sudo node loomd centrifugo on &lt;thread&gt;</code>
+					</div>
+					<div class="command-block mb-3">
+						<button
+							class="btn btn-sm copy-btn-block"
+							onclick="copyCmd('sudo node loomd cronicle off my-thread', this)"
+							type="button"
+						>Copy</button>
+						<code>sudo node loomd cronicle off &lt;thread&gt;</code>
+					</div>
+					<p>Without a Thread name, the command switches the shared stack's
+						own Centrifugo or Cronicle.</p>
+					<div class="row g-3 mb-3">
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Switch on</strong></h6>
+									<ol class="small mb-0">
+										<li>Adds the compose file to the include paths, or
+											uncomments it</li>
+										<li>Runs
+											<code>docker compose up -d centrifugo</code>
+											or
+											<code>docker compose up -d cronicle</code></li>
+										<li>Restores
+											<code>docker-compose.yml</code>
+											when the container does not start</li>
+									</ol>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<h6 class="mb-2"><strong>Switch off</strong></h6>
+									<ol class="small mb-0">
+										<li>Runs
+											<code>docker compose rm --stop --force</code>
+											for the container</li>
+										<li>Comments the compose file out in the include
+											paths</li>
+										<li>Keeps its data in
+											<code>uploads/centrifugo/</code>
+											or
+											<code>uploads/cronicle/</code></li>
+									</ol>
+								</div>
+							</div>
+						</div>
+					</div>
+					<p>While Centrifugo is off, the centrifugo domain is not offered
+						under
+						<strong>Install domains</strong>, and
+						<code>socket.php</code>
+						answers
+						<code>503</code>. The Centrifugo and Cronicle variables stay in
+						the
+						<code>.env</code>, so switching on again needs no new values.
+						Set
+						<code>CENTRIFUGO_URL</code>
+						before installing its domain.</p>
+					<div class="alert alert-light mb-0">
+						<strong>The ws. domain stays.</strong>
+						Switching Centrifugo off does not remove the nginx site of
+						<code>CENTRIFUGO_URL</code>. Remove it with
+						<LinkTo @route="vhost">sudo node vhost uninstall</LinkTo>.
+						A Thread on a framework version without these compose files
+						shows no switch until its framework is updated.
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="step-card"
+				data-step-name="Loom existing threads detection manual threads loom project name"
+			>
+				<div class="step-header" onclick="toggleStep(this)">
+					<span class="step-badge">5</span>
 					<span class="step-title">Existing Threads</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -428,7 +537,7 @@ import ManualScripts from '../components/manual-scripts';
 				data-step-name="Loom custom junction build dist.zip applications junction threads LOOM_DIR loom-junction"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
-					<span class="step-badge">5</span>
+					<span class="step-badge">6</span>
 					<span class="step-title">Custom Junction</span>
 					<i class="fa-solid fa-chevron-down step-chevron"></i>
 				</div>
@@ -482,7 +591,7 @@ import ManualScripts from '../components/manual-scripts';
 
 			<div
 				class="step-card"
-				data-step-name="Loom loomd command reference install uninstall status"
+				data-step-name="Loom loomd command reference install uninstall status centrifugo cronicle plausible analytics"
 			>
 				<div class="step-header" onclick="toggleStep(this)">
 					<span class="step-badge"><i class="fa-solid fa-terminal"></i></span>
@@ -519,7 +628,9 @@ import ManualScripts from '../components/manual-scripts';
 										<code>node loomd status</code>
 									</div>
 									<p class="small text-muted mb-0">Show the service state,
-										socket, Threads folder and port range</p>
+										socket, Threads folder, port range, and which of Centrifugo,
+										Cronicle and Plausible are on in the shared stack and each
+										Thread</p>
 								</div>
 							</div>
 						</div>
@@ -536,6 +647,59 @@ import ManualScripts from '../components/manual-scripts';
 									</div>
 									<p class="small text-muted mb-0">Remove the service.
 										Threads keep running.</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('sudo node loomd centrifugo on', this)"
+											type="button"
+										>Copy</button>
+										<code>sudo node loomd centrifugo on|off [thread]</code>
+									</div>
+									<p class="small text-muted mb-0">Switch Centrifugo for a
+										Thread, or for the shared stack without a name</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('sudo node loomd cronicle on', this)"
+											type="button"
+										>Copy</button>
+										<code>sudo node loomd cronicle on|off [thread]</code>
+									</div>
+									<p class="small text-muted mb-0">Switch Cronicle for a
+										Thread, or for the shared stack without a name</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="card method-item h-100">
+								<div class="card-body">
+									<div class="command-block mb-2">
+										<button
+											class="btn btn-sm copy-btn-block"
+											onclick="copyCmd('sudo node loomd plausible on', this)"
+											type="button"
+										>Copy</button>
+										<code>sudo node loomd plausible on|off</code>
+									</div>
+									<p class="small text-muted mb-0">Switch the shared stack's
+										Plausible. Switching on adds
+										<code>config/plausible/docker-compose.plausible.yml</code>
+										and starts its four containers. Switching off removes
+										the containers and comments the line out. Data in
+										<code>uploads/plausible/</code>
+										stays.</p>
 								</div>
 							</div>
 						</div>

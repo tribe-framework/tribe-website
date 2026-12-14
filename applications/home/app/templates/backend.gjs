@@ -154,7 +154,7 @@ import ManualScripts from '../components/manual-scripts';
               <div class="service-link-card">
                 <h6>Tribe Framework</h6>
                 <a href="http://tribe.localhost:12000" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">http://tribe.localhost:12000</a>
-                <small class="text-muted">Service health page for every container in the stack</small>
+                <small class="text-muted">Service health page for every container in the stack: OK, FAIL, or OFF for a service that is switched off</small>
               </div>
             </div>
           </div>
@@ -212,15 +212,36 @@ import ManualScripts from '../components/manual-scripts';
               <div class="service-link-card">
                 <h6>Cronicle</h6>
                 <a href="http://localhost:12007" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">localhost:12007</a>
+                <small class="text-muted">Off by default.</small>
               </div>
             </div>
             <div class="col-md-4">
               <div class="service-link-card">
                 <h6>Centrifugo</h6>
                 <span class="d-block mb-1 font-monospace text-muted">localhost:12008</span>
-                <small class="text-muted">Admin UI on <code>12009</code></small>
+                <small class="text-muted">Admin UI on <code>12009</code>. Off by default.</small>
               </div>
             </div>
+          </div>
+
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>Centrifugo and Cronicle are switched off by
+              default.</strong>
+            To switch one on, uncomment
+            <code>config/centrifugo/docker-compose.centrifugo.yml</code>
+            or
+            <code>config/cronicle/docker-compose.cronicle.yml</code>
+            in
+            <code>docker-compose.yml</code>
+            and run
+            <code>docker compose up -d</code>. To switch one off, run
+            <code>docker compose rm --stop --force centrifugo</code>
+            or
+            <code>docker compose rm --stop --force cronicle</code>
+            first, then comment its line out again. In a Loom, use
+            <code>sudo node loomd centrifugo on|off [thread]</code>,
+            <code>sudo node loomd cronicle on|off [thread]</code>
+            or the Threads page in Junction instead.
           </div>
 
           <h6 class="mt-4 mb-2">Database</h6>
