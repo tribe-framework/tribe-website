@@ -1,0 +1,177 @@
+{
+  "routes": [
+    {
+      "slug": "ai",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "application",
+      "actions": ["did-transition", "will-transition", "before-model"],
+      "services": ["types"]
+    },
+    {
+      "slug": "auth",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "backend",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "backup",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "cleanup",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "env",
+      "components": ["manual-header", "manual-page-nav"]
+    },
+    {
+      "slug": "frontend",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "html-editor",
+      "components": ["manual-header", "manual-page-nav", "input", "textarea", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "index",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "loom",
+      "components": ["manual-header", "manual-page-nav", "link-to", "project_name", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "markdown-editor",
+      "components": ["manual-header", "manual-page-nav", "textarea", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "metadata",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "mysql",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "prerequisites",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "structure",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "ubuntu",
+      "components": ["manual-header", "manual-page-nav", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "upgrade",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    },
+    {
+      "slug": "vhost",
+      "components": ["manual-header", "manual-page-nav", "link-to", "manual-footer", "manual-scripts"]
+    }
+  ],
+  "services": [
+    {
+      "slug": "cookies",
+      "tracked_vars": [{ "days": "int" }],
+      "actions": ["set-cookie", "get-cookie", "erase-cookie"]
+    },
+    {
+      "slug": "store",
+      "functions": ["find-record", "find-all", "query", "query-record", "peek-record", "peek-all", "create-record", "unload-all"]
+    },
+    {
+      "slug": "types",
+      "tracked_vars": [{ "json": "string" }],
+      "actions": [{ "fetch-again": ["webapp"] }],
+      "services": ["store"]
+    }
+  ],
+  "types": [{ "slug": "webapp" }],
+  "helpers": [
+    {
+      "slug": "file-url",
+      "return": "string"
+    }
+  ],
+  "modifiers": [{ "slug": "did-insert" }, { "slug": "ripple" }, { "slug": "set-style" }],
+  "components": [
+    {
+      "slug": "csv-file",
+      "tracked_vars": [{ "headers": "array" }, { "rows": "array" }, { "query": "string" }, { "error": "string" }, { "loaded-url": "string" }],
+      "getters": ["url", "loading", "filtered-rows"],
+      "actions": ["search", "fetch-csv"]
+    },
+    {
+      "slug": "editorjs/block",
+      "inherited_args": [{ "entry": "var" }]
+    },
+    {
+      "slug": "editorjs",
+      "inherited_args": [{ "jsondata": "var" }, { "entry": "var" }]
+    },
+    {
+      "slug": "html-file",
+      "inherited_args": [{ "file": "var" }, { "title": "var" }, { "height": "var" }],
+      "helpers": ["file-url"],
+      "modifiers": ["set-style"]
+    },
+    {
+      "slug": "manual-footer"
+    },
+    {
+      "slug": "manual-header",
+      "getters": ["title"],
+      "services": ["router"]
+    },
+    {
+      "slug": "manual-page-nav",
+      "inherited_args": [{ "route": "var" }]
+    },
+    {
+      "slug": "manual-scripts"
+    },
+    {
+      "slug": "md-file",
+      "tracked_vars": [{ "html": "string" }, { "error": "string" }, { "loaded-url": "string" }],
+      "getters": ["url", "loading", "content"],
+      "actions": ["fetch-markdown"],
+      "functions": ["highlight"]
+    },
+    {
+      "slug": "storylang/arc-diagram",
+      "tracked_vars": [{ "rotation-deg": "int" }, { "zoom-scale": "int" }],
+      "getters": ["nodes", "edges", "selected-slug", "view-box", "ring-transform", "zoom-transform", "angle-step", "node-angles", "type-groups", "type-group-arcs", "node-display-list", "arc-display-list", "cx", "cy"],
+      "actions": ["zoom-in", "zoom-out", "zoom-reset", "register-svg", "handle-pointer-down", "handle-pointer-move", "handle-pointer-up"],
+      "functions": ["_apply-zoom", "_cancel-inertia", "_start-inertia"],
+      "modifiers": ["did-insert"]
+    },
+    {
+      "slug": "storylang/index",
+      "tracked_vars": [{ "selected-node": "string" }, { "model": "string" }, { "is-loading": "bool" }, { "is-empty": "bool" }],
+      "inherited_args": [{ "nodes": "var" }, { "edges": "var" }, { "selected-node": "var" }, { "on-select-node": "var" }, { "node": "var" }, { "on-close": "var" }, { "on-navigate": "var" }, { "all-nodes": "var" }],
+      "getters": ["legend-items", "all-nodes", "filtered-nodes", "all-edges", "selected-node-edges"],
+      "actions": ["load-model", "select-node", "clear-selection"],
+      "modifiers": ["set-style", "did-insert"],
+      "services": ["store"]
+    },
+    {
+      "slug": "storylang/node-detail",
+      "inherited_args": [{ "node": "var" }],
+      "getters": ["type-color", "badge-background", "badge-border", "outgoing-edges", "incoming-edges", "has-connections", "sections"],
+      "actions": ["navigate-to", "close"],
+      "modifiers": ["set-style"]
+    },
+    {
+      "slug": "welcome-flame"
+    }
+  ]
+}
