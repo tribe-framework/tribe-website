@@ -1,0 +1,93 @@
+.md-file {
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.md-file h1,
+.md-file h2,
+.md-file h3,
+.md-file h4,
+.md-file h5,
+.md-file h6 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.md-file h1,
+.md-file h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.md-file .header-anchor {
+  margin-left: 0.4rem;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.md-file :is(h1, h2, h3, h4, h5, h6):hover .header-anchor,
+.md-file .header-anchor:focus {
+  opacity: 1;
+}
+
+.md-file img {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-file blockquote {
+  margin: 1rem 0;
+  padding: 0.25rem 1rem;
+  color: var(--bs-secondary-color);
+  border-left: 0.25rem solid var(--bs-border-color);
+}
+
+.md-file pre {
+  padding: 1rem;
+  overflow: auto;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-tertiary-bg);
+}
+
+.md-file pre code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+.md-file :not(pre) > code {
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--bs-border-radius-sm);
+  background-color: var(--bs-tertiary-bg);
+}
+
+.md-file pre.mermaid {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+
+.md-file .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.md-file .task-list-item-checkbox {
+  margin-right: 0.5rem;
+}
+
+.md-file .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-file .footnotes {
+  margin-top: 2rem;
+  font-size: 0.875em;
+}
+
+.md-file hr {
+  margin: 2rem 0;
+}

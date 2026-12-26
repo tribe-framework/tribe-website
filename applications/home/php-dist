@@ -117,7 +117,7 @@ function removeTags(html, tagName, predicate) {
 
   if (!fs.existsSync(inputFile)) {
     console.log(hr);
-    console.log(red('Run "vite build" before syncing with PHP.'));
+    console.log(red('Run "npm run build" before syncing with PHP.'));
     console.log(hr);
     process.exit(1);
   }
@@ -135,6 +135,12 @@ function removeTags(html, tagName, predicate) {
     '<?php include_once("_head_footer.php");?></head>',
   );
 
+  // After <body>: _body.php
+  html = html.replace(
+    /<body[^>]*>/,
+    (tag) => `${tag}<?php include_once("_body.php");?>`,
+  );
+
   // Before </body>: _body_footer.php
   html = html.replace(
     "</body>",
@@ -144,7 +150,7 @@ function removeTags(html, tagName, predicate) {
   // Remove <meta name="description"> ------------------------------------
   html = removeTags(html, "meta", (attrs) => {
     // Match name="description" or name='description'
-    return /name\s*=\s*["']description["']/i.test(attrs);
+    return /name\s*=\s*["'](description|robots|OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User)["']/i.test(attrs);
   });
 
   // Remove <title>…</title> --------------------------------------------

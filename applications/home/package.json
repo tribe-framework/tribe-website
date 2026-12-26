@@ -72,6 +72,7 @@
     "bootstrap": "^5.3.9",
     "concurrently": "^9.2.4",
     "decorator-transforms": "^2.4.0",
+    "dompurify": "^3.5.2",
     "dotenv": "^18.0.10",
     "editorjs-hyperlink": "^1.0.6",
     "ember-animated": "^2.3.0",
@@ -94,7 +95,7 @@
     "ember-source": "~7.3.0",
     "ember-svg-jar": "^3.0.0",
     "ember-template-lint": "^7.9.3",
-    "ember-tribe": "^3.0.10",
+    "ember-tribe": "^3.1.4",
     "ember-truth-helpers": "^5.0.0",
     "ember-welcome-page": "^8.0.5",
     "eslint": "^9.39.5",
@@ -104,17 +105,25 @@
     "eslint-plugin-qunit": "^8.2.6",
     "eslint-plugin-warp-drive": "^5.9.1",
     "globals": "^16.5.0",
-    "highlight.js": "^11.12.0",
+    "highlight.js": "^11.13.0",
     "howler": "^2.2.4",
+    "katex": "^0.19.3",
+    "markdown-it": "^15.2.1",
+    "markdown-it-anchor": "^10.1.1",
+    "markdown-it-emoji": "^3.1.0",
+    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "markdown-it-texmath": "^1.0.0",
+    "mermaid": "^13.0.0",
     "miragejs": "^0.1.48",
-    "papaparse": "^5.7.1",
+    "papaparse": "^5.7.2",
     "prettier": "^3.9.6",
     "prettier-plugin-ember-template-tag": "^2.1.8",
     "pretty-print-json": "^3.0.8",
     "qunit": "^2.26.0",
     "qunit-dom": "^3.6.0",
     "ripplet.js": "^1.1.0",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "sortablejs": "^1.15.7",
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0",
@@ -122,7 +131,7 @@
     "testem": "^3.21.0",
     "tracked-built-ins": "^4.1.2",
     "uuid": "^14.0.3",
-    "video.js": "^10.7.0",
+    "video.js": "^10.10.0",
     "vite": "^8.3.0"
   },
   "engines": {
@@ -132,7 +141,6 @@
     "edition": "octane"
   },
   "dependencies": {
-    "dompurify": "^3.5.0",
     "marked": "^18.3.0"
   }
 }
