@@ -53,11 +53,12 @@ const PORT_OFFSETS = {
   JUNCTION_PORT: 2,
   DIST_PORT: 3,
   DIST_PHP_PORT: 4,
-  PLAUSIBLE_PORT: 5,
+  SERVE_PORT: 5,
   TYPESENSE_PORT: 6,
   CRONICLE_PORT: 7,
   CENTRIFUGO_PORT: 8,
   CENTRIFUGO_ADMIN_PORT: 9,
+  PLAUSIBLE_PORT: 10,
 };
 
 const FIXED_PORTS = {
@@ -70,6 +71,7 @@ const PORT_FIELDS = [
   { key: 'JUNCTION_PORT', label: 'Junction Port', hide: true },
   { key: 'DIST_PORT', label: 'Dist Port', hide: true },
   { key: 'DIST_PHP_PORT', label: 'Dist PHP Port', hide: true },
+  { key: 'SERVE_PORT', label: 'Serve Port', hide: true },
   { key: 'TYPESENSE_PORT', label: 'Typesense Port', hide: true },
   { key: 'CRONICLE_PORT', label: 'Cronicle Port', hide: true },
   { key: 'CENTRIFUGO_PORT', label: 'Centrifugo Port', hide: true },
@@ -77,9 +79,9 @@ const PORT_FIELDS = [
 ];
 
 const LOOM_PORT_FIELDS = [
-  ...PORT_FIELDS.slice(0, 5),
+  ...PORT_FIELDS.slice(0, 6),
   { key: 'PLAUSIBLE_PORT', label: 'Plausible Port', hide: true },
-  ...PORT_FIELDS.slice(5),
+  ...PORT_FIELDS.slice(6),
 ];
 
 const APPLICATION_FIELDS = (email) => [
@@ -175,6 +177,12 @@ const DIST_FIELDS = [
     label: 'Dist PHP URL',
     placeholder: 'https://alt.domain.tld',
     hint: 'Junction shows a deploy tab for this site only when this is set.',
+  },
+  {
+    key: 'SERVE_URL',
+    label: 'Serve URL',
+    placeholder: 'https://serve.domain.tld',
+    hint: 'Public domain of the dev server that Junction starts with Serve. Leave empty to use it only on localhost.',
   },
 ];
 
@@ -441,7 +449,9 @@ export default class EnvController extends Controller {
   get portBaseHint() {
     return this.activeTarget === 'thread'
       ? "Threads use blocks of 10 inside the Loom's THREAD_PORT_RANGE — 13000, 13010, 13020 …"
-      : '12000 → 12000, 12001 … 12009 (shared services stack)';
+      : this.activeTarget === 'loom'
+        ? '12000 → 12000, 12001 … 12010 (shared services stack)'
+        : '12000 → 12000, 12001 … 12009 (shared services stack)';
   }
 
   @action

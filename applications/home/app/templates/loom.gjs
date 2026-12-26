@@ -125,7 +125,7 @@ import ManualScripts from '../components/manual-scripts';
 										<code>ADMIN_BIND_ADDRESS</code>
 										for admin access. Plausible
 										(<code>PLAUSIBLE_PORT</code>, default
-										<code>12005</code>) is off by default. It runs only while
+										<code>12010</code>) is off by default. It runs only while
 										<code>config/plausible/docker-compose.plausible.yml</code>
 										is included. Switch it with
 										<code>sudo node loomd plausible on|off</code>.</p>
