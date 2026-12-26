@@ -327,7 +327,13 @@ import ManualScripts from '../components/manual-scripts';
                     <code>dist</code>
                     drop tool which you can access from the 3 dots menu on the
                     top right corner, via menu item
-                    <strong>Dist Uploads.</strong></p>
+                    <strong>Dist Uploads.</strong>
+                    It shows a tab for each site whose
+                    <code>DIST_URL</code>
+                    or
+                    <code>DIST_PHP_URL</code>
+                    is set in Tribe's
+                    <code>.env</code>.</p>
                 </div>
               </div>
             </div>
@@ -343,11 +349,11 @@ import ManualScripts from '../components/manual-scripts';
 
       <div
         class="step-card"
-        data-step-name="PHP Middleware dist-php ember-tribe server-side"
+        data-step-name="PHP Middleware dist dist-php ember-tribe server-side"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">9</span>
-          <span class="step-title">PHP Middleware (dist-php)</span>
+          <span class="step-title">PHP Middleware (php-dist)</span>
           <i class="fa-solid fa-chevron-down step-chevron"></i>
         </div>
         <div class="step-body">
@@ -405,9 +411,10 @@ import ManualScripts from '../components/manual-scripts';
                   </ul>
                   <p class="small mt-2 mb-0">The resulting
                     <code>dist/index.php</code>
-                    is what you deploy to Junction's
-                    <strong>dist-php</strong>
-                    drop tool.</p>
+                    is deployed with the rest of
+                    <code>dist/</code>
+                    through Junction's
+                    <strong>Dist Uploads</strong>, to either site.</p>
                 </div>
               </div>
             </div>
@@ -422,7 +429,20 @@ import ManualScripts from '../components/manual-scripts';
             <code>php_dist</code>
             container runs
             <code>composer install</code>
-            for the deployed site when it starts.
+            after a deploy that has both
+            <code>index.php</code>
+            and
+            <code>composer.json</code>.
+          </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>PHP is optional:</strong>
+            <code>dist</code>
+            and
+            <code>dist-php</code>
+            work the same way. A site with
+            <code>index.php</code>
+            runs on PHP. A site without it loads
+            <code>index.html</code>.
           </div>
         </div>
       </div>

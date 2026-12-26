@@ -81,7 +81,7 @@ import ManualScripts from '../components/manual-scripts';
 										inside the Thread directory:</p>
 									<ul class="small mb-0">
 										<li>Its own MySQL database and least-privilege user</li>
-										<li>Tribe, Junction, Dist (static) and Dist-PHP sites, each
+										<li>Tribe, Junction, Dist and Dist-PHP sites, each
 											behind its own Caddy</li>
 										<li>Centrifugo and Cronicle, each when switched on</li>
 										<li><code>docker-compose.yml</code>,

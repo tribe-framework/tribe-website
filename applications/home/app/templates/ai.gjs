@@ -176,10 +176,11 @@ import ManualScripts from '../components/manual-scripts';
 										<li>Frontend features the stack provides: Typesense search,
 											upload processing, file fields, Tika text extraction,
 											Centrifugo, custom PHP endpoints, Cronicle and Plausible</li>
-										<li>When to deploy to
+										<li>How deploys to
 											<code>dist</code>
-											and when to deploy to
-											<code>dist-php</code></li>
+											and
+											<code>dist-php</code>
+											are served</li>
 									</ul>
 								</div>
 							</div>

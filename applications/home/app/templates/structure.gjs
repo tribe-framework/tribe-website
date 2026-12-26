@@ -1256,10 +1256,10 @@ import ManualScripts from '../components/manual-scripts';
                         <code>install.sql</code></td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >dist/</td><td class="text-muted">Caddyfile (static site)</td></tr>
+                      >dist/</td><td class="text-muted">Caddyfile (PHP or static site)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
-                      >dist-php/</td><td class="text-muted">Caddyfile (PHP site)</td></tr>
+                      >dist-php/</td><td class="text-muted">Caddyfile (PHP or static site)</td></tr>
                     <tr><td
                         class="font-monospace text-nowrap pe-3"
                       >phpmyadmin/</td><td class="text-muted">Caddyfile</td></tr>
@@ -1329,10 +1329,10 @@ import ManualScripts from '../components/manual-scripts';
                     variants; videos generate HLS streams.</td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >sites/dist/</td><td class="text-muted">Static site files</td></tr>
+                  >sites/dist/</td><td class="text-muted">Files of the site on <code>DIST_URL</code></td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
-                  >sites/dist-php/</td><td class="text-muted">PHP site files</td></tr>
+                  >sites/dist-php/</td><td class="text-muted">Files of the site on <code>DIST_PHP_URL</code></td></tr>
                 <tr><td
                     class="font-monospace text-nowrap pe-3"
                   >.versions/</td><td class="text-muted">Installed versions

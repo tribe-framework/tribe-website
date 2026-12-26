@@ -525,6 +525,50 @@ import ManualScripts from '../components/manual-scripts';
             on. It records the check in
             <code>uploads/.versions/plausible-migrated</code>.
           </div>
+          <div class="alert alert-light mt-3 mb-0">
+            <strong>Updating to the release where
+              <code>dist</code>
+              runs PHP:</strong>
+            <code>dist</code>
+            and
+            <code>dist-php</code>
+            now both run PHP when the site has
+            <code>index.php</code>, and load
+            <code>index.html</code>
+            when it does not. Check these before updating:
+            <ul class="small mt-2 mb-0">
+              <li>A site on
+                <code>dist</code>
+                that already has
+                <code>index.php</code>
+                switches from
+                <code>index.html</code>
+                to PHP. If it also has a
+                <code>composer.json</code>, it can show errors until Composer
+                finishes.</li>
+              <li><code>.php</code>
+                files on
+                <code>dist</code>
+                are executed. Before, they were served as text.</li>
+              <li>Composer runs on
+                <code>dist-php</code>
+                only when the site has
+                <code>index.php</code>.</li>
+              <li><code>dist-php</code>
+                no longer serves
+                <code>/uploads/</code>. Link uploaded files with the
+                <code>TRIBE_API_URL</code>
+                domain.</li>
+              <li>Junction's
+                <strong>Dist Uploads</strong>
+                shows only the sites whose
+                <code>DIST_URL</code>
+                or
+                <code>DIST_PHP_URL</code>
+                is set in
+                <code>.env</code>.</li>
+            </ul>
+          </div>
         </div>
       </div>
 

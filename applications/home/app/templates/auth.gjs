@@ -337,7 +337,7 @@ import ManualScripts from '../components/manual-scripts';
 
       <div
         class="step-card"
-        data-step-name="Server-side apps full-access key dist-php PHP scripts env"
+        data-step-name="Server-side apps full-access key dist dist-php PHP scripts env"
       >
         <div class="step-header" onclick="toggleStep(this)">
           <span class="step-badge">5</span>
@@ -347,6 +347,8 @@ import ManualScripts from '../components/manual-scripts';
         <div class="step-body">
           <p>Code that runs on a server can hold a full-access key, because
             visitors never see it. This includes PHP in
+            <code>dist</code>
+            or
             <code>dist-php</code>, scheduled jobs and other backends.</p>
           <ol class="small">
             <li>Create a key in

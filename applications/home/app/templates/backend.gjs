@@ -177,18 +177,20 @@ import ManualScripts from '../components/manual-scripts';
             </div>
           </div>
 
-          <h6 class="mt-4 mb-2">Static Hosting &amp; Custom Code</h6>
+          <h6 class="mt-4 mb-2">Site Hosting &amp; Custom Code</h6>
           <div class="row g-3">
             <div class="col-md-4">
               <div class="service-link-card">
-                <h6>Static / JAM Stack</h6>
+                <h6>Dist</h6>
                 <a href="http://dist.localhost:12003" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">dist.localhost:12003</a>
+                <small class="text-muted">PHP or static site</small>
               </div>
             </div>
             <div class="col-md-4">
               <div class="service-link-card">
-                <h6>Static + PHP</h6>
+                <h6>Dist PHP</h6>
                 <a href="http://dist-php.localhost:12004" target="_blank" class="d-block mb-1 font-monospace" rel="noopener noreferrer">dist-php.localhost:12004</a>
+                <small class="text-muted">PHP or static site</small>
               </div>
             </div>
             <div class="col-md-4">

@@ -167,12 +167,14 @@ const DIST_FIELDS = [
     key: 'DIST_URL',
     label: 'Dist URL',
     placeholder: 'https://domain.tld',
+    hint: 'Junction shows a deploy tab for this site only when this is set.',
     comment: 'Dist',
   },
   {
     key: 'DIST_PHP_URL',
     label: 'Dist PHP URL',
     placeholder: 'https://alt.domain.tld',
+    hint: 'Junction shows a deploy tab for this site only when this is set.',
   },
 ];
 
